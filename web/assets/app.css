@@ -176,3 +176,13 @@ main>h1:focus{outline:none}
 .account-hint{color:var(--muted);margin:6px 0 10px;line-height:1.6}
 .account-manual{margin-top:10px}
 .account-manual summary{min-height:34px;font-size:13px;color:var(--muted)}
+
+.situation-item{border-top:1px solid var(--line);padding:1rem 0;overflow-wrap:anywhere}
+.situation-item:last-child{padding-bottom:.25rem}
+.situation-line{font-size:1.125rem;font-weight:650;line-height:1.55}
+.situation-ko{margin-top:.4rem}
+.situation-item [data-speak]{min-height:2.75rem}
+.term-list{margin:0}
+.term-list dd{margin:0}
+.home-lessons{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.home-lessons a{width:auto;min-height:44px;padding:9px 12px;text-align:left}

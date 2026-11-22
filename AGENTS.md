@@ -1,6 +1,6 @@
-# Nihongo 150 · 当前项目入口（v19）
+# Nihongo 30 · 当前项目入口（v22）
 
-先读 `HANDOFF.md`、`reports/v6_completion.md`、`CONTRACTS.md`（末尾修订优先于旧版示例）。当前目录名 nihongo-80 是历史名称，课程是 150 天。
+先读 `HANDOFF.md`、`reports/v6_completion.md`、`CONTRACTS.md`（末尾修订优先于旧版示例）。当前目录名 nihongo-80 是历史名称，课程是 30 天。
 
 ## 产品与学习者
 
@@ -43,9 +43,9 @@ python3 scripts/today.py
 - 补课/回看：`--day N`。
 - 机器可读：`--json`；只看不写：`--no-write`。
 
-`session_v5.py daily` 仍可用（调 brief/state），但不再是入口；`study-sync` 只用于私有复习上下文，不是每日必经步骤。显式读取 `data/review/CONTEXT.md`（若存在）、STATE、当天 brief 与数据库（只读）。先给页面链接，等学生看完；答疑只讲他没懂的，逐题问错因。每天按语法学习与语法单选推进。Day 001 保留原课；语法条目沿用 150 天课程表。N3 从 Day 079、N2 从 Day 109 开始安排听解，官方原声从 N2 冲刺页进入。页面不显示时间块，当天精确内容只取课程 blocks。
+`session_v5.py daily` 仍可用（调 brief/state），但不再是入口；`study-sync` 只用于私有复习上下文，不是每日必经步骤。显式读取 `data/review/CONTEXT.md`（若存在）、STATE、当天 brief 与数据库（只读）。先给页面链接，等学生看完；答疑只讲他没懂的，逐题问错因。Day 001–010 做韩日语法速查。Day 011–030 学场景骨架句、听读复述和情境单选。每个场景日 15 句，软件词表独立查阅。页面不显示时间块，当天精确内容只取课程 blocks。
 
-网页提交只代表原始作答保存。主屏幕应用的续课使用浏览器本地完成记录，详见契约 v18。日课页只有「语法 / 语法练习」两块、一个「完成」按钮和一个右下角遮盖按钮；遮盖只作用于语法区整块，且只有这一种控件，不要再加模式条、工具栏或仪表盘（契约 v20）。同步使用 `deploy/.sync-key` 与 `deploy/.sync-code`（禁止显示或提交）；单独复制的同步链接带绑定凭证，日课链接使用普通地址。choice模式导入后，CLI自动按必做题完整性及70%正确率计算完成，无需手写验收；未达标记录incomplete，不降低难度。旧教师输出接口仅兼容历史会话。
+网页提交只代表原始作答保存。主屏幕应用的续课使用浏览器本地完成记录，详见契约 v18。日课页只有「学习 / 练习」两块、一个「完成」按钮和一个右下角遮盖按钮；遮盖只作用于学习区整块，且只有这一种控件，不要再加模式条、工具栏或仪表盘（契约 v20）。同步使用 `deploy/.sync-key` 与 `deploy/.sync-code`（禁止显示或提交）；单独复制的同步链接带绑定凭证，日课链接使用普通地址。choice模式导入后，CLI自动按必做题完整性及70%正确率计算完成，无需手写验收；未达标记录incomplete，不降低难度。旧教师输出接口仅兼容历史会话。
 
 ## 不可违反
 
@@ -62,7 +62,7 @@ agents/teacher.md / examiner.md / reviewer.md / director.md 仅作为教师、�
 
 ## 通过 skill 读取学习进度
 
-云端「完成」按钮把当天**自报快照**写入 `POST /api/progress`；任何 agent 用 `GET /api/progress` + `X-NH80-Key` 读取。**云端进度是自报、非掌握权威**；本机 `data/state.db`（只经 `python3 scripts/nh80.py finish-day` 写入）才是权威，不回写、不据此判掌握。
+云端「完成」按钮把当天**自报快照**写入 `POST /api/course-progress`；任何 agent 用 `GET /api/course-progress` + `X-NH80-Key` 读取。**云端进度是自报、非掌握权威**；本机 `data/state.db`（只经 `python3 scripts/nh80.py finish-day` 写入）才是权威，不回写、不据此判掌握。
 
 - Skill 规范：`skills/nh80-progress/SKILL.md`（源真本）。同一个文件装到 4 个加载位置：本仓库 `skills/`、仓库 `.workbuddy/skills/`、工作区根 `.workbuddy/skills/`、用户级 `~/.workbuddy/skills/`，WorkBuddy 本机立即可用。
 - 改完 skill 必须同步，否则会出现「PC 能触发、换机器不触发」：`python3 scripts/skill_sync.py --write`；`--check` 只校验（不一致退出 1）。

@@ -1,6 +1,6 @@
 ---
 name: nh80-progress
-description: "开始或继续 Nihongo-80 日语课（90 天 N3 基础 + 60 天 N2 冲刺，中文母语/朝鲜族学习者）：新会话第一步跑 `python3 nihongo-80/scripts/today.py`，拿到今天该学 Day N、上次卡点、今日语法与页面链接，再按 TODAY.md 带课；也用于读云端「完成」快照整理复习重点。只要用户提到「开始学日语 / 今天学什么 / 今天开始上课 / 继续上次 / 学到第几天 / 日语学习进度 / 复习建议 / 错题 / N3 日语课 / N2 冲刺 / nihongo progress」——即使没点名本 skill 也必须用。注意云端进度是学习者自报、非掌握权威，权威完成以本机 SQLite finish-day 为准。"
+description: "开始或继续 Nihongo-80 日语课（10 天韩日语法速查 + 20 天生活与软件现场，中文母语/朝鲜族学习者）：新会话第一步跑 `python3 nihongo-80/scripts/today.py`，拿到今天该学 Day N、上次卡点、今日语法与页面链接，再按 TODAY.md 带课；也用于读云端「完成」快照整理复习重点。只要用户提到「开始学日语 / 今天学什么 / 今天开始上课 / 继续上次 / 学到第几天 / 日语学习进度 / 复习建议 / 错题 / N3 日语课 / N2 冲刺 / nihongo progress」——即使没点名本 skill 也必须用。注意云端进度是学习者自报、非掌握权威，权威完成以本机 SQLite finish-day 为准。"
 ---
 
 # nh80-progress · 日语学习进度与每日开课
@@ -25,7 +25,7 @@ description: "开始或继续 Nihongo-80 日语课（90 天 N3 基础 + 60 天 N
 
 - 默认：`<repo>/deploy/.sync-key`（gitignore，不入库）。`progress_read.py` 会自动读取，**禁止显示、打印、写入任何输出或报告**。
 - 也可 `--key` 或环境变量 `NH80_SYNC_KEY`。
-- `GET /api/progress` 必须 `X-NH80-Key`；`POST /api/progress`（页面完成按钮）不需要口令，但带 Origin 白名单、64KB 体量上限、按 day 幂等覆盖与限流。
+- `GET /api/course-progress` 必须 `X-NH80-Key`；`POST /api/course-progress`（页面完成按钮）不需要口令，但带 Origin 白名单、64KB 体量上限、按 day 幂等覆盖与限流。
 
 ## 先判断「今天该学哪天」（推荐顺序）
 
@@ -64,7 +64,7 @@ python3 scripts/progress_read.py --latest --base https://nihongo80-preview.cmjfi
 
 | 字段 | 含义 |
 |---|---|
-| `day` | 主课 1..150；同日覆盖；旧 120 天快照仍可读取 |
+| `day` | 主课 1..30；同日覆盖；旧 120 天快照仍可读取 |
 | `completed_at` | 客户端点「完成」时刻（ISO 8601，截断 40 字符，仅参考） |
 | `server_ts` | Worker 收到时刻（UTC ISO 8601），权威时间戳 |
 | `accuracy` | 客户端自算 0..1，**仅展示、非权威** |
@@ -75,7 +75,7 @@ python3 scripts/progress_read.py --latest --base https://nihongo80-preview.cmjfi
 | `review_summary[]` | 建议复习的 id 列表 |
 | `note` | 自由文本备注（≤2000 字符） |
 | `self_reported` | 恒为 1：自报快照标记 |
-| `v` | 当前版本 4；历史快照可读，Day 001 仍计入新版进度 |
+| `v` | 当前版本 5；旧版快照使用 --legacy 查询 |
 
 `--json` 输出服务端原样结构：`{"ok":true,"items":[...]}`。
 
@@ -100,3 +100,5 @@ python3 scripts/progress_read.py --latest --base https://nihongo80-preview.cmjfi
 - 「云端进度为自报快照，非掌握权威；本机 SQLite `finish-day` 才是掌握权威」。
 - 不打印、不写入密钥。
 - 不引入付费服务；Workers Free 超额只报错不自动扣费。
+
+新版 Day 001–010 是语法速查，Day 011–030 是场景骨架句。场景日让学习者看韩语后用日语复述，并替换实际信息。查询旧版快照使用 `progress_read.py --legacy`。

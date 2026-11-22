@@ -6,7 +6,7 @@ if(signal)signal.addEventListener('abort',function(){
  if(PEEK)clearInterval(PEEK.timer);
  if(window.speechSynthesis)window.speechSynthesis.cancel();
 },{once:true});
-var STORE='nh80.v11.';
+var STORE='nh80.c30.';
 function on(target,type,listener){target.addEventListener(type,listener,signal?{signal}:undefined)}
 function $(s,r){return (r||root).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||root).querySelectorAll(s))}
@@ -30,7 +30,7 @@ function applyScope(sec,mode){
 }
 // 右下角悬浮按钮：整块遮盖，不做单项。三态循环，作用于视口中线所在的大区。
 var SCOPES=['grammar'];
-var SCOPE_NAME={grammar:'语法'};
+var SCOPE_NAME={grammar:'学习'};
 var MODE_NAME={all:'显示',ja:'遮日语',zh:'遮中文'};
 var SCOPE_NEXT={all:'ja',ja:'zh',zh:'all'};
 var FAB=null, FAB_TICK=0;
@@ -297,7 +297,7 @@ if(f)f.addEventListener('click',function(){
  var right=qs.filter(function(x){return x.correct}).length;
  var wrong=qs.filter(function(x){return !x.correct}).map(function(x){
   return {qid:x.qid,knowledge_ids:(meta.q_kids||{})[x.qid]||[]}});
- var payload={v:4,day:DAY,completed_at:new Date().toISOString(),
+ var payload={v:5,day:DAY,completed_at:new Date().toISOString(),
   grammar_ids:meta.grammar_ids||[],
   questions:qs,accuracy:qs.length?right/qs.length:0,self_rating:RATINGS,
   wrong_summary:wrong,
@@ -306,10 +306,10 @@ if(f)f.addEventListener('click',function(){
  document.documentElement.dataset.savingLesson='1';
  f.disabled=true;f.textContent='正在保存…';
  var status=$('#finishStatus');if(status)status.textContent='';
- fetch('/api/progress',{method:'POST',headers:{'content-type':'application/json'},
+ fetch('/api/course-progress',{method:'POST',headers:{'content-type':'application/json'},
   body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(d){
    if(!r.ok||d.ok!==true)throw new Error(d.reason||('HTTP '+r.status));return d})})
-  .then(function(){saveLocal();try{localStorage.setItem('nh80.completed.'+DAY,'1')}catch(e){}
+  .then(function(){saveLocal();try{localStorage.setItem('nh80.c30.completed.'+DAY,'1')}catch(e){}
    window.NHCourse?.finish(DAY);
    f.textContent='已完成';finishLinks();})
   .catch(function(e){f.disabled=false;f.textContent='完成';

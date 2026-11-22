@@ -80,8 +80,9 @@ def load_key(explicit: str | None) -> str:
         return ""
 
 
-def fetch(base: str, key: str, params: dict, timeout: float = 20.0) -> dict:
-    url = "%s/api/progress?%s" % (base.rstrip("/"), urllib.parse.urlencode(params))
+def fetch(base: str, key: str, params: dict, timeout: float = 20.0, *, legacy: bool = False) -> dict:
+    endpoint = "progress" if legacy else "course-progress"
+    url = "%s/api/%s?%s" % (base.rstrip("/"), endpoint, urllib.parse.urlencode(params))
     req = urllib.request.Request(
         url,
         headers={
@@ -231,6 +232,7 @@ def main(argv=None) -> int:
     group.add_argument("--day", type=int, metavar="N", help="读取指定 Day（1..150）")
     group.add_argument("--latest", nargs="?", const=DEFAULT_LATEST, type=int,
                        metavar="N", help="读取最近 N 天（默认 %d，最大 %d）" % (DEFAULT_LATEST, MAX_LIMIT))
+    parser.add_argument("--legacy", action="store_true", help="读取旧课程自报记录")
     parser.add_argument("--base", default=DEFAULT_BASE, help="站点根地址（默认 production）")
     parser.add_argument("--key", default=None,
                         help="X-NH80-Key；默认读 deploy/.sync-key 或环境变量 NH80_SYNC_KEY（不打印）")
@@ -252,7 +254,7 @@ def main(argv=None) -> int:
 
     params = {"day": args.day} if args.day is not None else {"latest": 1, "limit": args.latest}
     try:
-        data = fetch(args.base, key, params)
+        data = fetch(args.base, key, params, legacy=args.legacy)
     except ProgressError as e:
         emit(fail(e.reason, e.detail))
         return EXIT_HTTP

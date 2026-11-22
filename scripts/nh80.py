@@ -27,7 +27,8 @@ import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from curriculum_v5 import DAYS as COURSE_DAYS, DAILY_VOCAB, source_day
+from course_30 import DAYS as COURSE_DAYS
+from curriculum_v5 import source_day
 
 import core  # noqa: E402
 import curriculum as curr  # noqa: E402
@@ -172,6 +173,8 @@ def _learn_sections(d):
             lines.append("- 第 %d 句：%s%s" % (
                 i, s.get("ja", ""), ("（读音：%s）" % kana) if kana else ""))
             lines.append("    - 中文：%s" % s.get("zh", ""))
+            if s.get("ko"):
+                lines.append("    - 韩语：%s" % s["ko"])
             if s.get("note_zh"):
                 lines.append("    - 提示：%s" % s["note_zh"])
             if s.get("audio_text"):
@@ -242,18 +245,14 @@ def cmd_init(args):
 
 
 def _build_v5(root, conn, daily_by_day=None):
-    """v5 生成 150 天课程并写入 DB；返回 curriculum data。"""
+    """v5 生成当前课程并写入 DB；返回 curriculum data。"""
     import hashlib
-    import curriculum_v5 as c5
-    data = c5.build()
-    from quiz_v5 import day_questions, listening_quiz
-    from daily_questions import build_daily_questions
+    import course_30 as course
     from quiz_v5 import fnv
-    from sentence_choices import build_for_day as sentence_questions
-    from practice_v9 import build_daily, build_unit
-    sentence_rows = core.read_jsonl(root / "knowledge/seeds/sentences.jsonl")
+    data = course.build()
+    situations = course.situations()
     tables = {name: {x["id"]: x for x in core.read_jsonl(root / "knowledge/seeds" / (name + ".jsonl"))}
-              for name in ("vocabulary", "grammar", "kanji", "materials")}
+              for name in ("vocabulary", "grammar", "materials")}
     keys = {}
     grade_shards = {}
     with conn:
@@ -265,23 +264,14 @@ def _build_v5(root, conn, daily_by_day=None):
                     conn.execute("INSERT INTO search_fts(kid,kind,body) VALUES(?,?,?)",
                                  (item["id"], name, core._search_body(name, item)))
         for day in data["days"]:
-            qs = day_questions(day, tables["vocabulary"], tables["grammar"], tables["kanji"], tables["materials"])
-            sqs = sentence_questions(day, sentence_rows)
-            daily = build_daily_questions(day, tables["vocabulary"], tables["grammar"])
+            daily = course.questions(day, tables["grammar"], situations.get(day["day"]))
             if daily_by_day is not None:
                 daily_by_day[day["day"]] = [dict(q) for q in daily]
-            audio_questions = [q for mid in day["material_ids"]
-                               for q in listening_quiz(day, tables["materials"][mid])]
-            day["question_ids"] = [q["qid"] for q in daily + audio_questions]
-            for q in daily:
-                q["answer"] = next(option for option in q["options"] if fnv(option) == q["h"])
-            practice = build_daily(day, tables["vocabulary"], tables["grammar"], tables["kanji"])
-            if day["day"] % 5 == 0:
-                practice += build_unit(day["day"], data["days"], tables["vocabulary"],
-                                       tables["grammar"], tables["kanji"])["questions"]
+            day["question_ids"] = [q["qid"] for q in daily]
             shard = {}
             grade_shards[day["day"]] = shard
-            for q in daily + audio_questions + qs + sqs + practice:
+            for q in daily:
+                q["answer"] = next(option for option in q["options"] if fnv(option) == q["h"])
                 q["prompt_ja"] = q["prompt"]
                 q["source"] = "v5-generated"
                 q["review_status"] = "ai_draft"
@@ -298,19 +288,14 @@ def _build_v5(root, conn, daily_by_day=None):
                                    "knowledge_ids": q["knowledge_ids"],
                                    "capability": q.get("capability")}
         audit(conn, "build_v5_questions", {"count": len(keys)})
-        # 清掉历史题库/旧构建遗留的孤儿题，避免 import-web-result 接受不在本次答案表里的题号。
-        stale = [row[0] for row in conn.execute("SELECT id FROM questions WHERE id NOT IN (SELECT qid FROM attempts WHERE qid IS NOT NULL)").fetchall()
-                 if row[0] not in keys]
-        if stale:
-            conn.executemany("DELETE FROM questions WHERE id=?", [(qid,) for qid in stale])
-            audit(conn, "purge_stale_questions", {"count": len(stale)})
         core.import_curriculum(conn, data)
+    course.write_notes(root / "curriculum", data["days"])
     (root / "curriculum/curriculum.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (root / "deploy/worker/src/generated-key.json").write_text(jdump({"answers": keys}) + "\n", encoding="utf-8")
     grade_dir = root / "web/data/grade"
     grade_dir.mkdir(parents=True, exist_ok=True)
     for path in grade_dir.glob("day-???.json"):
-        if path.stem[4:].isdigit() and int(path.stem[4:]) > c5.DAYS:
+        if path.stem[4:].isdigit() and int(path.stem[4:]) > COURSE_DAYS:
             path.unlink()
     for day, answers in grade_shards.items():
         (grade_dir / ("day-%03d.json" % day)).write_text(jdump({"answers": answers}) + "\n", encoding="utf-8")
@@ -827,7 +812,7 @@ def cmd_finish_day(args):
             conn.execute("INSERT OR REPLACE INTO daily_summary(day,summary,ts,payload) VALUES(?,?,?,?)",
                          (day, summary, iso(), jdump({"accuracy": acc, "errors": errs,
                                                       "passed": passed, "status": status,
-                                                      "pending": pending})))
+                                                      "pending": pending, "course_version": d.get("course_version")})))
             audit(conn, "finish_day", {"day": day, "attempts": len(rows), "accuracy": acc,
                                        "passed": bool(passed), "status": status})
         export_state(conn, r)
@@ -967,41 +952,20 @@ def cmd_validate(args):
     errs, warns = [], []
     if [d["day"] for d in days] != list(range(1, COURSE_DAYS + 1)):
         errs.append("课程必须连续编号 Day 1–%d" % COURSE_DAYS)
-    seeds = {name: {x["id"]: x for x in core.read_jsonl(r / "knowledge/seeds" / (name + ".jsonl"))}
-             for name in ("vocabulary", "grammar", "kanji", "materials")}
-    grammar_days = {gid: d["day"] for d in days for gid in d["new_grammar_ids"]}
-    seen = {"v": set(), "g": set(), "k": set()}
-    for d in days:
-        if sum(b.get("min", 0) for b in d.get("blocks") or []) != 60:
-            errs.append("Day %s 时间块不等于 60" % d.get("day"))
-        if [b["type"] for b in d["blocks"]] != ["语法", "语法练习"]:
-            errs.append("Day %s 课程模块不正确" % d["day"])
-        if len(d["new_vocab_ids"]) != (14 if d["day"] == 1 else 20 if d["day"] >= 139 else DAILY_VOCAB):
-            errs.append("Day %s 词数不正确" % d["day"])
-        if not 1 <= len(d["new_grammar_ids"]) <= 4:
-            errs.append("Day %s 语法量不正确" % d["day"])
-        for gid in d["new_grammar_ids"]:
-            for pre in seeds["grammar"].get(gid, {}).get("prerequisites", []):
-                if pre not in grammar_days or grammar_days[pre] >= d["day"]:
-                    errs.append("Day %s 先修未满足 %s -> %s" % (d["day"], gid, pre))
-        for mid in d.get("material_ids", []):
-            material = seeds["materials"].get(mid, {})
-            if d["day"] < 79 or material.get("kind") != "listening" or not material.get("questions"):
-                errs.append(f"Day {d['day']} 听力安排无效")
-        for key, field in (("v", "new_vocab_ids"), ("g", "new_grammar_ids"), ("k", "new_kanji_ids")):
-            for kid in d.get(field) or []:
-                table = {"v": "vocabulary", "g": "grammar", "k": "kanji"}[key]
-                if kid not in seeds[table]:
-                    errs.append("未知知识 id %s" % kid)
-                if kid in seen[key]:
-                    errs.append("Day %s 重复排课 %s" % (d.get("day"), kid))
-                seen[key].add(kid)
-    totals = {k: len(v) for k, v in seen.items()}
-    optional = set(data.get("optional_vocab_ids", []))
-    if seen["v"] & optional or seen["v"] | optional != set(seeds["vocabulary"]):
-        errs.append("主课与选学词库覆盖不正确")
-    if seen["g"] != set(seeds["grammar"]): errs.append("语法排课覆盖不足")
-    if seen["k"] != set(seeds["kanji"]): errs.append("汉字排课覆盖不足")
+    import course_30 as course
+    scenes = course.situations()
+    grammar = {x["id"] for x in core.read_jsonl(r / "knowledge/seeds/grammar.jsonl")}
+    assigned = [kid for day in days for kid in day["new_grammar_ids"]]
+    if len(set(assigned)) != len(assigned) or not set(assigned) <= grammar:
+        errs.append("语法条目不存在或重复")
+    for day in days:
+        n = day["day"]
+        expected = len(scenes[n]["quiz"]) if n in scenes else len(day["new_grammar_ids"])
+        if not expected or len(set(day["question_ids"])) != expected:
+            errs.append(f"Day {n} 练习题量不正确")
+        if sum(block["min"] for block in day["blocks"]) != day["minutes"]:
+            errs.append(f"Day {n} 时间块不正确")
+    totals = {"grammar": len(assigned), "sentences": sum(len(row["items"]) for row in scenes.values())}
     out({"ok": not errs, "error_count": len(errs), "errors": errs[:20], "warnings": warns,
          "days": len(days), "totals": totals,
          "listening_days": sum(1 for d in days if d.get("listening"))})

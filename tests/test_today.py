@@ -25,12 +25,11 @@ class TestToday(unittest.TestCase):
         s = today.build(offline=True)
         self.assertGreaterEqual(s["day"], 1)
         self.assertLessEqual(s["day"], s["total"])
-        self.assertTrue(s["grammar_lines"], "当天必须有语法")
-        self.assertTrue(s["grammar_ids"], "当天必须有语法")
+        self.assertTrue(s["theme"], "当天必须有主题")
         self.assertEqual(s["cloud_error"], "offline")
 
     def test_day_override(self):
-        for day in (1, 30, 60, 100):
+        for day in (1, 10, 11, 30):
             s = today.build(day=day, offline=True)
             self.assertEqual(s["day"], day, "显式 --day 必须生效")
 

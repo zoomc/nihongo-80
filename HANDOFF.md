@@ -1,3 +1,11 @@
+# Nihongo 30
+
+Day 001–010 是韩日语法速查，Day 011–030 每天 15 个生活、商务或软件场景句。软件日语词表单列。排课与内容源见 `scripts/course_30.py`、`knowledge/seeds/`、`plan/course-30.md`。旧课程材料、原始快照与账户数据保留，完成日和续课位置按课程版本区分。
+
+在 `deploy` 目录先对预览库运行 `npx wrangler d1 migrations apply DB --env preview --remote`，再对生产库运行 `npx wrangler d1 migrations apply DB --remote`。使用项目虚拟环境运行 `python3 scripts/nh80.py build` 和课程校验，再按预览、生产顺序发布。通过 `python3 scripts/progress_read.py --legacy --latest` 查看旧课程自报。
+
+## 历史记录
+
 # HANDOFF · Nihongo 150 v19
 
 主课 150 天，Day 001 保留原词和语法，Day 002–138 每天 25 词，Day 139–150 每天 20 词。主课覆盖 3679 词、355 条语法（其中 79 条为 N2）和 620 汉字。461 个词单列选学词库，45 篇原有合成听力继续收录，主课加入 6 次 N3 听力、12 次 N2 听力和 4 次官方题型任务。N2 原创脚本用设备合成播放，官方练习链接原站。

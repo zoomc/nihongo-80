@@ -80,7 +80,7 @@
     running = (async () => {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          const remote = await call('state');
+          const remote = await call('state30');
           if (switching) return;
           if (!owner) { write(ownerKey, remote.account); owner = remote.account; }
           if (owner !== remote.account) throw Error('different_account');
@@ -89,7 +89,7 @@
           const state = NHCourse.snapshot();
           const remoteDays = new Set(remote.days);
           const upload = state.opened > remote.opened || state.days.some(day => !remoteDays.has(day));
-          const merged = upload ? await call('state', {...state, account:owner}) : remote;
+          const merged = upload ? await call('state30', {...state, account:owner}) : remote;
           if (merged.account !== owner) throw Error('different_account');
           NHCourse.applyCloud(merged);
           display('已绑定 · 进度已同步');

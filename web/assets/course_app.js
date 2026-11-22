@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const route = /^\/(?:index\.html|day-(?:00[1-9]|0[1-9]\d|1[0-4]\d|150)\.html|review\.html)?$/;
+  const route = /^\/(?:index\.html|day-(?:00[1-9]|0[12]\d|030)\.html|review\.html|software-terms\.html)?$/;
   const main = () => document.querySelector('main');
   let active;
   let request;
@@ -26,7 +26,7 @@
       previous.textContent = (NHCourse.done(last) ? '回看 ' : '继续 ') + dayLabel(last);
     }
     root.querySelectorAll('.home-weeks details').forEach(group => {
-      const day = next || last || 150;
+      const day = next || last || 30;
       group.open = day >= Number(group.dataset.start) && day <= Number(group.dataset.end);
     });
     const form = root.querySelector('#progressImport');
@@ -50,7 +50,7 @@
     const root = main();
     const day = Number(document.body.dataset.day) || 0;
     const path = location.pathname;
-    const current = path === '/review.html' ? 'review' : 'course';
+    const current = path === '/review.html' ? 'review' : path === '/software-terms.html' ? 'terms' : 'course';
     document.querySelectorAll('.app-nav [data-tab]').forEach(link => {
       if (link.dataset.tab === current) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');

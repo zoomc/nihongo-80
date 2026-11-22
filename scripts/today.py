@@ -67,7 +67,9 @@ def local_done() -> set[int]:
         conn = sqlite3.connect("file:%s?mode=ro" % DB, uri=True)
         try:
             rows = conn.execute(
-                "SELECT day FROM sessions s WHERE status='finished' AND passed=1 AND (day=1 OR EXISTS (SELECT 1 FROM attempts a WHERE a.day=s.day AND a.qid LIKE 'D16-%'))").fetchall()
+                "SELECT s.day FROM sessions s JOIN daily_summary ds ON ds.day=s.day "
+                "WHERE s.status='finished' AND s.passed=1 AND json_valid(ds.payload) "
+                "AND json_extract(ds.payload,'$.course_version')=30").fetchall()
         finally:
             conn.close()
         return {int(r[0]) for r in rows}
@@ -106,7 +108,7 @@ def cloud_items(total: int, base: str = BASE):
         return [], e.reason
     except Exception as e:  # 网络异常不能阻塞学习
         return [], "error:%s" % type(e).__name__
-    items = [x for x in (data.get("items") or []) if isinstance(x, dict) and (x.get("v") == 4 or x.get("day") == 1) and 1 <= int(x.get("day", 0)) <= total]
+    items = [x for x in (data.get("items") or []) if isinstance(x, dict) and x.get("v") == 5 and 1 <= int(x.get("day", 0)) <= total]
     return items, ""
 
 
@@ -199,6 +201,7 @@ def build(day=None, offline=False, base=BASE):
         "sync_bound": bool(sync_code()),
         "finished_all": finished_all,
         "phase": d.get("phase"),
+        "theme": d["theme"],
         "phase_name": d.get("phase_name"),
         "can_do": d.get("can_do"),
         "minutes": d.get("minutes"),
@@ -275,7 +278,7 @@ def render_md(s, base: str = BASE) -> str:
             "｜测评日（%s）" % s["assessment"] if s["assessment"] and s["assessment"] != "none" else ""),
         "- 今天一句话目标：%s" % (s["can_do"] or "—"),
         "",
-        "### 语法 %d 条" % len(s["grammar_lines"]),
+        ("### 语法 %d 条" % len(s["grammar_lines"]) if day <= 10 else "### %s · 15 个骨架句" % s["theme"]),
         "",
     ]
     L += ["- " + g for g in s["grammar_lines"]]
@@ -284,8 +287,8 @@ def render_md(s, base: str = BASE) -> str:
         "## 会话怎么做（不要复述页面）",
         "",
         "1. 先把页面链接发给学生，等他看完再来。",
-        "2. 先看今天 %d 条语法的韩语对应，按需解释日语接续、助词和语体。" % len(s["grammar_lines"]),
-        "3. 再做语法单选，逐题问错因；从页面重练错题，确认接续和用法都说得清。",
+        ("2. 先看韩日对照，再核对接续和语体。" if day <= 10 else "2. 先听读日语，再看韩语复述，替换一个信息做现场应答。"),
+        "3. 做当日单选，从页面重练错题，说明为什么这样回应。",
         "4. 收尾写 `days/day-%03d/report.md`：摘要 ≤5 行（完成度 / 真正学会 / 仍然卡 / 明日建议）。" % day,
         "",
         "## 完成与记录",
@@ -322,7 +325,7 @@ def print_opening(s, base: str = BASE):
         print("上次：Day %03d，正确率 %s%s" % (
             s["last_day"], _pct(s["last_accuracy"]),
             "；卡点 " + "、".join(s["weak"][:3]) if s["weak"] else ""))
-    print("今天：%d 条语法练习" % len(s["grammar_lines"]))
+    print("今天：%d 条语法" % len(s["grammar_lines"]) if s["day"] <= 10 else "今天：%s · 15 个骨架句" % s["theme"])
     if s["grammar_lines"]:
         print("语法：" + "；".join(s["grammar_lines"]))
     print("下一步：读 TODAY.md，按「会话怎么做」执行。")

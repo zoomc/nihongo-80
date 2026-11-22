@@ -17,7 +17,7 @@ const worker = (await import('data:text/javascript;base64,' +
 
 const BASE = 'https://example.test';
 const KEY = 'test-only-key';
-const MIGRATIONS = ['0003_personal_budget.sql', '0005_progress.sql', '0006_progress_120.sql', '0007_course_accounts.sql'];
+const MIGRATIONS = ['0003_personal_budget.sql', '0005_progress.sql', '0006_progress_120.sql', '0007_course_accounts.sql', '0008_course_30.sql'];
 
 function makeDb() {
   const sqlite = new DatabaseSync(':memory:');
@@ -201,3 +201,23 @@ assert.deepEqual(synced.days, [2,3]);
 assert.equal(synced.last, 2);
 assert.deepEqual((await (await accountRequest('state', null, secondCookie)).json()).days, []);
 console.log('PASS: account isolation, guarded login, additive and time-ordered sync');
+
+
+const db3 = makeDb();
+env2.DB = db3.db;
+const modernPost = await worker.fetch(new Request(BASE + '/api/course-progress', {
+  method:'POST', headers:{'content-type':'application/json'},
+  body:JSON.stringify({...payload, v:5, day:11, questions:[
+    {qid:'C30-011-S01', answer:'お願いします。', correct:true},
+  ]}),
+}), env2);
+assert.equal(modernPost.status, 200);
+assert.equal(db3.sqlite.prepare('SELECT COUNT(*) AS n FROM study_progress_30 WHERE day=11').get().n,1);
+assert.equal(db3.sqlite.prepare('SELECT COUNT(*) AS n FROM study_progress_120 WHERE day=11').get().n,0);
+assert.deepEqual((await (await accountRequest('state30', null, firstCookie)).json()).days, []);
+assert.equal((await accountRequest('state30', {
+  account:firstId, days:[11], last:11, opened:11
+}, firstCookie)).status,200);
+assert.deepEqual((await (await accountRequest('state30', null, firstCookie)).json()).days,[11]);
+assert.deepEqual((await (await accountRequest('state', null, firstCookie)).json()).days,[2,3]);
+console.log('PASS: course editions maintain separate snapshots and account progress');

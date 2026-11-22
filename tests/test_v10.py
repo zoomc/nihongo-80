@@ -26,13 +26,13 @@ class TestSimplifiedPage(unittest.TestCase):
                 "再练7题", "翻页练习", "学习口令", "导出待同步记录", "导出作答",
                 "保存本次作答", "lesson-nav", "study.js", "data-view", "studySync",
                 "错题与复习集</a>", "id=\"quiz\"")
-        for day in (1, 7, 45, 47, 99, 100):
+        for day in (1, 7, 10, 11, 21, 30):
             h = page(day)
             for word in junk:
                 self.assertNotIn(word, h, "Day %d 仍含 %s" % (day, word))
 
     def test_only_two_blocks_and_one_finish_button(self):
-        h = page(47)
+        h = page(7)
         self.assertEqual(re.findall(r'<section class="card" id="([^"]+)"', h),
                          ["grammar", "questions"])
         self.assertEqual(h.count('id="finish"'), 1)
@@ -42,7 +42,7 @@ class TestSimplifiedPage(unittest.TestCase):
 
     def test_masking_is_one_floating_control_for_whole_blocks(self):
         """遮盖只由右下角悬浮按钮控制，作用于整个大区，不做单项开关。"""
-        h = page(47)
+        h = page(7)
         self.assertNotIn('class="mask-switch"', h)
         grammar = h[h.index('id="grammar"'):h.index('id="questions"')]
         self.assertIn('data-role="ja"', grammar)
@@ -55,7 +55,7 @@ class TestSimplifiedPage(unittest.TestCase):
         self.assertNotIn(".mask-switch", css)
 
     def test_small_japanese_above_chinese_and_speakable_examples(self):
-        h = page(47)
+        h = page(7)
         self.assertGreater(h.count('class="ex-ja"'), 3, "语法例句不足")
         self.assertIn("data-speak=", h, "语法例句要有设备朗读按钮")
 
@@ -73,32 +73,32 @@ class TestMergedQuestions(unittest.TestCase):
             for q in qs:
                 self.assertNotIn("answer", q)
                 self.assertNotIn("rationale", q)
-                self.assertEqual(len(q["options"]), 4)
+                self.assertEqual(len(q["options"]), 4 if d["day"] <= 10 else 3)
                 self.assertIn(q["h"], q["oh"])
 
     def test_daily_question_quota_per_knowledge_point(self):
         from collections import Counter
-        for day in (1, 47, 100):
+        for day in (1, 7, 10):
             c = Counter(k for q in data(day)["questions"] for k in (q.get("knowledge_ids") or []))
             d = data(day)
-            expected = {g["id"]: 3 for g in d["grammar"]}
+            expected = {g["id"]: 1 for g in d["grammar"]}
             self.assertEqual(c, expected, "Day %d 每个考点题数" % day)
 
     def test_questions_are_one_flat_block_in_html(self):
-        h = page(47)
+        h = page(7)
         self.assertEqual(h.count('id="questions"'), 1)
         self.assertNotIn("data-view-panel", h)
         self.assertNotIn("上一题", h)
         self.assertNotIn("下一题", h)
         self.assertGreaterEqual(h.count('class="q"'), 6)
-        self.assertEqual(h.count('class="q"'), len(data(47)["questions"]))
+        self.assertEqual(h.count('class="q"'), len(data(7)["questions"]))
         self.assertNotIn('"answer"', h, "页面里不能出现明文答案")
 
 
 class TestProgressChain(unittest.TestCase):
     def test_finish_posts_to_progress_api_without_user_key(self):
         js = (ROOT / "web/assets/app.js").read_text(encoding="utf-8")
-        self.assertIn("/api/progress", js)
+        self.assertIn("/api/course-progress", js)
         self.assertNotIn("X-NH80-Key", js, "页面不该再要求学习口令或密钥")
         self.assertNotIn("/api/events", js)
         self.assertIn("self_rating", js)

@@ -12,7 +12,8 @@ import os
 import re
 from pathlib import Path
 
-from curriculum_v5 import DAYS as COURSE_DAYS, source_day
+from course_30 import DAYS as COURSE_DAYS
+from curriculum_v5 import source_day
 
 ROOT = Path(__file__).resolve().parent.parent
 CUR = ROOT / "curriculum/curriculum.json"
@@ -43,7 +44,7 @@ def progress():
         import sqlite3
         from contextlib import closing
         with closing(sqlite3.connect("file:%s?mode=ro" % db, uri=True)) as conn:
-            completed = {r[0] for r in conn.execute("SELECT day FROM sessions WHERE status='finished' AND passed=1")}
+            completed = {r[0] for r in conn.execute("SELECT s.day FROM sessions s JOIN daily_summary d ON s.day=d.day WHERE s.status='finished' AND s.passed=1 AND json_valid(d.payload) AND json_extract(d.payload,'$.course_version')=30")}
         return {"day": next((n for n in range(1, COURSE_DAYS + 1) if n not in completed), COURSE_DAYS)}
     return {"day": 1}
 
@@ -84,7 +85,10 @@ def brief(day: int, force=False):
          "## 今天要学", ""]
     if d.get("practice_note"):
         L.extend([d["practice_note"], ""])
-    L += ["", "### 语法 %d" % len(d["new_grammar_ids"])]
+    if d.get("lesson_core"):
+        L += ["", "### 场景骨架句", "", "- 听读日语，看韩语复述，再替换自己的信息后作答。"]
+    else:
+        L += ["", "### 语法 %d" % len(d["new_grammar_ids"])]
     for gid in d["new_grammar_ids"]:
         g = grammar[gid]
         L.append("- **%s**：%s｜接续：%s" % (g["pattern"], g["meaning_zh"], g.get("connection", "")))

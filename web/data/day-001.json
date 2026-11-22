@@ -1,19 +1,19 @@
 {
  "day": 1,
- "phase": "P0",
- "theme": "N は N です、〜か（or）",
- "can_do": "在单选题中辨认今天的词义、读音和句型用法。",
- "minutes": 60,
+ "phase": "语法速查",
+ "theme": "判断与指代",
+ "can_do": "用韩语回忆句意，并在日语场景中选对接续和语气。",
+ "minutes": 30,
  "blocks": [
   {
    "type": "语法",
-   "min": 30,
-   "desc": "2 条语法：先看韩语对应，再核对接续和语体"
+   "min": 20,
+   "desc": "对照韩语学习接续与语气"
   },
   {
    "type": "语法练习",
-   "min": 30,
-   "desc": "单选题，答完可重练错题"
+   "min": 10,
+   "desc": "完成单选并重练错题"
   }
  ],
  "listening": false,
@@ -73,298 +73,491 @@
    "ko_pron": "N 와 N 데스"
   },
   {
-   "id": "G0261",
-   "pattern": "〜か（or）",
-   "meaning_zh": "…或…",
-   "connection": "名词 + か + 名词",
-   "usage": "表示两个以上选项中的选择，可用于陈述或疑问。",
-   "register_note": "口语与书面通用。",
+   "id": "G0002",
+   "pattern": "N は N ではありません / じゃない",
+   "meaning_zh": "…不是…",
+   "connection": "名词 + ではありません／じゃありません（礼貌体）；名词 + ではない／じゃない（普通体）",
+   "usage": "名词谓语的非过去否定，按场合选礼貌体或普通体。",
+   "register_note": "礼貌否定用于正式或一般场合；口语可用 じゃない/じゃありません，书面可用 ではない。",
    "examples": [
     {
-     "ja": "飲み物はコーヒーか紅茶がいいです。",
-     "zh": "饮料咖啡或红茶都行。"
-    },
-    {
-     "ja": "土曜日か日曜日に買い物に行きます。",
-     "zh": "我星期六或星期天去买东西。"
-    },
-    {
-     "ja": "駅までバスかタクシーで行きます。",
-     "zh": "坐公交车或出租车去车站。"
+     "ja": "私は先生ではありません。",
+     "zh": "我不是老师。",
+     "vocab_ids": [
+      "V0001",
+      "V0079"
+     ]
     }
    ],
-   "prerequisites": [],
-   "compare": [
-    {
-     "id": "G0260",
-     "diff": "か 表选择，や 表部分列举"
-    }
+   "prerequisites": [
+    "G0001"
    ],
+   "compare": [],
    "common_errors": [
     {
-     "wrong": "飲み物はコーヒーと紅茶かがいいです。",
-     "why": "表选择时用「AかB」，不能与 と 混用",
-     "fix": "飲み物はコーヒーか紅茶がいいです。",
+     "wrong": "私は先生ないです。",
+     "why": "“不是”要用 ではありません（口语 じゃない），不能只留 ない。少了 では，听起来像“老师＋没有”。",
+     "fix": "私は先生ではありません。",
      "learner": "zh"
     }
    ],
    "jlpt": "N5",
-   "ko_equiv": "나/이나",
-   "ko_diff": "韩语 나/이나 兼表选择和列举，日语 か 表选择、や 表列举，分工更明确。",
-   "notes": "",
+   "tags": [
+    "sentence",
+    "copula"
+   ],
+   "source_ids": [
+    "S000"
+   ],
+   "review_status": "needs_review",
+   "provenance": "self_reviewed",
+   "ko_equiv": "이/가 아닙니다",
+   "ko_diff": "학생이 아닙니다、의사가 아닙니다 按收音选 이/가。日语名词后直接接 ではありません，熟人间常说 じゃない。",
+   "ko_pron": "N 와 N 데와아리마센 / 자나이"
+  },
+  {
+   "id": "G0003",
+   "pattern": "N は N でした",
+   "meaning_zh": "…（过去）是…",
+   "connection": "名詞 + は + 名詞 + でした",
+   "usage": "判断句过去式，礼貌体",
+   "register_note": "礼貌体过去判断，叙述过去身份或状态；简体为 だった。",
+   "examples": [
+    {
+     "ja": "昨日は日曜日でした。",
+     "zh": "昨天是周日。",
+     "vocab_ids": [
+      "V0025",
+      "V0037"
+     ]
+    }
+   ],
+   "prerequisites": [
+    "G0001"
+   ],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "昨日は日曜日だったです。",
+     "why": "名词句的客气过去是 でした；だった 是它的简体形，两个不能叠在一起。",
+     "fix": "昨日は日曜日でした。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "tags": [
+    "sentence",
+    "copula",
+    "tense"
+   ],
+   "source_ids": [
+    "S000"
+   ],
+   "review_status": "self_reviewed",
+   "provenance": "self_reviewed",
+   "ko_equiv": "이었습니다 / 였습니다",
+   "ko_diff": "韩语过去按有无收音选이었/였，且分层级；日语でした只有一形，无收音条件。",
+   "ko_pron": "N 와 N 데시타"
+  },
+  {
+   "id": "G0004",
+   "pattern": "N も",
+   "meaning_zh": "…也…",
+   "connection": "名詞 + も（替代 は/が/を）",
+   "usage": "表同类追加；替代格助词，不与 は 叠加",
+   "register_note": "も 口语书面通用；强调「也」时替代 は/が，不与 は 叠加。",
+   "examples": [
+    {
+     "ja": "私も学生です。",
+     "zh": "我也是学生。",
+     "vocab_ids": [
+      "V0001",
+      "V0078"
+     ]
+    }
+   ],
+   "prerequisites": [
+    "G0001"
+   ],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "私はも学生です。",
+     "why": "「も」本身就含“也”，要把 は 换掉，不能写成 は＋も。",
+     "fix": "私も学生です。",
+     "learner": "zh"
+    },
+    {
+     "wrong": "私を学生です。",
+     "why": "「も」不是宾格助词，写不成 を。“我也…”就是 私も。",
+     "fix": "私も学生です。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
    "tags": [
     "particle"
    ],
    "source_ids": [
-    "S900"
+    "S000"
    ],
-   "review_status": "ai_draft",
-   "provenance": "OpenJLPT CC-BY-SA-4.0",
-   "license": "CC-BY-SA-4.0",
-   "ko_pron": "〜카"
-  }
- ],
- "practice": [
+   "review_status": "needs_review",
+   "provenance": "self_reviewed",
+   "ko_equiv": "도",
+   "ko_diff": "韩语 도 和日语 も 都可表示追加，常替换主格或宾格助词；叠加其他助词须按具体语境判断。",
+   "ko_pron": "N 모"
+  },
   {
-   "id": "P-001-G0001-m-073d3fe1502d",
-   "qid": "P-001-G0001-m-073d3fe1502d",
-   "type": "mcq",
-   "prompt": "本课句型「N は N です」在以下语境中的释义是哪一项？ 例句：私は学生です。（我是学生。）",
-   "options": [
-    "容易…；动不动就…",
-    "别说…反而…",
-    "…是…",
-    "不可能…；理应不会…"
+   "id": "G0005",
+   "pattern": "これ / それ / あれ / どれ は N です",
+   "meaning_zh": "这/那/那是…",
+   "connection": "指示代名词 + は + 名詞 + です",
+   "usage": "コソアド 指示词：近称/中称/远称/疑问",
+   "notes": "は 提示已知主题、が 标记新信息焦点。普通问「这是书吗」用 これは本ですか；若语境是「（不是那个，而是）这个是书吗」，これが本ですか 也合法，只是焦点不同。",
+   "register_note": "指示词疑问句日常会话高频；は 提示主题，が 标记焦点。",
+   "examples": [
+    {
+     "ja": "これは本です。",
+     "zh": "这是书。",
+     "vocab_ids": [
+      "V0080"
+     ]
+    },
+    {
+     "ja": "それはいくらですか。",
+     "zh": "那个多少钱？",
+     "vocab_ids": [
+      "V0020"
+     ]
+    }
    ],
-   "h": "bb8e19d0",
-   "oh": [
-    "cc02600",
-    "e279986d",
-    "bb8e19d0",
-    "83c1aa1c"
-   ],
-   "day": 1,
-   "group": "grammar",
-   "capability": "meaning",
-   "knowledge_ids": [
+   "prerequisites": [
     "G0001"
    ],
-   "source_day": 1,
-   "optional": true
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "これは本を買います。",
+     "why": "「这本书」是 この本，この 后面必须跟名词；これ 只能单独用，如 これを買います。",
+     "fix": "この本を買います。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "tags": [
+    "particle",
+    "demonstrative"
+   ],
+   "source_ids": [
+    "S000"
+   ],
+   "review_status": "self_reviewed",
+   "provenance": "self_reviewed",
+   "ko_equiv": "이것 / 그것 / 저것 / 어느 것",
+   "ko_diff": "이것／그것／저것 可以单独作名词，对应 これ／それ／あれ。修饰名词时改用 이 책／그 책／저 책，对应 この本／その本／あの本；「哪本」是 どの本。",
+   "ko_pron": "코레 / 소레 / 아레 / 도레 와 N 데스"
   },
   {
-   "id": "P-001-G0001-u-7dc91b8b44d7",
-   "qid": "P-001-G0001-u-7dc91b8b44d7",
-   "type": "mcq",
-   "prompt": "课程中「N は N です」的接续说明是哪一项？ 例句：私は学生です。（我是学生。）",
-   "options": [
-    "名词（时间）+ に",
-    "名词／な形容词 + ではありません（礼貌）／じゃない（普通）",
-    "动词普通形/い形容词/ナ形容词な/名词の + 場合（は）",
-    "名詞 + は + 名詞 + です"
+   "id": "G0006",
+   "pattern": "N の N",
+   "meaning_zh": "…的…；所属/修饰",
+   "connection": "名詞 + の + 名詞",
+   "usage": "连体修饰、所属、同位；中文「的」的对应，但不可滥用",
+   "register_note": "の 口语书面通用；不要把所有中文「的」都机械译成 の。",
+   "examples": [
+    {
+     "ja": "私の本です。",
+     "zh": "是我的书。",
+     "vocab_ids": [
+      "V0001",
+      "V0080"
+     ]
+    },
+    {
+     "ja": "日本語の先生です。",
+     "zh": "是日语老师。",
+     "vocab_ids": [
+      "V0081",
+      "V0079"
+     ]
+    }
    ],
-   "h": "6d9d5c7",
-   "oh": [
-    "7085a848",
-    "9e5ecc31",
-    "dda27222",
-    "6d9d5c7"
-   ],
-   "day": 1,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
+   "prerequisites": [
     "G0001"
    ],
-   "source_day": 1,
-   "optional": true
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "私は本です。",
+     "why": "「我的书」是 私の本。中文的“我的”要换成 の，不是 は。",
+     "fix": "私の本です。",
+     "learner": "zh"
+    },
+    {
+     "wrong": "静かな の 部屋",
+     "why": "な形容词接名词用 な（静かな部屋），不用 の。",
+     "fix": "静かな部屋",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "tags": [
+    "particle"
+   ],
+   "source_ids": [
+    "S000"
+   ],
+   "review_status": "self_reviewed",
+   "provenance": "self_reviewed",
+   "ko_equiv": "N의 N",
+   "ko_diff": "韩语의多表所属，口语常省略；修饰关系更常用名词直接并列，使用范围比日语の窄。",
+   "ko_pron": "N 노 N"
   },
   {
-   "id": "P-001-G0261-m-cd7c8a845a82",
-   "qid": "P-001-G0261-m-cd7c8a845a82",
-   "type": "mcq",
-   "prompt": "本课句型「〜か（or）」在以下语境中的释义是哪一项？ 例句：飲み物はコーヒーか紅茶がいいです。（饮料咖啡或红茶都行。）",
-   "options": [
-    "…或…",
-    "我想…；打算…",
-    "根本顾不上…",
-    "未必…；不一定…；不见得…"
+   "id": "G0015",
+   "pattern": "い形容词（～い です）",
+   "meaning_zh": "…（い形容词谓语）",
+   "connection": "い形容詞 + です",
+   "usage": "い形容词作谓语，礼貌体直接加 です，不再加 だ",
+   "register_note": "い形容词礼貌体口语书面都自然；简体结句去 です。",
+   "examples": [
+    {
+     "ja": "この本は高いです。",
+     "zh": "这本书贵。",
+     "vocab_ids": [
+      "V0080",
+      "V0125"
+     ]
+    }
    ],
-   "h": "efb2a7d1",
-   "oh": [
-    "efb2a7d1",
-    "fc475e6",
-    "82a81b29",
-    "db4a40a4"
+   "prerequisites": [
+    "G0001"
    ],
-   "day": 1,
-   "group": "grammar",
-   "capability": "meaning",
-   "knowledge_ids": [
-    "G0261"
+   "compare": [
+    {
+     "id": "G0016",
+     "diff": "い形容词以 い 结尾、连体直接修饰；な形容词词干+です、连体加 な"
+    }
    ],
-   "source_day": 1,
-   "optional": true
+   "common_errors": [
+    {
+     "wrong": "本は高いだ。",
+     "why": "い形容词可以直接结句（高い），客气一点加 です（高いです），不能加 だ。",
+     "fix": "本は高い。／本は高いです。",
+     "learner": "zh"
+    },
+    {
+     "wrong": "高い な 本",
+     "why": "い形容词接名词直接连（高い本），中间不加 な。",
+     "fix": "高い本",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "tags": [
+    "adjective"
+   ],
+   "source_ids": [
+    "S000"
+   ],
+   "review_status": "self_reviewed",
+   "provenance": "self_reviewed",
+   "ko_equiv": "형용사 어간 + 다 / -아·어요",
+   "ko_diff": "비싸요 已在形容词内部变出礼貌词尾。日语 高い 自己承载活用，可直接结句；礼貌体 高いです 保留 い。",
+   "ko_pron": ""
   },
   {
-   "id": "P-001-G0261-u-3c991f379cb0",
-   "qid": "P-001-G0261-u-3c991f379cb0",
-   "type": "mcq",
-   "prompt": "课程中「〜か（or）」的接续说明是哪一项？ 例句：飲み物はコーヒーか紅茶がいいです。（饮料咖啡或红茶都行。）",
-   "options": [
-    "動詞 て形 + いく／くる；いく・くる 按五段/カ変变形（ていきます／てきました）",
-    "名词 + か + 名词",
-    "动词普通形／い形容词／な形容词+な／名词+の + とき",
-    "来源（名词） + によると／によれば，后面陈述该来源提供的信息。"
+   "id": "G0016",
+   "pattern": "な形容词（～です）",
+   "meaning_zh": "…（な形容词谓语）",
+   "connection": "な形容詞語幹 + です／だ",
+   "usage": "な形容词词干后接 です；连体形加 な，副词形加 に",
+   "register_note": "な形容词礼貌体通用；正式书面也可用 である。",
+   "examples": [
+    {
+     "ja": "この部屋は静かです。",
+     "zh": "这个房间安静。",
+     "vocab_ids": [
+      "V0045",
+      "V0136"
+     ]
+    },
+    {
+     "ja": "彼女は元気です。",
+     "zh": "她很精神。",
+     "vocab_ids": [
+      "V0075",
+      "V0135"
+     ]
+    }
    ],
-   "h": "21107958",
-   "oh": [
-    "5e870664",
-    "21107958",
-    "4cf6c1d5",
-    "148aa1f1"
+   "prerequisites": [
+    "G0001"
    ],
-   "day": 1,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
-    "G0261"
+   "compare": [
+    {
+     "id": "G0015",
+     "diff": "な形容词词干+です，连体 〜な；い形容词 〜い 直接结句"
+    }
    ],
-   "source_day": 1,
-   "optional": true
+   "common_errors": [
+    {
+     "wrong": "静か部屋です。",
+     "why": "な形容词接名词要带 な（静かな部屋）；结句时才用 だ／です。",
+     "fix": "静かな部屋です。",
+     "learner": "zh"
+    },
+    {
+     "wrong": "静か の 部屋",
+     "why": "な形容词接名词用 な，不是 の。",
+     "fix": "静かな部屋",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "tags": [
+    "adjective"
+   ],
+   "source_ids": [
+    "S000"
+   ],
+   "review_status": "needs_review",
+   "provenance": "self_reviewed",
+   "ko_equiv": "조용하다 → 조용한 방",
+   "ko_diff": "用 조용해요 对照 静かです，用 조용한 방 对照 静かな部屋。な 只在 静か 直接修饰名词时出现。",
+   "ko_pron": ""
   }
  ],
  "questions": [
   {
-   "id": "D13-001-G0001-meaning",
-   "qid": "D13-001-G0001-meaning",
+   "id": "C30-001-G0004",
+   "qid": "C30-001-G0004",
    "type": "mcq",
-   "day": 1,
-   "prompt": "请选择「N は N です」所用句型的主要含义。",
+   "prompt": "「我也想参加。」请选择表示「也」的助词。\n私（　）参加したいです。",
    "options": [
-    "…是…",
-    "（某地）有…",
-    "…不是…",
-    "不是…"
-   ],
-   "h": "bb8e19d0",
-   "oh": [
-    "bb8e19d0",
-    "80fed725",
-    "f19f34cd",
-    "656f52c9"
-   ],
-   "knowledge_ids": [
-    "G0001"
-   ],
-   "capability": "meaning",
-   "group": "grammar"
-  },
-  {
-   "id": "D13-001-G0261-meaning",
-   "qid": "D13-001-G0261-meaning",
-   "type": "mcq",
-   "day": 1,
-   "prompt": "请选择「〜か（or）」所用句型的主要含义。",
-   "options": [
-    "从…（起点）",
-    "和…一起",
-    "这/那/那是…",
-    "…或…"
-   ],
-   "h": "efb2a7d1",
-   "oh": [
-    "92a026a6",
-    "5a007d86",
-    "6fe352c9",
-    "efb2a7d1"
-   ],
-   "knowledge_ids": [
-    "G0261"
-   ],
-   "capability": "meaning",
-   "group": "grammar"
-  },
-  {
-   "id": "D13-001-G0001-context",
-   "qid": "D13-001-G0001-context",
-   "type": "mcq",
-   "day": 1,
-   "prompt": "请选择「これは本です。」的中文意思。",
-   "options": [
-    "这是书。",
-    "那曾经是书。",
-    "这是书吗？",
-    "这不是书。"
-   ],
-   "h": "3fc79685",
-   "oh": [
-    "3fc79685",
-    "a30f3102",
-    "a97c4fcb",
-    "894f1264"
-   ],
-   "knowledge_ids": [
-    "G0001"
-   ],
-   "capability": "usage",
-   "group": "grammar"
-  },
-  {
-   "id": "D13-001-G0261-context",
-   "qid": "D13-001-G0261-context",
-   "type": "mcq",
-   "day": 1,
-   "prompt": "请选择「土曜日か日曜日に買い物に行きます。」的中文意思。",
-   "options": [
-    "我星期六以前去买东西。",
-    "我星期六或星期天去买东西。",
-    "我星期六和星期天都去买东西。",
-    "我只在星期天去买东西。"
-   ],
-   "h": "593251ce",
-   "oh": [
-    "cfaf39d5",
-    "593251ce",
-    "9a653945",
-    "da3c067d"
-   ],
-   "knowledge_ids": [
-    "G0261"
-   ],
-   "capability": "usage",
-   "group": "grammar"
-  },
-  {
-   "id": "D13-001-G0261-form",
-   "qid": "D13-001-G0261-form",
-   "type": "mcq",
-   "day": 1,
-   "prompt": "「坐公交车或出租车去车站。」选出连接两个备选项的助词。\n駅までバス（　）タクシーで行きます。",
-   "options": [
-    "の",
+    "も",
     "と",
-    "か",
-    "も"
+    "は",
+    "が"
    ],
-   "h": "ce25368a",
+   "h": "8724c6c5",
    "oh": [
-    "eb256431",
+    "8724c6c5",
     "ed256757",
-    "ce25368a",
-    "8724c6c5"
+    "ea25629e",
+    "c9252eab"
    ],
-   "knowledge_ids": [
-    "G0261"
-   ],
+   "day": 1,
+   "group": "grammar",
    "capability": "usage",
-   "group": "grammar"
+   "knowledge_ids": [
+    "G0004"
+   ]
   },
   {
-   "id": "D13-001-G0001-form",
-   "qid": "D13-001-G0001-form",
+   "id": "C30-001-G0015",
+   "qid": "C30-001-G0015",
    "type": "mcq",
+   "prompt": "「这家店贵。」请选择い形容词的礼貌肯定形式。\nこの店は（　）。",
+   "options": [
+    "高いなです",
+    "高いだ",
+    "高いです",
+    "高くだ"
+   ],
+   "h": "dc0928f9",
+   "oh": [
+    "6a0ac149",
+    "2829babb",
+    "dc0928f9",
+    "26042388"
+   ],
    "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0015"
+   ]
+  },
+  {
+   "id": "C30-001-G0002",
+   "qid": "C30-001-G0002",
+   "type": "mcq",
+   "prompt": "「我不是学生。」选出礼貌体句末。\n私は学生（　）。",
+   "options": [
+    "ではありませんでした",
+    "ではありません",
+    "でした",
+    "です"
+   ],
+   "h": "309e8775",
+   "oh": [
+    "32006d24",
+    "309e8775",
+    "bfd54d54",
+    "5fe0278d"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0002"
+   ]
+  },
+  {
+   "id": "C30-001-G0006",
+   "qid": "C30-001-G0006",
+   "type": "mcq",
+   "prompt": "「这是老师的伞。」请选择标记所属的助词。\nこれは先生（　）傘です。",
+   "options": [
+    "へ",
+    "と",
+    "が",
+    "の"
+   ],
+   "h": "eb256431",
+   "oh": [
+    "fd258087",
+    "ed256757",
+    "c9252eab",
+    "eb256431"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0006"
+   ]
+  },
+  {
+   "id": "C30-001-G0016",
+   "qid": "C30-001-G0016",
+   "type": "mcq",
+   "prompt": "「找一个安静的地方。」请选择放在名词前的形式。\n（　）場所を探します。",
+   "options": [
+    "静かで",
+    "静かな",
+    "静かです",
+    "静かに"
+   ],
+   "h": "c4aa1a25",
+   "oh": [
+    "c7aa1ede",
+    "c4aa1a25",
+    "d7e73e85",
+    "c3aa1892"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0016"
+   ]
+  },
+  {
+   "id": "C30-001-G0001",
+   "qid": "C30-001-G0001",
+   "type": "mcq",
    "prompt": "「这是书。」选出礼貌体句末。\nこれは本（　）。",
    "options": [
     "ではありません",
@@ -379,12 +572,63 @@
     "bfd54d54",
     "32006d24"
    ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
    "knowledge_ids": [
     "G0001"
+   ]
+  },
+  {
+   "id": "C30-001-G0005",
+   "qid": "C30-001-G0005",
+   "type": "mcq",
+   "prompt": "「哪一个是你的？」请选择指示词。\nかばんが三つあります。あなたのは（　）ですか。",
+   "options": [
+    "どの",
+    "どれ",
+    "それ",
+    "どこ"
    ],
+   "h": "6c54058",
+   "oh": [
+    "68c5da9e",
+    "6c54058",
+    "6f9f68c",
+    "55c5bcb5"
+   ],
+   "day": 1,
+   "group": "grammar",
    "capability": "usage",
-   "group": "grammar"
+   "knowledge_ids": [
+    "G0005"
+   ]
+  },
+  {
+   "id": "C30-001-G0003",
+   "qid": "C30-001-G0003",
+   "type": "mcq",
+   "prompt": "「昨天是周日。」选出礼貌体句末。\n昨日は日曜日（　）。",
+   "options": [
+    "ではありません",
+    "ではありませんでした",
+    "です",
+    "でした"
+   ],
+   "h": "bfd54d54",
+   "oh": [
+    "309e8775",
+    "32006d24",
+    "5fe0278d",
+    "bfd54d54"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0003"
+   ]
   }
  ],
- "listening_material": null
+ "sentences": []
 }

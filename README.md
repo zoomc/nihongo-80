@@ -1,3 +1,11 @@
+# Nihongo 30 · 韩日对照沟通课
+
+前 10 天速查高频语法，后 20 天练生活、商务和软件客户现场。每天 15 个场景骨架句配假名、设备朗读、韩语和中文用法提示。软件日语词表独立查阅。
+
+[课程首页](https://nihongo80.cmjfire.workers.dev/) · [软件词表](https://nihongo80.cmjfire.workers.dev/software-terms.html) · [学习计划](plan/course-30.md)
+
+## 历史项目说明
+
 # Nihongo 150 · 个人 N3 → N2 学习系统
 
 150 天的日语资源与会话教学。适合中文母语、朝鲜族（韩语母语级）学习者：借语法迁移，把时间放在词汇、语法和间隔复习。

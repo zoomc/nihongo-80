@@ -503,9 +503,9 @@ function progressIdList(value: unknown, max: number): string[] | null {
 }
 
 /** 字段白名单 + 逐项校验；返回规范化对象（未知字段一律丢弃）或错误 reason。 */
-function parseProgressBody(body: ProgressObject): ProgressObject | string {
-  if (body.v !== 4) return "bad_version";
-  const day = strictInt(body.day, 1, 150);
+function parseProgressBody(body: ProgressObject, current: boolean): ProgressObject | string {
+  if (body.v !== (current ? 5 : 4)) return "bad_version";
+  const day = strictInt(body.day, 1, current ? 30 : 150);
   if (day === null) return "bad_day";
 
   const requiredIds = progressIdList(body.required_ids, PROGRESS_MAX_IDS);
@@ -569,7 +569,7 @@ function parseProgressBody(body: ProgressObject): ProgressObject | string {
   if (typeof body.note === "string" && body.note.length > PROGRESS_MAX_NOTE) return "note_too_large";
 
   return {
-    v: 4,
+    v: current ? 5 : 4,
     day,
     completed_at: typeof body.completed_at === "string" ? body.completed_at.slice(0, 40) : "",
     required_ids: requiredIds,
@@ -601,18 +601,20 @@ async function progressBudget(db: D1Database, key: string, limit: number): Promi
 
 async function handleGetProgress(env: Env, url: URL, origin: string | null): Promise<Response> {
   const db = env.DB!;
+  const current = url.pathname === "/api/course-progress";
+  const table = current ? "study_progress_30" : "study_progress_120";
   const dayParam = url.searchParams.get("day");
   const latestParam = url.searchParams.get("latest");
   try {
     let res: D1Result<Record<string, unknown>>;
     if (dayParam !== null) {
-      const day = strictInt(dayParam, 1, 150);
+      const day = strictInt(dayParam, 1, current ? 30 : 150);
       if (day === null) return jsonResponse({ ok: false, reason: "bad_query" }, 400, origin);
-      res = await db.prepare("SELECT day,server_ts,completed_at,payload,accuracy,self_reported FROM study_progress_120 WHERE day=?")
+      res = await db.prepare(`SELECT day,server_ts,completed_at,payload,accuracy,self_reported FROM ${table} WHERE day=?`)
         .bind(day).all<Record<string, unknown>>();
     } else if (latestParam !== null && latestParam !== "0") {
       const limit = asInt(url.searchParams.get("limit"), PROGRESS_LIMIT_DEFAULT, 1, 150) ?? PROGRESS_LIMIT_DEFAULT;
-      res = await db.prepare("SELECT day,server_ts,completed_at,payload,accuracy,self_reported FROM study_progress_120 ORDER BY server_ts DESC, day DESC LIMIT ?")
+      res = await db.prepare(`SELECT day,server_ts,completed_at,payload,accuracy,self_reported FROM ${table} ORDER BY server_ts DESC, day DESC LIMIT ?`)
         .bind(limit).all<Record<string, unknown>>();
     } else {
       return jsonResponse({ ok: false, reason: "bad_query" }, 400, origin);
@@ -669,9 +671,15 @@ async function handleProgress(request: Request, env: Env, url: URL): Promise<Res
   } catch {
     return jsonResponse({ ok: false, reason: "bad_json" }, 400, corsOrigin);
   }
-  const normalized = parseProgressBody(body);
+  const current = url.pathname === "/api/course-progress";
+  const normalized = parseProgressBody(body, current);
   if (typeof normalized === "string") {
     return jsonResponse({ ok: false, reason: normalized }, 400, corsOrigin);
+  }
+  if (current && (!(normalized.questions as ProgressObject[]).length ||
+      (normalized.questions as ProgressObject[]).some(q => !String(q.qid).startsWith(
+        "C30-" + String(normalized.day).padStart(3, "0") + "-")))) {
+    return jsonResponse({ ok: false, reason: "bad_course_progress" }, 400, corsOrigin);
   }
   const db = env.DB;
   if (!db) return jsonResponse({ ok: false, reason: "no_db" }, 503, corsOrigin);
@@ -687,7 +695,8 @@ async function handleProgress(request: Request, env: Env, url: URL): Promise<Res
     }
     const day = normalized.day as number;
     const payload = JSON.stringify(normalized);
-    await db.prepare(`INSERT INTO study_progress_120(day,server_ts,completed_at,payload,accuracy,self_reported)
+    const table = current ? "study_progress_30" : "study_progress_120";
+    await db.prepare(`INSERT INTO ${table}(day,server_ts,completed_at,payload,accuracy,self_reported)
       VALUES(?,?,?,?,?,1)
       ON CONFLICT(day) DO UPDATE SET server_ts=excluded.server_ts,
         completed_at=excluded.completed_at, payload=excluded.payload,
@@ -746,32 +755,35 @@ async function handleCourseAccount(request: Request, env: Env, url: URL): Promis
       }
       return sessionResponse(id, body.code);
     }
-    if (action !== "state" || !["GET", "POST"].includes(request.method)) return fail("method_not_allowed", 405);
+    if (!["state", "state30"].includes(action ?? "") || !["GET", "POST"].includes(request.method)) return fail("method_not_allowed", 405);
     if (!account) return fail("not_logged_in", 401);
+    const maxDay = action === "state30" ? 30 : 150;
+    const [daysColumn, lastColumn, openedColumn] = action === "state30"
+      ? ["days_30", "last_day_30", "opened_at_30"] : ["days", "last_day", "opened_at"];
     if (request.method === "POST") {
       if (!request.headers.get("content-type")?.startsWith("application/json")) return fail("bad_json", 400);
       const body = await readJson(request, 4096);
       if (typeof body === "string") return fail(body, 400);
       const { days, last, opened } = body;
       if (body.account !== account) return fail("different_account", 409);
-      if (!Array.isArray(days) || days.length > 150 || days.some(day => typeof day !== "number" || strictInt(day, 1, 150) === null) ||
-          typeof last !== "number" || strictInt(last, 0, 150) === null ||
+      if (!Array.isArray(days) || days.length > maxDay || days.some(day => typeof day !== "number" || strictInt(day, 1, maxDay) === null) ||
+          typeof last !== "number" || strictInt(last, 0, maxDay) === null ||
           typeof opened !== "number" || strictInt(opened, 0, Date.now() + 300000) === null || (last === 0 && opened !== 0)) {
         return fail("bad_state", 400);
       }
       await db.prepare(`UPDATE course_accounts SET
-        days=(SELECT json_group_array(day) FROM (
-          SELECT value AS day FROM json_each(course_accounts.days)
+        ${daysColumn}=(SELECT json_group_array(day) FROM (
+          SELECT value AS day FROM json_each(course_accounts.${daysColumn})
           UNION SELECT value FROM json_each(?1) ORDER BY day)),
-        last_day=CASE WHEN ?3 > opened_at THEN ?2 ELSE last_day END,
-        opened_at=max(opened_at, ?3) WHERE id=?4`).bind(JSON.stringify(days), last, opened, account).run();
+        ${lastColumn}=CASE WHEN ?3 > ${openedColumn} THEN ?2 ELSE ${lastColumn} END,
+        ${openedColumn}=max(${openedColumn}, ?3) WHERE id=?4`).bind(JSON.stringify(days), last, opened, account).run();
     }
-    const row = await db.prepare("SELECT days,last_day,opened_at FROM course_accounts WHERE id=?")
+    const row = await db.prepare(`SELECT ${daysColumn} AS days,${lastColumn} AS last_day,${openedColumn} AS opened_at FROM course_accounts WHERE id=?`)
       .bind(account).first<{days: string; last_day: number; opened_at: number}>();
     if (!row) return fail("not_logged_in", 401);
     const days = new Set<number>();
     for (const day of JSON.parse(row.days) as number[]) {
-      if (Number.isInteger(day) && day >= 1 && day <= 150) days.add(day);
+      if (Number.isInteger(day) && day >= 1 && day <= maxDay) days.add(day);
     }
     return jsonResponse({ ok: true, account, days: [...days].sort((a, b) => a - b),
       last: row.last_day, opened: row.opened_at }, 200, null);
@@ -802,7 +814,7 @@ export default {
 
     // 独立分支：/api/progress 需允许 production/preview/本地回环三类 Origin，
     // 不能套用只认同源的 rejectCrossOrigin，也不改动既有路由数组的任何行为。
-    if (url.pathname === "/api/progress") {
+    if (["/api/progress", "/api/course-progress"].includes(url.pathname)) {
       return handleProgress(request, env, url);
     }
 

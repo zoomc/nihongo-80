@@ -93,7 +93,7 @@ column-gap:clamp(12px,4vw,44px);align-items:start;text-align:left}
 .ex .speak{margin:2px 0}
 .kana-line{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:1px}
 .ko-read{font-size:14px;color:var(--accent);margin-top:2px;letter-spacing:.02em;overflow-wrap:anywhere}
-.ko-read .lb{font-size:10px;color:var(--muted);letter-spacing:0;margin-right:6px;vertical-align:1px}
+.ko-read .lb{font-size:11px;color:var(--muted);letter-spacing:0;margin-right:6px;vertical-align:1px}
 .zh{font-size:16px;margin-top:2px;overflow-wrap:anywhere}
 .ko{font-size:12.5px;color:var(--muted);margin-top:2px}
 .ex{margin-top:8px;padding-left:10px;border-left:2px solid var(--line)}
@@ -107,9 +107,11 @@ ruby rt{font-size:.55em;color:var(--muted);font-weight:400}
 border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer}
 .rates button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .pattern{font-size:21px;font-weight:700;overflow-wrap:anywhere}
-.grammar-transfer{margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--bg);overflow-wrap:anywhere}
-.grammar-transfer strong{display:block;font-size:1.13rem;line-height:1.5}
-.grammar-transfer .small{margin-top:3px}
+.grammar-transfer{margin:0 0 5px;font-size:1.13rem;line-height:1.5;overflow-wrap:anywhere}
+.grammar-example .ex-ja{font-weight:600}
+.grammar-example .ko-cue{margin:0 0 3px}
+.grammar-note{margin-top:10px}
+.gcard .show-all{position:relative;z-index:1}
 .grammar-trap{margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);
 border-radius:10px;background:var(--bg);overflow-wrap:anywhere}
 .grammar-trap strong{display:block;font-size:13px;color:var(--bad);margin-bottom:6px}
@@ -121,7 +123,6 @@ border-radius:10px;background:var(--bg);overflow-wrap:anywhere}
 .conn{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .ko-box{background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0;font-size:13px}
 .gcard{border-top:1px dashed var(--line);padding:14px 0}
-.gcard:first-child{border-top:0;padding-top:0}
 .listen-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px}
 audio{width:100%;margin:6px 0}
 .passage{white-space:pre-line;padding:12px;background:var(--bg);border-radius:8px;margin-bottom:10px}
@@ -184,7 +185,7 @@ function applyScope(sec,mode){
   PEEK.btn.disabled=false;PEEK.btn.textContent=PEEK.label;PEEK=null}
  $$('[data-role]',sec).forEach(function(el){
   var r=el.getAttribute('data-role');
-  var hide=mode===r;
+  var hide=mode===r||(r==='note'&&mode!=='all');
   el.classList.toggle('mask',hide);if(!hide)el.classList.remove('peek');
   if(hide){el.setAttribute('tabindex','0');el.setAttribute('aria-label','内容已遮盖，点击临时查看')}
   else{el.removeAttribute('tabindex');el.removeAttribute('aria-label')}
@@ -646,12 +647,16 @@ def ruby_text(ja, mapping):
     return "".join(out)
 
 
-def example_html(ex, mapping, ko=""):
+def example_html(ex, mapping, ko="", *, korean_first=False):
     """例句：韩语读音 → 日语（含当天词的 ruby）→ 中文。"""
     if not ex or not ex.get("ja"):
         return ""
     ja = ex.get("ja", "")
     ko_html = ('<div class="ex-ko" data-role="ja" lang="ko">%s</div>' % esc(ko)) if ko else ""
+    if korean_first:
+        return ('<div class="ex grammar-example"><div class="ko-cue" data-role="zh" lang="ko">%s</div>'
+                '<div class="ex-ja" data-role="ja" lang="ja">%s</div>%s%s</div>'
+                % (esc(ex["ko"]), ruby_text(ja, mapping), ko_html, speak_button(ja)))
     return ('<div class="ex">%s'
             '<div class="ex-ja" data-role="ja" lang="ja">%s</div>'
             '%s'
@@ -761,17 +766,13 @@ def build_vocab_html(day, vocab, kanji, reader):
 
 
 def build_grammar_html(day, grammar, reader):
-    out = []
+    out = ['<p class="small">先读韩语，试着说出日语。点右下角「遮日语」可以盖住答案。</p>']
     for gid in day["new_grammar_ids"]:
         g = grammar[gid]
         pattern = g["pattern"]
-        exs = "".join(example_html(e, [], reader.hangul(e.get("ja", "")))
+        exs = "".join(example_html(e, [], reader.hangul(e["ja"]), korean_first=True)
                       for e in (g.get("examples") or [])[:3])
-        ko = ('<div class="grammar-transfer ko-box" data-role="zh">'
-              '<span class="small">韩语对应</span><strong lang="ko">%s</strong>%s</div>'
-              % (esc(g["ko_equiv"]), '<div class="small">%s</div>' % esc(g["ko_diff"]) if g.get("ko_diff") else "")
-              ) if g.get("ko_equiv") else ""
-        usage = ('<div class="small" data-role="zh">%s</div>' % esc(g.get("usage", ""))) if g.get("usage") else ""
+        note = g.get("ko_diff") or g.get("usage") or g["meaning_zh"]
         traps = [e for e in (g.get("common_errors") or []) if e.get("wrong") and e.get("fix")][:2]
         trap = ""
         if traps:
@@ -779,21 +780,19 @@ def build_grammar_html(day, grammar, reader):
                     % "".join(
                         '<li><span class="trap-bad" data-role="ja">✗ %s</span>'
                         '<span class="trap-good" data-role="ja">✓ %s</span>'
-                        '<span class="trap-why" data-role="zh">%s</span></li>'
+                        '<span class="trap-why" data-role="note">%s</span></li>'
                         % (esc(e.get("wrong")), esc(e.get("fix")), esc(e.get("why", "")))
                         for e in traps))
         out.append(
-            '<div class="gcard">'
+            '<article class="gcard">'
+            '<h3 class="grammar-transfer ko-cue" data-role="zh" lang="ko">%s</h3>'
             '<button class="show-all" type="button" data-show-all aria-label="临时显示三种语言 10 秒" hidden>显示</button>'
             '<div class="pattern" data-role="ja" lang="ja">%s</div>'
-            '%s'
-            '<div class="zh" data-role="zh">%s</div>'
-            '<div class="conn" data-role="ja">%s</div>'
-            '%s%s%s%s</div>'
-            % (esc(pattern), ko_read_line(pattern_ko(g, reader)),
-               esc(g["meaning_zh"]), esc(g.get("connection", "")),
-               usage, ko, exs, trap))
-    return "".join(out) or '<p class="small">今天没有新语法。</p>'
+            '%s%s<div class="grammar-note small" data-role="note">%s</div>'
+            '<div class="conn" data-role="ja">%s</div>%s</article>'
+            % (esc(g["ko_equiv"]), esc(pattern), ko_read_line(pattern_ko(g, reader)),
+               exs, esc(note), esc(g.get("connection", "")), trap))
+    return "".join(out)
 
 
 # ---------------------------------------------------------------------------
@@ -823,24 +822,27 @@ def build_word_forms_html(days):
         cards = []
         for card in day["cards"]:
             rows = "".join(
-                '<div class="form-example"><div lang="ja"><strong>%s</strong>'
-                '<div class="kana-line">%s</div></div><div lang="ko">%s</div>%s</div>'
-                % (esc(ja), esc(kana), esc(ko), speak_button(ja.replace("／", "。")))
+                '<div class="form-example"><div class="ko-cue" lang="ko">%s</div>'
+                '<div lang="ja"><strong>%s</strong>%s</div>%s</div>'
+                % (esc(ko), esc(ja), kana_line(ja, kana), speak_button(ja.replace("／", "。")))
                 for ja, kana, ko in card["items"])
             cards.append(
-                '<article class="situation-item"><h3>%s</h3><p class="form-transfer" lang="ko">%s</p>'
-                '<p class="small">%s</p>%s</article>'
-                % (esc(card["title"]), esc(card["ko"]), esc(card["note"]), rows))
-        checks = "".join('<details class="form-check"><summary>%s</summary><p>%s</p></details>'
-                         % (esc(prompt), esc(answer)) for prompt, answer in day["checks"])
+                '<article class="situation-item"><h3 class="ko-cue" lang="ko">%s</h3>'
+                '%s<p class="small">%s。%s</p></article>'
+                % (esc(card["ko"]), rows, esc(card["title"]), esc(card["note"])))
+        checks = "".join('<details class="form-check"><summary><span lang="ko">%s</span></summary>'
+                         '<p lang="ja">%s</p><p class="small">%s</p></details>'
+                         % (esc(prompt), esc(answer), esc(note)) for prompt, answer, note in day["checks"])
         sections.append(
             f'<section class="card" id="forms-{n}"><h2>第 {n} 天 · {esc(day["title"])}</h2>'
-            f'<p>{esc(day["goal"])}</p>' + "".join(cards) + '<h3>开口自测</h3>' + checks + '</section>')
+            f'<p>{esc(day["goal"])}</p>' + "".join(cards)
+            + '<h3>开口自测</h3><p class="small">看韩语说日语，再点开核对。</p>' + checks + '</section>')
     sources = (
         '<section class="card"><h2>参考资料</h2><div class="home-resources">'
         '<a href="https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf">JF《いろどり》语法总表</a>'
         '<a href="https://marugoto.jpf.go.jp/assets/docs/teacher/resource/intermediate1/intermediate1_teaching_topic.pdf">JF《まるごと》中级教学资料</a>'
         '<a href="https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=72238">韩国国立国语院《韩国语基础词典》</a>'
+        '<a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002983687">韩日进行与结果状态对照研究</a>'
         '</div></section>')
     return ('<h1 tabindex="-1">常用词活用与近义辨析</h1>'
             '<p>每天约 20 分钟。先看韩语说出日语，再朗读、核对假名，最后做三道开口自测。</p>'

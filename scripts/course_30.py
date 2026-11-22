@@ -69,7 +69,7 @@ def build():
         stage = "语法速查" if not scene else "生活与社交" if number <= 20 else "商务与软件现场"
         days.append(dict(
             day=number, phase=stage, phase_name=stage, theme=topic, scene=topic,
-            can_do=scene["goal"] if scene else "用韩语回忆句意，并在日语场景中选对接续和语气。",
+            can_do=scene["goal"] if scene else "看到韩语提示，能说出对应的日语，并选对接续和语气。",
             minutes=35 if scene else 30, course_version=30,
             objectives=[scene["goal"] if scene else "辨认日语接续和语体"],
             completion="当天单选题全部作答且正确率 ≥70%",

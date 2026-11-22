@@ -19,7 +19,7 @@ function applyScope(sec,mode){
   PEEK.btn.disabled=false;PEEK.btn.textContent=PEEK.label;PEEK=null}
  $$('[data-role]',sec).forEach(function(el){
   var r=el.getAttribute('data-role');
-  var hide=mode===r;
+  var hide=mode===r||(r==='note'&&mode!=='all');
   el.classList.toggle('mask',hide);if(!hide)el.classList.remove('peek');
   if(hide){el.setAttribute('tabindex','0');el.setAttribute('aria-label','内容已遮盖，点击临时查看')}
   else{el.removeAttribute('tabindex');el.removeAttribute('aria-label')}

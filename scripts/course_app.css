@@ -39,3 +39,17 @@ main>h1:focus{outline:none}
 .term-list dd{margin:0}
 .home-lessons{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
 .home-lessons a{width:auto;min-height:44px;padding:9px 12px;text-align:left}
+
+.module-links,.form-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:8px}
+.module-links a,.form-index a{display:block;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.module-links small{margin-inline-start:6px;color:var(--muted)}
+.form-transfer{margin:.3rem 0;font-weight:650}
+.form-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:start;gap:8px 12px;padding-block:.65rem}
+.form-check{border-top:1px solid var(--line);padding-block:.55rem}
+.form-check summary{cursor:pointer;min-height:28px}
+.form-check p{margin:.4rem 0 0}
+@media(max-width:440px){
+  .form-example{grid-template-columns:minmax(0,1fr) auto}
+  .form-example [lang=ko]{grid-column:1}
+  .form-example [data-speak]{grid-column:2;grid-row:1}
+}

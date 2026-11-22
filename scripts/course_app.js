@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const route = /^\/(?:index\.html|day-(?:00[1-9]|0[12]\d|030)\.html|review\.html|software-terms\.html)?$/;
+  const route = /^\/(?:index\.html|day-(?:00[1-9]|0[12]\d|030)\.html|review\.html|software-terms\.html|word-forms\.html)?$/;
   const main = () => document.querySelector('main');
   let active;
   let request;

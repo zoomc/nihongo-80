@@ -813,6 +813,41 @@ def build_situation_html(scene):
             % (esc(scene["goal"]), esc(scene["tip"]))) + "".join(cards)
 
 
+def build_word_forms_html(days):
+    if [day["day"] for day in days] != list(range(1, 6)):
+        raise ValueError("Word forms needs five ordered lessons")
+    links, sections = [], []
+    for day in days:
+        n = day["day"]
+        links.append(f'<a href="#forms-{n}">第 {n} 天 · {esc(day["title"])}</a>')
+        cards = []
+        for card in day["cards"]:
+            rows = "".join(
+                '<div class="form-example"><div lang="ja"><strong>%s</strong>'
+                '<div class="kana-line">%s</div></div><div lang="ko">%s</div>%s</div>'
+                % (esc(ja), esc(kana), esc(ko), speak_button(ja.replace("／", "。")))
+                for ja, kana, ko in card["items"])
+            cards.append(
+                '<article class="situation-item"><h3>%s</h3><p class="form-transfer" lang="ko">%s</p>'
+                '<p class="small">%s</p>%s</article>'
+                % (esc(card["title"]), esc(card["ko"]), esc(card["note"]), rows))
+        checks = "".join('<details class="form-check"><summary>%s</summary><p>%s</p></details>'
+                         % (esc(prompt), esc(answer)) for prompt, answer in day["checks"])
+        sections.append(
+            f'<section class="card" id="forms-{n}"><h2>第 {n} 天 · {esc(day["title"])}</h2>'
+            f'<p>{esc(day["goal"])}</p>' + "".join(cards) + '<h3>开口自测</h3>' + checks + '</section>')
+    sources = (
+        '<section class="card"><h2>参考资料</h2><div class="home-resources">'
+        '<a href="https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf">JF《いろどり》语法总表</a>'
+        '<a href="https://marugoto.jpf.go.jp/assets/docs/teacher/resource/intermediate1/intermediate1_teaching_topic.pdf">JF《まるごと》中级教学资料</a>'
+        '<a href="https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=72238">韩国国立国语院《韩国语基础词典》</a>'
+        '</div></section>')
+    return ('<h1 tabindex="-1">常用词活用与近义辨析</h1>'
+            '<p>每天约 20 分钟。先看韩语说出日语，再朗读、核对假名，最后做三道开口自测。</p>'
+            '<nav class="form-index" aria-label="五天专题目录">' + "".join(links)
+            + '</nav>' + "".join(sections) + sources)
+
+
 def build_terms_html(groups):
     links = []
     sections = []
@@ -1092,8 +1127,12 @@ def main(daily_by_day=None):
                   '<details data-start="%d" data-end="%d"><summary>%s</summary>'
                   '<ul class="home-lessons">%s</ul></details></div></section>'
                   % (start, end, label, lessons))
+    links += ('<section class="card"><h2>专题与复习</h2><nav class="module-links" aria-label="专题与复习">'
+              '<a href="word-forms.html">常用词活用与近义辨析 <small>5 天</small></a>'
+              '<a href="software-terms.html">软件日语词表</a>'
+              '<a href="review.html">语法复习与错题</a></nav></section>')
     links += ('<section class="card"><h2>学习资源</h2><nav class="home-resources" aria-label="学习资源">'
-              '<a href="resources.html">N3 官方练习</a>'
+              '<a href="resources.html">官方学习资源</a><a href="n2.html">JLPT 样题</a><a href="listening.html">真人听力</a>'
               '<a href="library.html">听读资料</a></nav></section>')
     home = ('<h1 tabindex="-1">Nihongo 30</h1><p class="small">10 天韩日语法速查 · 20 天生活与软件现场 · 300 个骨架句</p>'
             + links + '<details class="progress-transfer"><summary>安装与迁移进度</summary>'
@@ -1188,11 +1227,13 @@ def main(daily_by_day=None):
 
     terms_body = build_terms_html(read_course_data("software_terms.json"))
     (OUT / "software-terms.html").write_text(app_page("软件现场词表", terms_body), encoding="utf-8")
+    forms_body = build_word_forms_html(read_course_data("word_forms.json"))
+    (OUT / "word-forms.html").write_text(app_page("常用词活用与近义辨析", forms_body), encoding="utf-8")
     worker = (ROOT / "scripts/course_sw.js").read_text(encoding="utf-8")
     revision = hashlib.sha256((CSS + JS + study_ui.CSS + study_ui.JS + schedule_js
                                + app_css + "".join(app_sources.values()) + home + APP_HEAD + APP_NAV
-                               + review_body + terms_body + worker + lesson_revision.hexdigest()).encode()).hexdigest()[:12]
-    for page in [OUT / name for name in ("index.html", "review.html", "software-terms.html")] + list(OUT.glob("day-*.html")):
+                               + review_body + terms_body + forms_body + worker + lesson_revision.hexdigest()).encode()).hexdigest()[:12]
+    for page in [OUT / name for name in ("index.html", "review.html", "software-terms.html", "word-forms.html")] + list(OUT.glob("day-*.html")):
         page.write_text(page.read_text(encoding="utf-8").replace("__APP_RELEASE__", revision), encoding="utf-8")
     (OUT / "sw.js").write_text(worker.replace("__REVISION__", revision), encoding="utf-8")
     (OUT / "version.json").write_text(json.dumps({"version": revision}), encoding="utf-8")

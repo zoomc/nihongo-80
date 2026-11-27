@@ -1,7 +1,7 @@
-const C = 'nh80-v21-eded6bd6f511';
+const C = 'nh80-v21-6bc8d73d41e3';
 const shell = ['/index.html', '/assets/app.css', '/assets/course_progress.js',
   '/assets/review_schedule.js', '/assets/app.js', '/assets/study.js',
-  '/assets/course_sync.js', '/assets/course_version.js', '/assets/course_app.js'];
+  '/assets/course_sync.js', '/assets/course_version.js', '/assets/course_app.js', '/assets/wago.js', '/wago.html'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(C).then(cache => cache.addAll(shell)).then(() => self.skipWaiting()));

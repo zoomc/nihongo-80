@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "和語速背詞庫",
+  "type": "array",
+  "minItems": 10,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "kana", "pitch", "kanji", "zh", "ko", "hook", "quiz_sentence", "distractors"],
+    "properties": {
+      "id": {"type": "string", "minLength": 1},
+      "kana": {"type": "string", "pattern": "^[ぁ-ゖ]+$"},
+      "pitch": {"type": "string", "pattern": "^[⓪①②③④⑤⑥⑦⑧⑨⑩]$"},
+      "kanji": {"type": "string", "minLength": 1},
+      "zh": {"type": "string", "minLength": 1},
+      "ko": {"type": "string", "minLength": 1},
+      "hook": {"type": "string", "minLength": 1, "maxLength": 30},
+      "quiz_sentence": {"type": "string", "pattern": "^(?:(?!（　）).)*（　）(?:(?!（　）).)*$"},
+      "distractors": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "uniqueItems": true,
+        "items": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

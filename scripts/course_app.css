@@ -50,3 +50,37 @@ main>h1:focus{outline:none}
 .form-check{border-top:1px solid var(--line);padding-block:.55rem}
 .form-check summary{cursor:pointer;min-height:28px}
 .form-check p{margin:.4rem 0 0}
+
+body:has([data-wago]) .account-panel{display:none}
+.wago{max-width:580px;margin:0 auto}
+.wago h1{font-size:clamp(25px,6vw,32px);line-height:1.25;margin:4px 0 14px}
+.wago h2{margin:0}
+.wago button{min-height:44px}
+.wago-toolbar,.wago-groups,.wago-prompt,.wago-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.wago-toolbar{justify-content:space-between;margin-bottom:10px}
+.wago-groups button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.wago-list{padding:0;margin:10px 0;list-style:none;border-block:1px solid var(--line)}
+.wago-word+.wago-word{border-top:1px solid var(--line)}
+.wago-row{display:flex;align-items:center;gap:8px;min-height:48px}
+.wago-flip{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:4px 8px;text-align:start;border:0;
+  background:none;color:var(--ink);font:inherit;font-weight:700;font-size:24px;cursor:pointer}
+.wago-pitch,.wago-meta,.wago-option-secondary{color:var(--muted);font-size:14px}
+.wago-audio{flex:none;margin-inline-end:4px;padding-inline:12px}
+.wago-gloss{padding:2px 8px 12px;line-height:1.55}
+.wago-gloss>span{margin-inline-start:8px}
+.wago-gloss p,.wago-feedback p{margin:5px 0 0}
+.wago-meta{margin:14px 0 0}
+.wago-actions{align-items:stretch;margin-top:14px}
+.wago-actions .primary{flex:1 1 230px;font-weight:700}
+.wago-instruction{margin:12px 0 2px;color:var(--muted);font-size:14px}
+.wago-prompt,.wago-sentence{margin:0 0 18px;min-height:50px}
+.wago-kana{font-size:clamp(30px,8vw,44px);line-height:1.12}
+.wago-sentence{font-size:20px;font-weight:650;overflow-wrap:anywhere}
+.wago-options{display:grid;gap:8px}
+.wago-option{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;text-align:start;min-height:52px;padding:10px 13px}
+.wago-option.is-correct{border-color:var(--ok);outline:1px solid var(--ok);outline-offset:-1px}
+.wago-option.is-wrong{border-color:var(--bad)}
+.wago-answer-state{margin-inline-start:auto;color:var(--muted);font-size:13px}
+.wago-feedback:not(:empty){margin:14px 0 9px}
+.wago-next{width:100%}
+.wago-result{font-size:20px;font-weight:700}

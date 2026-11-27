@@ -1024,7 +1024,7 @@ def main(daily_by_day=None):
     app_css = (ROOT / "scripts/course_app.css").read_text(encoding="utf-8")
     (OUT / "assets/app.css").write_text(CSS + study_ui.CSS + app_css, encoding="utf-8")
     app_sources = {}
-    for name in ("course_app", "course_progress", "course_sync", "course_version"):
+    for name in ("course_app", "course_progress", "course_sync", "course_version", "wago"):
         source = (ROOT / ("scripts/" + name + ".js")).read_text(encoding="utf-8")
         app_sources[name] = source
         (OUT / ("assets/" + name + ".js")).write_text(source, encoding="utf-8")
@@ -1130,6 +1130,7 @@ def main(daily_by_day=None):
                   '<ul class="home-lessons">%s</ul></details></div></section>'
                   % (start, end, label, lessons))
     links += ('<section class="card"><h2>专题与复习</h2><nav class="module-links" aria-label="专题与复习">'
+              '<a href="wago.html">和语高强度速背 <small>20 词</small></a>'
               '<a href="word-forms.html">常用词活用与近义辨析 <small>5 天</small></a>'
               '<a href="software-terms.html">软件日语词表</a>'
               '<a href="review.html">语法复习与错题</a></nav></section>')
@@ -1231,11 +1232,15 @@ def main(daily_by_day=None):
     (OUT / "software-terms.html").write_text(app_page("软件现场词表", terms_body), encoding="utf-8")
     forms_body = build_word_forms_html(read_course_data("word_forms.json"))
     (OUT / "word-forms.html").write_text(app_page("常用词活用与近义辨析", forms_body), encoding="utf-8")
+    from wago import build_wago_html
+
+    wago_body = build_wago_html(read_course_data("wago.json"))
+    (OUT / "wago.html").write_text(app_page("和语高强度速背", wago_body), encoding="utf-8")
     worker = (ROOT / "scripts/course_sw.js").read_text(encoding="utf-8")
     revision = hashlib.sha256((CSS + JS + study_ui.CSS + study_ui.JS + schedule_js
                                + app_css + "".join(app_sources.values()) + home + APP_HEAD + APP_NAV
-                               + review_body + terms_body + forms_body + worker + lesson_revision.hexdigest()).encode()).hexdigest()[:12]
-    for page in [OUT / name for name in ("index.html", "review.html", "software-terms.html", "word-forms.html")] + list(OUT.glob("day-*.html")):
+                               + review_body + terms_body + forms_body + wago_body + worker + lesson_revision.hexdigest()).encode()).hexdigest()[:12]
+    for page in [OUT / name for name in ("index.html", "review.html", "software-terms.html", "word-forms.html", "wago.html")] + list(OUT.glob("day-*.html")):
         page.write_text(page.read_text(encoding="utf-8").replace("__APP_RELEASE__", revision), encoding="utf-8")
     (OUT / "sw.js").write_text(worker.replace("__REVISION__", revision), encoding="utf-8")
     (OUT / "version.json").write_text(json.dumps({"version": revision}), encoding="utf-8")

@@ -1,10 +1,11 @@
 (function () {
   'use strict';
-  const route = /^\/(?:index\.html|day-(?:00[1-9]|0[12]\d|030)\.html|review\.html|software-terms\.html|word-forms\.html)?$/;
+  const route = /^\/(?:index\.html|day-(?:00[1-9]|0[12]\d|030)\.html|review\.html|software-terms\.html|word-forms\.html|wago\.html)?$/;
   const main = () => document.querySelector('main');
   let active;
   let request;
   let studyScript;
+  let wagoScript;
   let displayed = new URL(location.href);
 
   function home(root, signal) {
@@ -58,6 +59,15 @@
     if (day) NHCourse.open(day);
     home(root, signal);
     window.mountLesson(root, day, window.__PAGE__ || {}, signal);
+    const wago = root.querySelector('[data-wago]');
+    if (wago) {
+      wagoScript ||= import('/assets/wago.js').catch(error => { wagoScript = null; throw error; });
+      wagoScript.then(module => {
+        if (!signal.aborted) module.mountWago(wago, signal);
+      }).catch(() => {
+        if (!signal.aborted) wago.querySelector('[data-wago-view]').textContent = '暂时无法加载，请联网后刷新。';
+      });
+    }
     if (current === 'review') {
       studyScript ||= import('/assets/study.js').catch(error => { studyScript = null; throw error; });
       studyScript.then(() => {

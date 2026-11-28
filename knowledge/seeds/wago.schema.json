@@ -17,11 +17,11 @@
     "properties": {
       "id": {
         "type": "string",
-        "minLength": 1
+        "pattern": "^W[0-9]{3,4}$"
       },
       "kana": {
         "type": "string",
-        "pattern": "^[ぁ-ゖ]+$"
+        "pattern": "^[ぁ-ゖー]+$"
       },
       "pitch": {
         "type": "string",
@@ -55,7 +55,7 @@
         "uniqueItems": true,
         "items": {
           "type": "string",
-          "minLength": 1
+          "pattern": "^W[0-9]{3,4}$"
         }
       },
       "verb": {

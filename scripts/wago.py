@@ -14,9 +14,9 @@ def build_wago_html(words, catalog):
     published = [(word["kanji"], word["kana"], word.get("verb")) for word in words]
     if source != published:
         raise ValueError("Wago teaching deck does not match the catalog order, readings, or verb types")
-    spellings = {word["kanji"]: word for word in words}
-    if len({word["id"] for word in words}) != len(words) or len(spellings) != len(words):
-        raise ValueError("Duplicate wago ID or spelling")
+    by_id = {word["id"]: word for word in words}
+    if len(by_id) != len(words) or len({(w["kanji"], w["kana"]) for w in words}) != len(words):
+        raise ValueError("Duplicate wago ID or word and reading")
     for word in words:
         distractors = word.get("distractors", [])
         choices = word.get("quiz_choices", [])
@@ -28,17 +28,17 @@ def build_wago_html(words, catalog):
                     or len(set(choices)) != 4):
                 raise ValueError(f"Invalid contextual choices: {word['id']}")
         elif (not isinstance(distractors, list) or len(distractors) != 3
-              or not set(distractors) <= spellings.keys() - {word["kanji"]}
+              or not set(distractors) <= by_id.keys() - {word["id"]}
               or len(set(distractors)) != 3):
             raise ValueError(f"Invalid distractors: {word['id']}")
         if (not required <= word.keys() <= required | optional
                 or any(not isinstance(word[key], str) or not word[key].strip()
                        for key in required - {"pitch"})
-                or not re.fullmatch(r"[ぁ-ゖ]+", word["kana"])
+                or not re.fullmatch(r"[ぁ-ゖー]+", word["kana"])
                 or not re.fullmatch(r"[⓪①②③④⑤⑥⑦⑧⑨⑩]?", word["pitch"])
                 or len(word.get("hook", "")) > 30
                 or (sentence is not None and (sentence.count("（　）") != 1
-                    or any(spelling in sentence for spelling in [word["kanji"], *distractors])))
+                    or any(spelling in sentence for spelling in [word["kanji"], *(by_id[k]["kanji"] for k in distractors)])))
                 or word.get("verb") not in (None, "五段动词", "一段动词", "不规则动词")):
             raise ValueError(f"Invalid wago entry: {word['id']}")
         for field in ("forms", "contrasts"):
@@ -49,7 +49,7 @@ def build_wago_html(words, catalog):
         if word.get("forms") and not word.get("verb"):
             raise ValueError(f"Missing conjugation class: {word['id']}")
         if sentence is None:
-            options = [word, *(spellings[spelling] for spelling in distractors)]
+            options = [word, *(by_id[k] for k in distractors)]
             if any(option["kana"] == word["kana"] for option in options[1:]):
                 raise ValueError(f"Homophone in a bare-kana or listening quiz: {word['id']}")
             for lang in ("ko", "zh"):

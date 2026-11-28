@@ -84,7 +84,6 @@ function optionLabel(word, context) {
 export function mountWago(root, signal) {
   const {words, topics} = JSON.parse(root.querySelector('[data-wago-data]').textContent);
   const byId = new Map(words.map(word => [word.id, word]));
-  const bySpelling = new Map(words.map(word => [word.kanji, word]));
   const groups = Array.from({length: words.length / GROUP_SIZE}, (_, index) =>
     words.slice(index * GROUP_SIZE, (index + 1) * GROUP_SIZE));
   const view = root.querySelector('[data-wago-view]');
@@ -164,7 +163,7 @@ export function mountWago(root, signal) {
       const index = words.indexOf(word) % GROUP_SIZE;
       const options = word.quiz_choices
         ? word.quiz_choices.map((text, slot) => ({text, id: `form-${slot}`, correct: slot === 0}))
-        : [word, ...word.distractors.map(spelling => bySpelling.get(spelling))]
+        : [word, ...word.distractors.map(id => byId.get(id))]
           .map(option => ({...option, correct: option.id === word.id}));
       return {
         word,

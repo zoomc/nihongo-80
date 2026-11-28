@@ -21,6 +21,7 @@ from pathlib import Path
 
 import ko_pron
 from daily_questions import build_daily_questions, vocabulary_display
+from wago import build_wago_html
 
 ROOT = Path(__file__).resolve().parent.parent
 SEED = ROOT / "knowledge/seeds"
@@ -1129,8 +1130,9 @@ def main(daily_by_day=None):
                   '<details data-start="%d" data-end="%d"><summary>%s</summary>'
                   '<ul class="home-lessons">%s</ul></details></div></section>'
                   % (start, end, label, lessons))
+    wago_words = read_course_data("wago.json")
     links += ('<section class="card"><h2>专题与复习</h2><nav class="module-links" aria-label="专题与复习">'
-              '<a href="wago.html">和语高强度速背 <small>20 词</small></a>'
+              f'<a href="wago.html">和语高强度速背 <small>{len(wago_words)} 词</small></a>'
               '<a href="word-forms.html">常用词活用与近义辨析 <small>5 天</small></a>'
               '<a href="software-terms.html">软件日语词表</a>'
               '<a href="review.html">语法复习与错题</a></nav></section>')
@@ -1232,9 +1234,7 @@ def main(daily_by_day=None):
     (OUT / "software-terms.html").write_text(app_page("软件现场词表", terms_body), encoding="utf-8")
     forms_body = build_word_forms_html(read_course_data("word_forms.json"))
     (OUT / "word-forms.html").write_text(app_page("常用词活用与近义辨析", forms_body), encoding="utf-8")
-    from wago import build_wago_html
-
-    wago_body = build_wago_html(read_course_data("wago.json"))
+    wago_body = build_wago_html(wago_words, read_course_data("wago-lexicon.json"))
     (OUT / "wago.html").write_text(app_page("和语高强度速背", wago_body), encoding="utf-8")
     worker = (ROOT / "scripts/course_sw.js").read_text(encoding="utf-8")
     revision = hashlib.sha256((CSS + JS + study_ui.CSS + study_ui.JS + schedule_js

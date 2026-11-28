@@ -6,23 +6,117 @@
   "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["id", "kana", "pitch", "kanji", "zh", "ko", "hook", "quiz_sentence", "distractors"],
+    "required": [
+      "id",
+      "kana",
+      "pitch",
+      "kanji",
+      "zh",
+      "ko"
+    ],
     "properties": {
-      "id": {"type": "string", "minLength": 1},
-      "kana": {"type": "string", "pattern": "^[ぁ-ゖ]+$"},
-      "pitch": {"type": "string", "pattern": "^[⓪①②③④⑤⑥⑦⑧⑨⑩]$"},
-      "kanji": {"type": "string", "minLength": 1},
-      "zh": {"type": "string", "minLength": 1},
-      "ko": {"type": "string", "minLength": 1},
-      "hook": {"type": "string", "minLength": 1, "maxLength": 30},
-      "quiz_sentence": {"type": "string", "pattern": "^(?:(?!（　）).)*（　）(?:(?!（　）).)*$"},
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "kana": {
+        "type": "string",
+        "pattern": "^[ぁ-ゖ]+$"
+      },
+      "pitch": {
+        "type": "string",
+        "pattern": "^[⓪①②③④⑤⑥⑦⑧⑨⑩]?$"
+      },
+      "kanji": {
+        "type": "string",
+        "minLength": 1
+      },
+      "zh": {
+        "type": "string",
+        "minLength": 1
+      },
+      "ko": {
+        "type": "string",
+        "minLength": 1
+      },
+      "hook": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 30
+      },
+      "quiz_sentence": {
+        "type": "string",
+        "pattern": "^(?:(?!（　）).)*（　）(?:(?!（　）).)*$"
+      },
       "distractors": {
         "type": "array",
         "minItems": 3,
         "maxItems": 3,
         "uniqueItems": true,
-        "items": {"type": "string", "minLength": 1}
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "verb": {
+        "enum": [
+          "五段动词",
+          "一段动词",
+          "不规则动词"
+        ]
+      },
+      "forms": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "contrasts": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "quiz_note": {
+        "type": "string",
+        "minLength": 1
+      },
+      "quiz_choices": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
       }
-    }
-  }
+    },
+    "oneOf": [
+      {
+        "required": [
+          "distractors"
+        ]
+      },
+      {
+        "required": [
+          "quiz_choices",
+          "quiz_sentence"
+        ]
+      }
+    ]
+  },
+  "maxItems": 1500
 }

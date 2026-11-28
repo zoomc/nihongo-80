@@ -1,33 +1,66 @@
-"""Build the independent ten-word drills from the curated wago seed."""
+"""Validate manually edited wago drills and embed the course data."""
 
 import json
 import re
 
 
-def build_wago_html(words):
-    fields = "id kana pitch kanji zh ko hook quiz_sentence distractors".split()
-    if not words or len(words) % 10:
-        raise ValueError("Wago needs groups of ten words")
-    ids = {word["id"] for word in words}
-    spellings = {word["kanji"] for word in words}
-    if len(ids) != len(words) or len(spellings) != len(words):
+def build_wago_html(words, catalog):
+    required = {"id", "kana", "pitch", "kanji", "zh", "ko"}
+    optional = {"distractors", "verb", "forms", "contrasts", "hook", "quiz_sentence", "quiz_note", "quiz_choices"}
+    if not words or len(words) % 10 or len(words) > 1500:
+        raise ValueError("Wago needs complete groups of ten, up to 1500 words")
+    groups = [group for stage in catalog["stages"] for group in stage["groups"]][:len(words) // 10]
+    source = [(word["word"], word["kana"], word.get("verb_type")) for group in groups for word in group["words"]]
+    published = [(word["kanji"], word["kana"], word.get("verb")) for word in words]
+    if source != published:
+        raise ValueError("Wago teaching deck does not match the catalog order, readings, or verb types")
+    spellings = {word["kanji"]: word for word in words}
+    if len({word["id"] for word in words}) != len(words) or len(spellings) != len(words):
         raise ValueError("Duplicate wago ID or spelling")
     for word in words:
-        distractors = word["distractors"]
-        if (set(word) != set(fields)
-                or any(not isinstance(word[key], str) or not word[key].strip() for key in fields[:-1])
+        distractors = word.get("distractors", [])
+        choices = word.get("quiz_choices", [])
+        sentence = word.get("quiz_sentence")
+        if choices:
+            if (not sentence or distractors or not isinstance(choices, list) or len(choices) != 4
+                    or any(not isinstance(choice, str) or not choice.strip() or choice in sentence
+                           for choice in choices)
+                    or len(set(choices)) != 4):
+                raise ValueError(f"Invalid contextual choices: {word['id']}")
+        elif (not isinstance(distractors, list) or len(distractors) != 3
+              or not set(distractors) <= spellings.keys() - {word["kanji"]}
+              or len(set(distractors)) != 3):
+            raise ValueError(f"Invalid distractors: {word['id']}")
+        if (not required <= word.keys() <= required | optional
+                or any(not isinstance(word[key], str) or not word[key].strip()
+                       for key in required - {"pitch"})
                 or not re.fullmatch(r"[ぁ-ゖ]+", word["kana"])
-                or not re.fullmatch(r"[⓪①②③④⑤⑥⑦⑧⑨⑩]", word["pitch"])
-                or len(word["hook"]) > 30
-                or word["quiz_sentence"].count("（　）") != 1
-                or word["kanji"] in word["quiz_sentence"]
-                or not isinstance(distractors, list)
-                or len(distractors) != 3
-                or len(set(distractors)) != 3
-                or not set(distractors) <= spellings - {word["kanji"]}):
+                or not re.fullmatch(r"[⓪①②③④⑤⑥⑦⑧⑨⑩]?", word["pitch"])
+                or len(word.get("hook", "")) > 30
+                or (sentence is not None and (sentence.count("（　）") != 1
+                    or any(spelling in sentence for spelling in [word["kanji"], *distractors])))
+                or word.get("verb") not in (None, "五段动词", "一段动词", "不规则动词")):
             raise ValueError(f"Invalid wago entry: {word['id']}")
+        for field in ("forms", "contrasts"):
+            if any(not isinstance(row, list) or len(row) != 3 or
+                   any(not isinstance(cell, str) or not cell.strip() for cell in row)
+                   for row in word.get(field, [])):
+                raise ValueError(f"Invalid {field}: {word['id']}")
+        if word.get("forms") and not word.get("verb"):
+            raise ValueError(f"Missing conjugation class: {word['id']}")
+        if sentence is None:
+            options = [word, *(spellings[spelling] for spelling in distractors)]
+            if any(option["kana"] == word["kana"] for option in options[1:]):
+                raise ValueError(f"Homophone in a bare-kana or listening quiz: {word['id']}")
+            for lang in ("ko", "zh"):
+                if len({option[lang] for option in options}) != 4:
+                    raise ValueError(f"Identical {lang} glosses in meaning quiz: {word['id']}")
+    for start in range(0, len(words), 10):
+        if sum("quiz_sentence" in word for word in words[start:start + 10]) != 3:
+            raise ValueError(f"Wago group {start // 10 + 1} needs three authored context questions")
     return ('<div class="wago" data-wago>'
             '<h1 tabindex="-1">和语高强度速背</h1>'
             '<div data-wago-view role="status">正在打开词组…</div>'
             '<script type="application/json" data-wago-data>'
-            + json.dumps(words, ensure_ascii=False).replace("<", r"\u003c") + '</script></div>')
+            + json.dumps({"words": words, "topics": [group["topic"] for group in groups]},
+                         ensure_ascii=False).replace("<", r"\u003c") + '</script></div>')

@@ -1,4 +1,4 @@
-const C = 'nh80-v21-6bc8d73d41e3';
+const C = 'nh80-v21-b3e952413341';
 const shell = ['/index.html', '/assets/app.css', '/assets/course_progress.js',
   '/assets/review_schedule.js', '/assets/app.js', '/assets/study.js',
   '/assets/course_sync.js', '/assets/course_version.js', '/assets/course_app.js', '/assets/wago.js', '/wago.html'];

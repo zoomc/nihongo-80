@@ -208,14 +208,30 @@ body:has([data-wago]) .account-panel{display:none}
 .wago-toolbar{justify-content:space-between;margin-bottom:10px}
 .wago-groups button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
 .wago-list{padding:0;margin:10px 0;list-style:none;border-block:1px solid var(--line)}
-.wago-word+.wago-word{border-top:1px solid var(--line)}
+.wago-list>li+li{border-top:1px solid var(--line)}
+.wago-kana-group{font-size:24px;font-weight:700;padding:6px 8px 0}
+.wago-kana-group~.wago-word{padding-inline-start:12px}
+.wago-groups label{display:flex;align-items:center;gap:8px;width:100%}
+.wago-groups label span{flex:none}
+.wago-groups select{min-width:0;flex:1;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;
+  color:var(--ink);background:var(--surface);font:inherit}
 .wago-row{display:flex;align-items:center;gap:8px;min-height:48px}
-.wago-flip{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:4px 8px;text-align:start;border:0;
+.wago-flip{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;flex:1;min-width:0;padding:4px 8px;text-align:start;border:0;
   background:none;color:var(--ink);font:inherit;font-weight:700;font-size:24px;cursor:pointer}
+.wago-flip:has([lang=ko]){font-size:18px}
 .wago-pitch,.wago-meta,.wago-option-secondary{color:var(--muted);font-size:14px}
+.wago-translation{color:var(--muted);font-size:14px;font-weight:400}
 .wago-audio{flex:none;margin-inline-end:4px;padding-inline:12px}
 .wago-gloss{padding:2px 8px 12px;line-height:1.55}
-.wago-gloss>span{margin-inline-start:8px}
+.wago-word-heading,.wago-meaning{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.wago-word-heading>strong{font-size:22px}
+.wago-word-heading .wago-audio{margin-inline-start:auto}
+.wago-forms{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:10px;font-size:14px;text-align:start}
+.wago-forms th,.wago-forms td{width:33.33%;padding:5px 5px 5px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;text-align:start}
+.wago-forms td[lang=ko]{word-break:keep-all}
+.wago-forms td[lang=ja]{font-weight:650}
+.wago-contrast{margin-top:10px;font-size:14px}
+.wago-contrast ul{padding-inline-start:18px;margin:4px 0 0}
 .wago-gloss p,.wago-feedback p{margin:5px 0 0}
 .wago-meta{margin:14px 0 0}
 .wago-actions{align-items:stretch;margin-top:14px}

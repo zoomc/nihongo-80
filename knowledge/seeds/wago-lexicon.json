@@ -1,0 +1,2424 @@
+{
+  "version": 1,
+  "language": "ja",
+  "stages": [
+    {
+      "id": "core",
+      "name": "核心破冰",
+      "groups": [
+        {
+          "id": "core-01",
+          "topic": "拿取、饮食与同音词",
+          "words": [
+            {"id": "WG-1384830", "word": "切る", "kana": "きる", "pos": "动词", "jmdict_id": "1384830", "verb_type": "五段动词", "existing_card": "W001"},
+            {"id": "WG-1423000", "word": "着る", "kana": "きる", "pos": "动词", "jmdict_id": "1423000", "verb_type": "一段动词", "existing_card": "W002"},
+            {"id": "WG-1326980", "word": "取る", "kana": "とる", "pos": "动词", "jmdict_id": "1326980", "verb_type": "五段动词", "existing_card": "W003"},
+            {"id": "WG-1315720", "word": "持つ", "kana": "もつ", "pos": "动词", "jmdict_id": "1315720", "verb_type": "五段动词", "existing_card": "W004"},
+            {"id": "WG-1410590", "word": "待つ", "kana": "まつ", "pos": "动词", "jmdict_id": "1410590", "verb_type": "五段动词", "existing_card": "W005"},
+            {"id": "WG-1221270", "word": "帰る", "kana": "かえる", "pos": "动词", "jmdict_id": "1221270", "verb_type": "五段动词", "existing_card": "W006"},
+            {"id": "WG-1358280", "word": "食べる", "kana": "たべる", "pos": "动词", "jmdict_id": "1358280", "verb_type": "一段动词", "existing_card": "W007"},
+            {"id": "WG-1169870", "word": "飲む", "kana": "のむ", "pos": "动词", "jmdict_id": "1169870", "verb_type": "五段动词", "existing_card": "W008"},
+            {"id": "WG-1456360", "word": "読む", "kana": "よむ", "pos": "动词", "jmdict_id": "1456360", "verb_type": "五段动词", "existing_card": "W009"},
+            {"id": "WG-1343950", "word": "書く", "kana": "かく", "pos": "动词", "jmdict_id": "1343950", "verb_type": "五段动词", "existing_card": "W010"}
+          ]
+        },
+        {
+          "id": "core-02",
+          "topic": "开关、进出与寻找",
+          "words": [
+            {"id": "WG-1586270", "word": "開く", "kana": "あく", "pos": "动词", "jmdict_id": "1586270", "verb_type": "五段动词", "variants": [{"word": "明く", "kana": "あく"}, {"word": "空く", "kana": "あく"}], "variant_note": "部分写法对应不同搭配或义项，后续以具体义项辨析。", "existing_card": "W011"},
+            {"id": "WG-1202450", "word": "開ける", "kana": "あける", "pos": "动词", "jmdict_id": "1202450", "verb_type": "一段动词", "variants": [{"word": "明ける", "kana": "あける"}, {"word": "空ける", "kana": "あける"}], "variant_note": "部分写法对应不同搭配或义项，后续以具体义项辨析。", "existing_card": "W012"},
+            {"id": "WG-1508590", "word": "閉める", "kana": "しめる", "pos": "动词", "jmdict_id": "1508590", "verb_type": "一段动词", "existing_card": "W013"},
+            {"id": "WG-1436560", "word": "閉まる", "kana": "しまる", "pos": "动词", "jmdict_id": "1436560", "verb_type": "五段动词", "variants": [{"word": "締まる", "kana": "しまる"}], "existing_card": "W014"},
+            {"id": "WG-1465590", "word": "入る", "kana": "はいる", "pos": "动词", "jmdict_id": "1465590", "verb_type": "五段动词", "variants": [{"word": "入る", "kana": "いる"}], "existing_card": "W015"},
+            {"id": "WG-1338240", "word": "出る", "kana": "でる", "pos": "动词", "jmdict_id": "1338240", "verb_type": "一段动词", "existing_card": "W016"},
+            {"id": "WG-1421850", "word": "置く", "kana": "おく", "pos": "动词", "jmdict_id": "1421850", "verb_type": "五段动词", "existing_card": "W017"},
+            {"id": "WG-1305990", "word": "使う", "kana": "つかう", "pos": "动词", "jmdict_id": "1305990", "verb_type": "五段动词", "existing_card": "W018"},
+            {"id": "WG-1511790", "word": "片付ける", "kana": "かたづける", "pos": "动词", "jmdict_id": "1511790", "verb_type": "一段动词", "existing_card": "W019"},
+            {"id": "WG-1604570", "word": "見つける", "kana": "みつける", "pos": "动词", "jmdict_id": "1604570", "verb_type": "一段动词", "variants": [{"word": "見付ける", "kana": "みつける"}], "existing_card": "W020"}
+          ]
+        },
+        {
+          "id": "core-03",
+          "topic": "出行与到达",
+          "words": [
+            {"id": "WG-1578850", "word": "行く", "kana": "いく", "pos": "动词", "jmdict_id": "1578850", "verb_type": "五段动词", "existing_card": "W021"},
+            {"id": "WG-1547720", "word": "来る", "kana": "くる", "pos": "动词", "jmdict_id": "1547720", "verb_type": "不规则动词", "existing_card": "W022"},
+            {"id": "WG-1422970", "word": "着く", "kana": "つく", "pos": "动词", "jmdict_id": "1422970", "verb_type": "五段动词", "existing_card": "W023"},
+            {"id": "WG-1514320", "word": "歩く", "kana": "あるく", "pos": "动词", "jmdict_id": "1514320", "verb_type": "五段动词", "existing_card": "W024"},
+            {"id": "WG-1402540", "word": "走る", "kana": "はしる", "pos": "动词", "jmdict_id": "1402540", "verb_type": "五段动词", "existing_card": "W025"},
+            {"id": "WG-1355120", "word": "乗る", "kana": "のる", "pos": "动词", "jmdict_id": "1355120", "verb_type": "五段动词", "existing_card": "W026"},
+            {"id": "WG-1589500", "word": "降りる", "kana": "おりる", "pos": "动词", "jmdict_id": "1589500", "verb_type": "一段动词", "variants": [{"word": "下りる", "kana": "おりる"}], "existing_card": "W027"},
+            {"id": "WG-1444680", "word": "渡る", "kana": "わたる", "pos": "动词", "jmdict_id": "1444680", "verb_type": "五段动词", "existing_card": "W028"},
+            {"id": "WG-1535880", "word": "戻る", "kana": "もどる", "pos": "动词", "jmdict_id": "1535880", "verb_type": "五段动词", "existing_card": "W029"},
+            {"id": "WG-1433030", "word": "通る", "kana": "とおる", "pos": "动词", "jmdict_id": "1433030", "verb_type": "五段动词", "existing_card": "W030"}
+          ]
+        },
+        {
+          "id": "core-04",
+          "topic": "看、听与说",
+          "words": [
+            {"id": "WG-1259290", "word": "見る", "kana": "みる", "pos": "动词", "jmdict_id": "1259290", "verb_type": "一段动词", "existing_card": "W031"},
+            {"id": "WG-1259140", "word": "見える", "kana": "みえる", "pos": "动词", "jmdict_id": "1259140", "verb_type": "一段动词", "existing_card": "W032"},
+            {"id": "WG-1259210", "word": "見せる", "kana": "みせる", "pos": "动词", "jmdict_id": "1259210", "verb_type": "一段动词", "existing_card": "W033"},
+            {"id": "WG-1591110", "word": "聞く", "kana": "きく", "pos": "动词", "jmdict_id": "1591110", "verb_type": "五段动词", "existing_card": "W034"},
+            {"id": "WG-1591150", "word": "聞こえる", "kana": "きこえる", "pos": "动词", "jmdict_id": "1591150", "verb_type": "一段动词", "existing_card": "W035"},
+            {"id": "WG-1587040", "word": "言う", "kana": "いう", "pos": "动词", "jmdict_id": "1587040", "verb_type": "五段动词", "existing_card": "W036"},
+            {"id": "WG-1562350", "word": "話す", "kana": "はなす", "pos": "动词", "jmdict_id": "1562350", "verb_type": "五段动词", "existing_card": "W037"},
+            {"id": "WG-1236900", "word": "教える", "kana": "おしえる", "pos": "动词", "jmdict_id": "1236900", "verb_type": "一段动词", "existing_card": "W038"},
+            {"id": "WG-1441870", "word": "伝える", "kana": "つたえる", "pos": "动词", "jmdict_id": "1441870", "verb_type": "一段动词", "existing_card": "W039"},
+            {"id": "WG-1589350", "word": "思う", "kana": "おもう", "pos": "动词", "jmdict_id": "1589350", "verb_type": "五段动词", "existing_card": "W040"}
+          ]
+        },
+        {
+          "id": "core-05",
+          "topic": "借还、授受与收纳",
+          "words": [
+            {"id": "WG-1323560", "word": "借りる", "kana": "かりる", "pos": "动词", "jmdict_id": "1323560", "verb_type": "一段动词", "existing_card": "W041"},
+            {"id": "WG-1411160", "word": "貸す", "kana": "かす", "pos": "动词", "jmdict_id": "1411160", "verb_type": "五段动词", "existing_card": "W042"},
+            {"id": "WG-1512130", "word": "返す", "kana": "かえす", "pos": "动词", "jmdict_id": "1512130", "verb_type": "五段动词", "existing_card": "W043"},
+            {"id": "WG-1535910", "word": "もらう", "kana": "もらう", "pos": "动词", "jmdict_id": "1535910", "verb_type": "五段动词", "existing_card": "W044"},
+            {"id": "WG-1352320", "word": "あげる", "kana": "あげる", "pos": "动词", "jmdict_id": "1352320", "verb_type": "一段动词", "variants": [{"word": "上げる", "kana": "あげる"}], "existing_card": "W045"},
+            {"id": "WG-1465610", "word": "入れる", "kana": "いれる", "pos": "动词", "jmdict_id": "1465610", "verb_type": "一段动词", "existing_card": "W046"},
+            {"id": "WG-1338180", "word": "出す", "kana": "だす", "pos": "动词", "jmdict_id": "1338180", "verb_type": "五段动词", "existing_card": "W047"},
+            {"id": "WG-1332570", "word": "拾う", "kana": "ひろう", "pos": "动词", "jmdict_id": "1332570", "verb_type": "五段动词", "existing_card": "W048"},
+            {"id": "WG-1544990", "word": "預ける", "kana": "あずける", "pos": "动词", "jmdict_id": "1544990", "verb_type": "一段动词", "existing_card": "W049"},
+            {"id": "WG-1402730", "word": "送る", "kana": "おくる", "pos": "动词", "jmdict_id": "1402730", "verb_type": "五段动词", "existing_card": "W050"}
+          ]
+        },
+        {
+          "id": "core-06",
+          "topic": "开始、完成与改变",
+          "words": [
+            {"id": "WG-1307500", "word": "始まる", "kana": "はじまる", "pos": "动词", "jmdict_id": "1307500", "verb_type": "五段动词", "existing_card": "W051"},
+            {"id": "WG-1307550", "word": "始める", "kana": "はじめる", "pos": "动词", "jmdict_id": "1307550", "verb_type": "一段动词", "existing_card": "W052"},
+            {"id": "WG-1510650", "word": "変える", "kana": "かえる", "pos": "动词", "jmdict_id": "1510650", "verb_type": "一段动词", "existing_card": "W053"},
+            {"id": "WG-1510790", "word": "変わる", "kana": "かわる", "pos": "动词", "jmdict_id": "1510790", "verb_type": "五段动词", "existing_card": "W054"},
+            {"id": "WG-1589600", "word": "終わる", "kana": "おわる", "pos": "动词", "jmdict_id": "1589600", "verb_type": "五段动词", "existing_card": "W055"},
+            {"id": "WG-1332760", "word": "終える", "kana": "おえる", "pos": "动词", "jmdict_id": "1332760", "verb_type": "一段动词", "existing_card": "W056"},
+            {"id": "WG-1405790", "word": "続く", "kana": "つづく", "pos": "动词", "jmdict_id": "1405790", "verb_type": "五段动词", "existing_card": "W057"},
+            {"id": "WG-1405800", "word": "続ける", "kana": "つづける", "pos": "动词", "jmdict_id": "1405800", "verb_type": "一段动词", "existing_card": "W058"},
+            {"id": "WG-1591420", "word": "決まる", "kana": "きまる", "pos": "动词", "jmdict_id": "1591420", "verb_type": "五段动词", "existing_card": "W059"},
+            {"id": "WG-1254180", "word": "決める", "kana": "きめる", "pos": "动词", "jmdict_id": "1254180", "verb_type": "一段动词", "existing_card": "W060"}
+          ]
+        },
+        {
+          "id": "core-07",
+          "topic": "判断、记忆与寻找",
+          "words": [
+            {"id": "WG-1420470", "word": "知る", "kana": "しる", "pos": "动词", "jmdict_id": "1420470", "verb_type": "五段动词", "existing_card": "W061"},
+            {"id": "WG-1606560", "word": "分かる", "kana": "わかる", "pos": "动词", "jmdict_id": "1606560", "verb_type": "五段动词", "existing_card": "W062"},
+            {"id": "WG-1206050", "word": "覚える", "kana": "おぼえる", "pos": "动词", "jmdict_id": "1206050", "verb_type": "一段动词", "existing_card": "W063"},
+            {"id": "WG-1519210", "word": "忘れる", "kana": "わすれる", "pos": "动词", "jmdict_id": "1519210", "verb_type": "一段动词", "existing_card": "W064"},
+            {"id": "WG-1281020", "word": "考える", "kana": "かんがえる", "pos": "动词", "jmdict_id": "1281020", "verb_type": "一段动词", "existing_card": "W065"},
+            {"id": "WG-1593670", "word": "探す", "kana": "さがす", "pos": "动词", "jmdict_id": "1593670", "verb_type": "五段动词", "existing_card": "W066"},
+            {"id": "WG-1529530", "word": "無くす", "kana": "なくす", "pos": "动词", "jmdict_id": "1529530", "verb_type": "五段动词", "existing_card": "W067"},
+            {"id": "WG-1588730", "word": "選ぶ", "kana": "えらぶ", "pos": "动词", "jmdict_id": "1588730", "verb_type": "五段动词", "existing_card": "W068"},
+            {"id": "WG-1483540", "word": "比べる", "kana": "くらべる", "pos": "动词", "jmdict_id": "1483540", "verb_type": "一段动词", "existing_card": "W069"},
+            {"id": "WG-1429060", "word": "調べる", "kana": "しらべる", "pos": "动词", "jmdict_id": "1429060", "verb_type": "一段动词", "existing_card": "W070"}
+          ]
+        },
+        {
+          "id": "core-08",
+          "topic": "体感与状态",
+          "words": [
+            {"id": "WG-1343460", "word": "暑い", "kana": "あつい", "pos": "形容词", "jmdict_id": "1343460", "existing_card": "W071"},
+            {"id": "WG-1467720", "word": "熱い", "kana": "あつい", "pos": "形容词", "jmdict_id": "1467720", "existing_card": "W072"},
+            {"id": "WG-1210360", "word": "寒い", "kana": "さむい", "pos": "形容词", "jmdict_id": "1210360", "existing_card": "W073"},
+            {"id": "WG-1556730", "word": "冷たい", "kana": "つめたい", "pos": "形容词", "jmdict_id": "1556730", "existing_card": "W074"},
+            {"id": "WG-1554370", "word": "涼しい", "kana": "すずしい", "pos": "形容词", "jmdict_id": "1554370", "existing_card": "W075"},
+            {"id": "WG-1432680", "word": "痛い", "kana": "いたい", "pos": "形容词", "jmdict_id": "1432680", "existing_card": "W076"},
+            {"id": "WG-1529330", "word": "眠い", "kana": "ねむい", "pos": "形容词", "jmdict_id": "1529330", "existing_card": "W077"},
+            {"id": "WG-1519290", "word": "忙しい", "kana": "いそがしい", "pos": "形容词", "jmdict_id": "1519290", "existing_card": "W078"},
+            {"id": "WG-1207240", "word": "楽しい", "kana": "たのしい", "pos": "形容词", "jmdict_id": "1207240", "existing_card": "W079"},
+            {"id": "WG-1579720", "word": "寂しい", "kana": "さびしい", "pos": "形容词", "jmdict_id": "1579720", "existing_card": "W080"}
+          ]
+        },
+        {
+          "id": "core-09",
+          "topic": "约见、赶时间与求助",
+          "words": [
+            {"id": "WG-1198180", "word": "会う", "kana": "あう", "pos": "动词", "jmdict_id": "1198180", "verb_type": "五段动词", "variants": [{"word": "遭う", "kana": "あう"}], "variant_note": "部分写法对应不同搭配或义项，后续以具体义项辨析。", "existing_card": "W081"},
+            {"id": "WG-1284430", "word": "合う", "kana": "あう", "pos": "动词", "jmdict_id": "1284430", "verb_type": "五段动词", "existing_card": "W082"},
+            {"id": "WG-1215260", "word": "間に合う", "kana": "まにあう", "pos": "动词", "jmdict_id": "1215260", "verb_type": "五段动词", "existing_card": "W083"},
+            {"id": "WG-1589040", "word": "遅れる", "kana": "おくれる", "pos": "动词", "jmdict_id": "1589040", "verb_type": "一段动词", "existing_card": "W084"},
+            {"id": "WG-1228650", "word": "急ぐ", "kana": "いそぐ", "pos": "动词", "jmdict_id": "1228650", "verb_type": "五段动词", "existing_card": "W085"},
+            {"id": "WG-1227560", "word": "休む", "kana": "やすむ", "pos": "动词", "jmdict_id": "1227560", "verb_type": "五段动词", "existing_card": "W086"},
+            {"id": "WG-1295070", "word": "済む", "kana": "すむ", "pos": "动词", "jmdict_id": "1295070", "verb_type": "五段动词", "existing_card": "W087"},
+            {"id": "WG-1295040", "word": "済ませる", "kana": "すませる", "pos": "动词", "jmdict_id": "1295040", "verb_type": "一段动词", "existing_card": "W088"},
+            {"id": "WG-1328190", "word": "手伝う", "kana": "てつだう", "pos": "动词", "jmdict_id": "1328190", "verb_type": "五段动词", "existing_card": "W089"},
+            {"id": "WG-1548370", "word": "頼む", "kana": "たのむ", "pos": "动词", "jmdict_id": "1548370", "verb_type": "五段动词", "existing_card": "W090"}
+          ]
+        },
+        {
+          "id": "core-10",
+          "topic": "随身物件与用品",
+          "words": [
+            {"id": "WG-1260490", "word": "鍵", "kana": "かぎ", "pos": "名词／代词", "jmdict_id": "1260490", "variants": [{"word": "かぎ", "kana": "かぎ"}], "existing_card": "W091"},
+            {"id": "WG-1311530", "word": "紙", "kana": "かみ", "pos": "名词／代词", "jmdict_id": "1311530", "existing_card": "W092"},
+            {"id": "WG-1301940", "word": "傘", "kana": "かさ", "pos": "名词／代词", "jmdict_id": "1301940", "existing_card": "W093"},
+            {"id": "WG-1515340", "word": "包み", "kana": "つつみ", "pos": "名词／代词", "jmdict_id": "1515340", "existing_card": "W094"},
+            {"id": "WG-1411070", "word": "袋", "kana": "ふくろ", "pos": "名词／代词", "jmdict_id": "1411070", "existing_card": "W095"},
+            {"id": "WG-1585650", "word": "箱", "kana": "はこ", "pos": "名词／代词", "jmdict_id": "1585650", "existing_card": "W096"},
+            {"id": "WG-1299680", "word": "皿", "kana": "さら", "pos": "名词／代词", "jmdict_id": "1299680", "existing_card": "W097"},
+            {"id": "WG-1246700", "word": "靴", "kana": "くつ", "pos": "名词／代词", "jmdict_id": "1246700", "existing_card": "W098"},
+            {"id": "WG-1328090", "word": "手袋", "kana": "てぶくろ", "pos": "名词／代词", "jmdict_id": "1328090", "existing_card": "W099"},
+            {"id": "WG-1371260", "word": "水", "kana": "みず", "pos": "名词／代词", "jmdict_id": "1371260", "existing_card": "W100"}
+          ]
+        },
+        {
+          "id": "core-11",
+          "topic": "位置与方向",
+          "words": [
+            {"id": "WG-1555830", "word": "隣", "kana": "となり", "pos": "名词／代词", "jmdict_id": "1555830", "existing_card": "W101"},
+            {"id": "WG-1215230", "word": "間", "kana": "あいだ", "pos": "名词／代词", "jmdict_id": "1215230", "existing_card": "W102"},
+            {"id": "WG-1352130", "word": "上", "kana": "うえ", "pos": "名词／代词", "jmdict_id": "1352130", "existing_card": "W103"},
+            {"id": "WG-1184140", "word": "下", "kana": "した", "pos": "名词／代词", "jmdict_id": "1184140", "existing_card": "W104"},
+            {"id": "WG-1392580", "word": "前", "kana": "まえ", "pos": "名词／代词", "jmdict_id": "1392580", "existing_card": "W105"},
+            {"id": "WG-1269410", "word": "後ろ", "kana": "うしろ", "pos": "名词／代词", "jmdict_id": "1269410", "existing_card": "W106"},
+            {"id": "WG-1171010", "word": "右", "kana": "みぎ", "pos": "名词／代词", "jmdict_id": "1171010", "existing_card": "W107"},
+            {"id": "WG-1290800", "word": "左", "kana": "ひだり", "pos": "名词／代词", "jmdict_id": "1290800", "existing_card": "W108"},
+            {"id": "WG-1242160", "word": "近く", "kana": "ちかく", "pos": "名词／代词", "jmdict_id": "1242160", "existing_card": "W109"},
+            {"id": "WG-1277140", "word": "向こう", "kana": "むこう", "pos": "名词／代词", "jmdict_id": "1277140", "existing_card": "W110"}
+          ]
+        },
+        {
+          "id": "core-12",
+          "topic": "一天的时间与先后",
+          "words": [
+            {"id": "WG-1428280", "word": "朝", "kana": "あさ", "pos": "名词／代词", "jmdict_id": "1428280", "existing_card": "W111"},
+            {"id": "WG-1426250", "word": "昼", "kana": "ひる", "pos": "名词／代词", "jmdict_id": "1426250", "existing_card": "W112"},
+            {"id": "WG-1584660", "word": "明日", "kana": "あした", "pos": "名词／代词", "jmdict_id": "1584660", "variants": [{"word": "明日", "kana": "あす"}], "existing_card": "W113"},
+            {"id": "WG-1536350", "word": "夜", "kana": "よる", "pos": "名词／代词", "jmdict_id": "1536350", "existing_card": "W114"},
+            {"id": "WG-1579260", "word": "昨日", "kana": "きのう", "pos": "名词／代词", "jmdict_id": "1579260", "existing_card": "W115"},
+            {"id": "WG-1579110", "word": "今日", "kana": "きょう", "pos": "名词／代词", "jmdict_id": "1579110", "existing_card": "W116"},
+            {"id": "WG-1579100", "word": "今朝", "kana": "けさ", "pos": "名词／代词", "jmdict_id": "1579100", "existing_card": "W117"},
+            {"id": "WG-1288850", "word": "今", "kana": "いま", "pos": "名词／代词", "jmdict_id": "1288850", "existing_card": "W118"},
+            {"id": "WG-1387210", "word": "先", "kana": "さき", "pos": "名词／代词", "jmdict_id": "1387210", "existing_card": "W119"},
+            {"id": "WG-1269320", "word": "後", "kana": "あと", "pos": "名词／代词", "jmdict_id": "1269320", "existing_card": "W120"}
+          ]
+        },
+        {
+          "id": "core-13",
+          "topic": "常用基础动词",
+          "words": [
+            {"id": "WG-1157170", "word": "する", "kana": "する", "pos": "动词", "jmdict_id": "1157170", "verb_type": "不规则动词"},
+            {"id": "WG-1577980", "word": "いる", "kana": "いる", "pos": "动词", "jmdict_id": "1577980", "verb_type": "一段动词"},
+            {"id": "WG-1296400", "word": "ある", "kana": "ある", "pos": "动词", "jmdict_id": "1296400", "verb_type": "五段动词"},
+            {"id": "WG-1375610", "word": "なる", "kana": "なる", "pos": "动词", "jmdict_id": "1375610", "verb_type": "五段动词", "variants": [{"word": "成る", "kana": "なる"}]},
+            {"id": "WG-1012980", "word": "やる", "kana": "やる", "pos": "动词", "jmdict_id": "1012980", "verb_type": "五段动词"},
+            {"id": "WG-1340450", "word": "できる", "kana": "できる", "pos": "动词", "jmdict_id": "1340450", "verb_type": "一段动词", "variants": [{"word": "出来る", "kana": "できる"}]},
+            {"id": "WG-1158880", "word": "違う", "kana": "ちがう", "pos": "动词", "jmdict_id": "1158880", "verb_type": "五段动词"},
+            {"id": "WG-1546640", "word": "要る", "kana": "いる", "pos": "动词", "jmdict_id": "1546640", "verb_type": "五段动词"},
+            {"id": "WG-1529520", "word": "ない", "kana": "ない", "pos": "形容词", "jmdict_id": "1529520", "variants": [{"word": "無い", "kana": "ない"}]},
+            {"id": "WG-1378520", "word": "生きる", "kana": "いきる", "pos": "动词", "jmdict_id": "1378520", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "core-14",
+          "topic": "授受与常用敬语",
+          "words": [
+            {"id": "WG-1269130", "word": "くれる", "kana": "くれる", "pos": "动词", "jmdict_id": "1269130", "verb_type": "一段动词"},
+            {"id": "WG-1184280", "word": "くださる", "kana": "くださる", "pos": "动词", "jmdict_id": "1184280", "verb_type": "五段动词", "variants": [{"word": "下さる", "kana": "くださる"}]},
+            {"id": "WG-1587290", "word": "いただく", "kana": "いただく", "pos": "动词", "jmdict_id": "1587290", "verb_type": "五段动词", "variants": [{"word": "頂く", "kana": "いただく"}]},
+            {"id": "WG-1238840", "word": "おっしゃる", "kana": "おっしゃる", "pos": "动词", "jmdict_id": "1238840", "verb_type": "五段动词"},
+            {"id": "WG-1000940", "word": "いらっしゃる", "kana": "いらっしゃる", "pos": "动词", "jmdict_id": "1000940", "verb_type": "五段动词"},
+            {"id": "WG-1157090", "word": "なさる", "kana": "なさる", "pos": "动词", "jmdict_id": "1157090", "verb_type": "五段动词"},
+            {"id": "WG-1302070", "word": "参る", "kana": "まいる", "pos": "动词", "jmdict_id": "1302070", "verb_type": "五段动词"},
+            {"id": "WG-1363090", "word": "申す", "kana": "もうす", "pos": "动词", "jmdict_id": "1363090", "verb_type": "五段动词"},
+            {"id": "WG-1305700", "word": "伺う", "kana": "うかがう", "pos": "动词", "jmdict_id": "1305700", "verb_type": "五段动词", "variants": [{"word": "うかがう", "kana": "うかがう"}]},
+            {"id": "WG-1421900", "word": "致す", "kana": "いたす", "pos": "动词", "jmdict_id": "1421900", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "core-15",
+          "topic": "指示与疑问",
+          "words": [
+            {"id": "WG-1628530", "word": "これ", "kana": "これ", "pos": "名词／代词", "jmdict_id": "1628530"},
+            {"id": "WG-1006970", "word": "それ", "kana": "それ", "pos": "名词／代词", "jmdict_id": "1006970"},
+            {"id": "WG-1000580", "word": "あれ", "kana": "あれ", "pos": "名词／代词", "jmdict_id": "1000580"},
+            {"id": "WG-1582920", "word": "この", "kana": "この", "pos": "连体词／接续词", "jmdict_id": "1582920"},
+            {"id": "WG-1006830", "word": "その", "kana": "その", "pos": "连体词／接续词", "jmdict_id": "1006830"},
+            {"id": "WG-1000420", "word": "あの", "kana": "あの", "pos": "连体词／接续词", "jmdict_id": "1000420"},
+            {"id": "WG-1009290", "word": "どれ", "kana": "どれ", "pos": "名词／代词", "jmdict_id": "1009290"},
+            {"id": "WG-1920240", "word": "どの", "kana": "どの", "pos": "连体词／接续词", "jmdict_id": "1920240"},
+            {"id": "WG-1577140", "word": "どこ", "kana": "どこ", "pos": "名词／代词", "jmdict_id": "1577140"},
+            {"id": "WG-1577100", "word": "何", "kana": "なに", "pos": "名词／代词", "jmdict_id": "1577100", "variants": [{"word": "何", "kana": "なん"}]}
+          ]
+        },
+        {
+          "id": "core-16",
+          "topic": "身体部位",
+          "words": [
+            {"id": "WG-1604890", "word": "目", "kana": "め", "pos": "名词／代词", "jmdict_id": "1604890"},
+            {"id": "WG-1317170", "word": "耳", "kana": "みみ", "pos": "名词／代词", "jmdict_id": "1317170"},
+            {"id": "WG-1486720", "word": "鼻", "kana": "はな", "pos": "名词／代词", "jmdict_id": "1486720"},
+            {"id": "WG-1275640", "word": "口", "kana": "くち", "pos": "名词／代词", "jmdict_id": "1275640"},
+            {"id": "WG-1217730", "word": "顔", "kana": "かお", "pos": "名词／代词", "jmdict_id": "1217730"},
+            {"id": "WG-1582310", "word": "頭", "kana": "あたま", "pos": "名词／代词", "jmdict_id": "1582310"},
+            {"id": "WG-1327190", "word": "手", "kana": "て", "pos": "名词／代词", "jmdict_id": "1327190"},
+            {"id": "WG-1404630", "word": "足", "kana": "あし", "pos": "名词／代词", "jmdict_id": "1404630", "variants": [{"word": "脚", "kana": "あし"}]},
+            {"id": "WG-1501110", "word": "腹", "kana": "はら", "pos": "名词／代词", "jmdict_id": "1501110"},
+            {"id": "WG-1409140", "word": "体", "kana": "からだ", "pos": "名词／代词", "jmdict_id": "1409140"}
+          ]
+        },
+        {
+          "id": "core-17",
+          "topic": "家人和身边的人",
+          "words": [
+            {"id": "WG-1580640", "word": "人", "kana": "ひと", "pos": "名词／代词", "jmdict_id": "1580640"},
+            {"id": "WG-1414170", "word": "大人", "kana": "おとな", "pos": "名词／代词", "jmdict_id": "1414170"},
+            {"id": "WG-1307850", "word": "子供", "kana": "こども", "pos": "名词／代词", "jmdict_id": "1307850", "variants": [{"word": "子ども", "kana": "こども"}]},
+            {"id": "WG-1307770", "word": "子", "kana": "こ", "pos": "名词／代词", "jmdict_id": "1307770"},
+            {"id": "WG-1419990", "word": "男", "kana": "おとこ", "pos": "名词／代词", "jmdict_id": "1419990"},
+            {"id": "WG-1497610", "word": "父", "kana": "ちち", "pos": "名词／代词", "jmdict_id": "1497610"},
+            {"id": "WG-1514990", "word": "母", "kana": "はは", "pos": "名词／代词", "jmdict_id": "1514990"},
+            {"id": "WG-1223615", "word": "あなた", "kana": "あなた", "pos": "名词／代词", "jmdict_id": "1223615"},
+            {"id": "WG-1311110", "word": "私", "kana": "わたし", "pos": "名词／代词", "jmdict_id": "1311110", "variants": [{"word": "私", "kana": "あたし"}, {"word": "私", "kana": "わたくし"}]},
+            {"id": "WG-1416830", "word": "誰", "kana": "だれ", "pos": "名词／代词", "jmdict_id": "1416830"}
+          ]
+        },
+        {
+          "id": "core-18",
+          "topic": "尺寸、距离与重量",
+          "words": [
+            {"id": "WG-1588880", "word": "大きい", "kana": "おおきい", "pos": "形容词", "jmdict_id": "1588880"},
+            {"id": "WG-1347750", "word": "小さい", "kana": "ちいさい", "pos": "形容词", "jmdict_id": "1347750"},
+            {"id": "WG-1242130", "word": "近い", "kana": "ちかい", "pos": "形容词", "jmdict_id": "1242130"},
+            {"id": "WG-1177800", "word": "遠い", "kana": "とおい", "pos": "形容词", "jmdict_id": "1177800"},
+            {"id": "WG-1335750", "word": "重い", "kana": "おもい", "pos": "形容词", "jmdict_id": "1335750"},
+            {"id": "WG-1252560", "word": "軽い", "kana": "かるい", "pos": "形容词", "jmdict_id": "1252560"},
+            {"id": "WG-1278410", "word": "広い", "kana": "ひろい", "pos": "形容词", "jmdict_id": "1278410"},
+            {"id": "WG-1237680", "word": "狭い", "kana": "せまい", "pos": "形容词", "jmdict_id": "1237680"},
+            {"id": "WG-1429750", "word": "長い", "kana": "ながい", "pos": "形容词", "jmdict_id": "1429750"},
+            {"id": "WG-1418620", "word": "短い", "kana": "みじかい", "pos": "形容词", "jmdict_id": "1418620"}
+          ]
+        },
+        {
+          "id": "core-19",
+          "topic": "时间和先后",
+          "words": [
+            {"id": "WG-1404975", "word": "早い", "kana": "はやい", "pos": "形容词", "jmdict_id": "1404975", "variants": [{"word": "速い", "kana": "はやい"}], "variant_note": "部分写法对应不同搭配或义项，后续以具体义项辨析。"},
+            {"id": "WG-1579130", "word": "今年", "kana": "ことし", "pos": "名词／代词", "jmdict_id": "1579130"},
+            {"id": "WG-1361490", "word": "新しい", "kana": "あたらしい", "pos": "形容词", "jmdict_id": "1361490"},
+            {"id": "WG-1265070", "word": "古い", "kana": "ふるい", "pos": "形容词", "jmdict_id": "1265070"},
+            {"id": "WG-1332650", "word": "秋", "kana": "あき", "pos": "名词／代词", "jmdict_id": "1332650"},
+            {"id": "WG-1188760", "word": "いつ", "kana": "いつ", "pos": "名词／代词", "jmdict_id": "1188760"},
+            {"id": "WG-1315840", "word": "時", "kana": "とき", "pos": "名词／代词", "jmdict_id": "1315840"},
+            {"id": "WG-1343100", "word": "所", "kana": "ところ", "pos": "名词／代词", "jmdict_id": "1343100"},
+            {"id": "WG-1527110", "word": "まだ", "kana": "まだ", "pos": "副词", "jmdict_id": "1527110", "variants": [{"word": "未だ", "kana": "いまだ"}]},
+            {"id": "WG-1006380", "word": "ずっと", "kana": "ずっと", "pos": "副词", "jmdict_id": "1006380"}
+          ]
+        },
+        {
+          "id": "core-20",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1236070", "word": "強い", "kana": "つよい", "pos": "形容词", "jmdict_id": "1236070"},
+            {"id": "WG-1324520", "word": "弱い", "kana": "よわい", "pos": "形容词", "jmdict_id": "1324520"},
+            {"id": "WG-1374550", "word": "すごい", "kana": "すごい", "pos": "形容词", "jmdict_id": "1374550"},
+            {"id": "WG-1223640", "word": "起きる", "kana": "おきる", "pos": "动词", "jmdict_id": "1223640", "verb_type": "一段动词"},
+            {"id": "WG-1350110", "word": "消す", "kana": "けす", "pos": "动词", "jmdict_id": "1350110", "verb_type": "五段动词"},
+            {"id": "WG-1350040", "word": "消える", "kana": "きえる", "pos": "动词", "jmdict_id": "1350040", "verb_type": "一段动词"},
+            {"id": "WG-1223660", "word": "起こす", "kana": "おこす", "pos": "动词", "jmdict_id": "1223660", "verb_type": "五段动词"},
+            {"id": "WG-1151260", "word": "悪い", "kana": "わるい", "pos": "形容词", "jmdict_id": "1151260"},
+            {"id": "WG-1460850", "word": "難しい", "kana": "むずかしい", "pos": "形容词", "jmdict_id": "1460850"},
+            {"id": "WG-1218380", "word": "危ない", "kana": "あぶない", "pos": "形容词", "jmdict_id": "1218380"}
+          ]
+        },
+        {
+          "id": "core-21",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1499720", "word": "風", "kana": "かぜ", "pos": "名词／代词", "jmdict_id": "1499720"},
+            {"id": "WG-1605820", "word": "良い", "kana": "よい", "pos": "形容词", "jmdict_id": "1605820"},
+            {"id": "WG-1587850", "word": "色々", "kana": "いろいろ", "pos": "形容词", "jmdict_id": "1587850"},
+            {"id": "WG-2137720", "word": "そう", "kana": "そう", "pos": "副词", "jmdict_id": "2137720"},
+            {"id": "WG-1004880", "word": "こんな", "kana": "こんな", "pos": "连体词／接续词", "jmdict_id": "1004880"},
+            {"id": "WG-1009330", "word": "どんな", "kana": "どんな", "pos": "连体词／接续词", "jmdict_id": "1009330"},
+            {"id": "WG-1004310", "word": "こう", "kana": "こう", "pos": "副词", "jmdict_id": "1004310"},
+            {"id": "WG-1008910", "word": "どう", "kana": "どう", "pos": "副词", "jmdict_id": "1008910"},
+            {"id": "WG-1007130", "word": "そんな", "kana": "そんな", "pos": "连体词／接续词", "jmdict_id": "1007130"},
+            {"id": "WG-1012480", "word": "もう", "kana": "もう", "pos": "副词", "jmdict_id": "1012480"}
+          ]
+        },
+        {
+          "id": "core-22",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1605870", "word": "よく", "kana": "よく", "pos": "副词", "jmdict_id": "1605870", "variants": [{"word": "良く", "kana": "よく"}]},
+            {"id": "WG-1283190", "word": "高い", "kana": "たかい", "pos": "形容词", "jmdict_id": "1283190"},
+            {"id": "WG-1576150", "word": "一人", "kana": "ひとり", "pos": "名词／代词", "jmdict_id": "1576150", "variants": [{"word": "独り", "kana": "ひとり"}]},
+            {"id": "WG-1348910", "word": "少ない", "kana": "すくない", "pos": "形容词", "jmdict_id": "1348910"},
+            {"id": "WG-1219980", "word": "幾ら", "kana": "いくら", "pos": "副词", "jmdict_id": "1219980"},
+            {"id": "WG-1013050", "word": "ゆっくり", "kana": "ゆっくり", "pos": "副词", "jmdict_id": "1013050"},
+            {"id": "WG-1434180", "word": "低い", "kana": "ひくい", "pos": "形容词", "jmdict_id": "1434180"},
+            {"id": "WG-1584930", "word": "余り", "kana": "あまり", "pos": "副词", "jmdict_id": "1584930"},
+            {"id": "WG-1407460", "word": "多い", "kana": "おおい", "pos": "形容词", "jmdict_id": "1407460"},
+            {"id": "WG-1012620", "word": "もっと", "kana": "もっと", "pos": "副词", "jmdict_id": "1012620"}
+          ]
+        },
+        {
+          "id": "core-23",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1189130", "word": "どうぞ", "kana": "どうぞ", "pos": "副词", "jmdict_id": "1189130"},
+            {"id": "WG-1277450", "word": "好き", "kana": "すき", "pos": "名词／代词", "jmdict_id": "1277450"},
+            {"id": "WG-1533580", "word": "面白い", "kana": "おもしろい", "pos": "形容词", "jmdict_id": "1533580"},
+            {"id": "WG-1577200", "word": "かわいい", "kana": "かわいい", "pos": "形容词", "jmdict_id": "1577200"},
+            {"id": "WG-1360010", "word": "寝る", "kana": "ねる", "pos": "动词", "jmdict_id": "1360010", "verb_type": "一段动词"},
+            {"id": "WG-1587610", "word": "嫌", "kana": "いや", "pos": "形容词", "jmdict_id": "1587610"},
+            {"id": "WG-1593480", "word": "怖い", "kana": "こわい", "pos": "形容词", "jmdict_id": "1593480"},
+            {"id": "WG-1547330", "word": "欲しい", "kana": "ほしい", "pos": "形容词", "jmdict_id": "1547330"},
+            {"id": "WG-1380440", "word": "声", "kana": "こえ", "pos": "名词／代词", "jmdict_id": "1380440"},
+            {"id": "WG-1538330", "word": "訳", "kana": "わけ", "pos": "名词／代词", "jmdict_id": "1538330"}
+          ]
+        },
+        {
+          "id": "core-24",
+          "topic": "自然与环境",
+          "words": [
+            {"id": "WG-1578010", "word": "魚", "kana": "さかな", "pos": "名词／代词", "jmdict_id": "1578010"},
+            {"id": "WG-1454080", "word": "道", "kana": "みち", "pos": "名词／代词", "jmdict_id": "1454080"},
+            {"id": "WG-1201190", "word": "海", "kana": "うみ", "pos": "名词／代词", "jmdict_id": "1201190"},
+            {"id": "WG-1390020", "word": "川", "kana": "かわ", "pos": "名词／代词", "jmdict_id": "1390020"},
+            {"id": "WG-1302680", "word": "山", "kana": "やま", "pos": "名词／代词", "jmdict_id": "1302680"},
+            {"id": "WG-1245290", "word": "空", "kana": "そら", "pos": "名词／代词", "jmdict_id": "1245290"},
+            {"id": "WG-1534520", "word": "木", "kana": "き", "pos": "名词／代词", "jmdict_id": "1534520"},
+            {"id": "WG-1194500", "word": "花", "kana": "はな", "pos": "名词／代词", "jmdict_id": "1194500"},
+            {"id": "WG-1401910", "word": "草", "kana": "くさ", "pos": "名词／代词", "jmdict_id": "1401910"},
+            {"id": "WG-1486650", "word": "おいしい", "kana": "おいしい", "pos": "形容词", "jmdict_id": "1486650"}
+          ]
+        },
+        {
+          "id": "core-25",
+          "topic": "行动与移动／方位与空间",
+          "words": [
+            {"id": "WG-1180470", "word": "押す", "kana": "おす", "pos": "动词", "jmdict_id": "1180470", "verb_type": "五段动词"},
+            {"id": "WG-1169250", "word": "引く", "kana": "ひく", "pos": "动词", "jmdict_id": "1169250", "verb_type": "五段动词"},
+            {"id": "WG-1310620", "word": "止まる", "kana": "とまる", "pos": "动词", "jmdict_id": "1310620", "verb_type": "五段动词", "variants": [{"word": "留まる", "kana": "とまる"}]},
+            {"id": "WG-1598550", "word": "出掛ける", "kana": "でかける", "pos": "动词", "jmdict_id": "1598550", "verb_type": "一段动词", "variants": [{"word": "出かける", "kana": "でかける"}]},
+            {"id": "WG-1512150", "word": "返る", "kana": "かえる", "pos": "动词", "jmdict_id": "1512150", "verb_type": "五段动词"},
+            {"id": "WG-1310670", "word": "止める", "kana": "とめる", "pos": "动词", "jmdict_id": "1310670", "verb_type": "一段动词", "variants": [{"word": "留める", "kana": "とめる"}]},
+            {"id": "WG-1423310", "word": "中", "kana": "なか", "pos": "名词／代词", "jmdict_id": "1423310"},
+            {"id": "WG-1203250", "word": "外", "kana": "そと", "pos": "名词／代词", "jmdict_id": "1203250"},
+            {"id": "WG-1180570", "word": "横", "kana": "よこ", "pos": "名词／代词", "jmdict_id": "1180570"},
+            {"id": "WG-1430610", "word": "すぐ", "kana": "すぐ", "pos": "副词", "jmdict_id": "1430610"}
+          ]
+        },
+        {
+          "id": "core-26",
+          "topic": "时间和先后／状态与程度",
+          "words": [
+            {"id": "WG-1191320", "word": "夏", "kana": "なつ", "pos": "名词／代词", "jmdict_id": "1191320"},
+            {"id": "WG-1421970", "word": "遅い", "kana": "おそい", "pos": "形容词", "jmdict_id": "1421970"},
+            {"id": "WG-1446070", "word": "冬", "kana": "ふゆ", "pos": "名词／代词", "jmdict_id": "1446070"},
+            {"id": "WG-1341000", "word": "春", "kana": "はる", "pos": "名词／代词", "jmdict_id": "1341000"},
+            {"id": "WG-1457730", "word": "内", "kana": "うち", "pos": "名词／代词", "jmdict_id": "1457730"},
+            {"id": "WG-1524930", "word": "又", "kana": "また", "pos": "副词", "jmdict_id": "1524930"},
+            {"id": "WG-1163940", "word": "ちょっと", "kana": "ちょっと", "pos": "副词", "jmdict_id": "1163940"},
+            {"id": "WG-1451750", "word": "同じ", "kana": "おなじ", "pos": "形容词", "jmdict_id": "1451750"},
+            {"id": "WG-1596930", "word": "確か", "kana": "たしか", "pos": "形容词", "jmdict_id": "1596930"},
+            {"id": "WG-1351360", "word": "笑う", "kana": "わらう", "pos": "动词", "jmdict_id": "1351360", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "core-27",
+          "topic": "语言与交流／人物、称谓与人际",
+          "words": [
+            {"id": "WG-1229840", "word": "泣く", "kana": "なく", "pos": "动词", "jmdict_id": "1229840", "verb_type": "五段动词"},
+            {"id": "WG-1529390", "word": "眠る", "kana": "ねむる", "pos": "动词", "jmdict_id": "1529390", "verb_type": "五段动词"},
+            {"id": "WG-2853889", "word": "けれど", "kana": "けれど", "pos": "连体词／接续词", "jmdict_id": "2853889", "variants": [{"word": "けれども", "kana": "けれども"}]},
+            {"id": "WG-1588120", "word": "歌う", "kana": "うたう", "pos": "动词", "jmdict_id": "1588120", "verb_type": "五段动词"},
+            {"id": "WG-1531710", "word": "名前", "kana": "なまえ", "pos": "名词／代词", "jmdict_id": "1531710"},
+            {"id": "WG-1600900", "word": "話", "kana": "はなし", "pos": "名词／代词", "jmdict_id": "1600900"},
+            {"id": "WG-1576870", "word": "おれ", "kana": "おれ", "pos": "名词／代词", "jmdict_id": "1576870"},
+            {"id": "WG-1540170", "word": "友達", "kana": "ともだち", "pos": "名词／代词", "jmdict_id": "1540170"},
+            {"id": "WG-1508750", "word": "米", "kana": "こめ", "pos": "名词／代词", "jmdict_id": "1508750"},
+            {"id": "WG-1310730", "word": "死ぬ", "kana": "しぬ", "pos": "动词", "jmdict_id": "1310730", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "core-28",
+          "topic": "日常行为与健康／食物、衣物与居住",
+          "words": [
+            {"id": "WG-1334040", "word": "住む", "kana": "すむ", "pos": "动词", "jmdict_id": "1334040", "verb_type": "五段动词"},
+            {"id": "WG-1542160", "word": "遊ぶ", "kana": "あそぶ", "pos": "动词", "jmdict_id": "1542160", "verb_type": "五段动词"},
+            {"id": "WG-1227500", "word": "休み", "kana": "やすみ", "pos": "名词／代词", "jmdict_id": "1227500"},
+            {"id": "WG-1174340", "word": "泳ぐ", "kana": "およぐ", "pos": "动词", "jmdict_id": "1174340", "verb_type": "五段动词"},
+            {"id": "WG-1291800", "word": "座る", "kana": "すわる", "pos": "动词", "jmdict_id": "1291800", "verb_type": "五段动词"},
+            {"id": "WG-1451150", "word": "働く", "kana": "はたらく", "pos": "动词", "jmdict_id": "1451150", "verb_type": "五段动词"},
+            {"id": "WG-1597040", "word": "立つ", "kana": "たつ", "pos": "动词", "jmdict_id": "1597040", "verb_type": "五段动词"},
+            {"id": "WG-1357980", "word": "触る", "kana": "さわる", "pos": "动词", "jmdict_id": "1357980", "verb_type": "五段动词"},
+            {"id": "WG-1191730", "word": "家", "kana": "いえ", "pos": "名词／代词", "jmdict_id": "1191730"},
+            {"id": "WG-1499320", "word": "部屋", "kana": "へや", "pos": "名词／代词", "jmdict_id": "1499320"}
+          ]
+        },
+        {
+          "id": "core-29",
+          "topic": "用品、设施与物料／食物、衣物与居住",
+          "words": [
+            {"id": "WG-1329010", "word": "酒", "kana": "さけ", "pos": "名词／代词", "jmdict_id": "1329010"},
+            {"id": "WG-1323080", "word": "車", "kana": "くるま", "pos": "名词／代词", "jmdict_id": "1323080"},
+            {"id": "WG-1242590", "word": "金", "kana": "かね", "pos": "名词／代词", "jmdict_id": "1242590"},
+            {"id": "WG-1171900", "word": "雨", "kana": "あめ", "pos": "名词／代词", "jmdict_id": "1171900"},
+            {"id": "WG-1386500", "word": "雪", "kana": "ゆき", "pos": "名词／代词", "jmdict_id": "1386500"},
+            {"id": "WG-1193610", "word": "火", "kana": "ひ", "pos": "名词／代词", "jmdict_id": "1193610"},
+            {"id": "WG-1382440", "word": "石", "kana": "いし", "pos": "名词／代词", "jmdict_id": "1382440"},
+            {"id": "WG-1445270", "word": "土", "kana": "つち", "pos": "名词／代词", "jmdict_id": "1445270"},
+            {"id": "WG-1582670", "word": "二人", "kana": "ふたり", "pos": "名词／代词", "jmdict_id": "1582670"},
+            {"id": "WG-1473740", "word": "買う", "kana": "かう", "pos": "动词", "jmdict_id": "1473740", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "core-30",
+          "topic": "自然与环境／购物、付款与授受",
+          "words": [
+            {"id": "WG-1153670", "word": "安い", "kana": "やすい", "pos": "形容词", "jmdict_id": "1153670"},
+            {"id": "WG-1473950", "word": "売る", "kana": "うる", "pos": "动词", "jmdict_id": "1473950", "verb_type": "五段动词"},
+            {"id": "WG-1597890", "word": "作る", "kana": "つくる", "pos": "动词", "jmdict_id": "1597890", "verb_type": "五段动词", "variants": [{"word": "造る", "kana": "つくる"}]},
+            {"id": "WG-1390930", "word": "洗う", "kana": "あらう", "pos": "动词", "jmdict_id": "1390930", "verb_type": "五段动词"},
+            {"id": "WG-1357600", "word": "色", "kana": "いろ", "pos": "名词／代词", "jmdict_id": "1357600"},
+            {"id": "WG-1213400", "word": "甘い", "kana": "あまい", "pos": "形容词", "jmdict_id": "1213400"},
+            {"id": "WG-1154330", "word": "暗い", "kana": "くらい", "pos": "形容词", "jmdict_id": "1154330"},
+            {"id": "WG-1532350", "word": "明るい", "kana": "あかるい", "pos": "形容词", "jmdict_id": "1532350"},
+            {"id": "WG-1310460", "word": "うまい", "kana": "うまい", "pos": "形容词", "jmdict_id": "1310460"},
+            {"id": "WG-1313580", "word": "事", "kana": "こと", "pos": "名词／代词", "jmdict_id": "1313580"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "life_work",
+      "name": "生活工作",
+      "groups": [
+        {
+          "id": "life_work-01",
+          "topic": "交通与问路",
+          "words": [
+            {"id": "WG-1600470", "word": "乗り換える", "kana": "のりかえる", "pos": "动词", "jmdict_id": "1600470", "verb_type": "一段动词"},
+            {"id": "WG-1239730", "word": "曲がる", "kana": "まがる", "pos": "动词", "jmdict_id": "1239730", "verb_type": "五段动词"},
+            {"id": "WG-1532710", "word": "迷う", "kana": "まよう", "pos": "动词", "jmdict_id": "1532710", "verb_type": "五段动词"},
+            {"id": "WG-1416680", "word": "たどり着く", "kana": "たどりつく", "pos": "动词", "jmdict_id": "1416680", "verb_type": "五段动词"},
+            {"id": "WG-1221260", "word": "帰り道", "kana": "かえりみち", "pos": "名词／代词", "jmdict_id": "1221260"},
+            {"id": "WG-1281720", "word": "行き先", "kana": "いきさき", "pos": "名词／代词", "jmdict_id": "1281720"},
+            {"id": "WG-1338850", "word": "出口", "kana": "でぐち", "pos": "名词／代词", "jmdict_id": "1338850"},
+            {"id": "WG-1297110", "word": "坂", "kana": "さか", "pos": "名词／代词", "jmdict_id": "1297110"},
+            {"id": "WG-1604800", "word": "向かう", "kana": "むかう", "pos": "动词", "jmdict_id": "1604800", "verb_type": "五段动词"},
+            {"id": "WG-1444610", "word": "渡す", "kana": "わたす", "pos": "动词", "jmdict_id": "1444610", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-02",
+          "topic": "预约、接待与改签",
+          "words": [
+            {"id": "WG-1362890", "word": "申し込む", "kana": "もうしこむ", "pos": "动词", "jmdict_id": "1362890", "verb_type": "五段动词"},
+            {"id": "WG-1329690", "word": "受け付ける", "kana": "うけつける", "pos": "动词", "jmdict_id": "1329690", "verb_type": "一段动词"},
+            {"id": "WG-1410520", "word": "待ち合わせる", "kana": "まちあわせる", "pos": "动词", "jmdict_id": "1410520", "verb_type": "一段动词"},
+            {"id": "WG-1326790", "word": "取り消す", "kana": "とりけす", "pos": "动词", "jmdict_id": "1326790", "verb_type": "五段动词"},
+            {"id": "WG-1501610", "word": "払い戻す", "kana": "はらいもどす", "pos": "动词", "jmdict_id": "1501610", "verb_type": "五段动词"},
+            {"id": "WG-1544970", "word": "預かる", "kana": "あずかる", "pos": "动词", "jmdict_id": "1544970", "verb_type": "五段动词"},
+            {"id": "WG-1474850", "word": "泊まる", "kana": "とまる", "pos": "动词", "jmdict_id": "1474850", "verb_type": "五段动词"},
+            {"id": "WG-1588140", "word": "打ち合わせ", "kana": "うちあわせ", "pos": "名词／代词", "jmdict_id": "1588140"},
+            {"id": "WG-1329670", "word": "受け入れる", "kana": "うけいれる", "pos": "动词", "jmdict_id": "1329670", "verb_type": "一段动词"},
+            {"id": "WG-1253190", "word": "迎える", "kana": "むかえる", "pos": "动词", "jmdict_id": "1253190", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-03",
+          "topic": "寄送、取件与行李",
+          "words": [
+            {"id": "WG-1457200", "word": "届く", "kana": "とどく", "pos": "动词", "jmdict_id": "1457200", "verb_type": "五段动词"},
+            {"id": "WG-1457210", "word": "届ける", "kana": "とどける", "pos": "动词", "jmdict_id": "1457210", "verb_type": "一段动词"},
+            {"id": "WG-1329650", "word": "受け取る", "kana": "うけとる", "pos": "动词", "jmdict_id": "1329650", "verb_type": "五段动词"},
+            {"id": "WG-1586500", "word": "宛て先", "kana": "あてさき", "pos": "名词／代词", "jmdict_id": "1586500"},
+            {"id": "WG-1315590", "word": "持ち込む", "kana": "もちこむ", "pos": "动词", "jmdict_id": "1315590", "verb_type": "五段动词"},
+            {"id": "WG-1658430", "word": "持ち帰る", "kana": "もちかえる", "pos": "动词", "jmdict_id": "1658430", "verb_type": "五段动词"},
+            {"id": "WG-1226510", "word": "詰める", "kana": "つめる", "pos": "动词", "jmdict_id": "1226510", "verb_type": "一段动词"},
+            {"id": "WG-1326770", "word": "取り出す", "kana": "とりだす", "pos": "动词", "jmdict_id": "1326770", "verb_type": "五段动词"},
+            {"id": "WG-1402710", "word": "送り返す", "kana": "おくりかえす", "pos": "动词", "jmdict_id": "1402710", "verb_type": "五段动词"},
+            {"id": "WG-1326720", "word": "取り込む", "kana": "とりこむ", "pos": "动词", "jmdict_id": "1326720", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-04",
+          "topic": "烹饪和清理",
+          "words": [
+            {"id": "WG-1586440", "word": "温める", "kana": "あたためる", "pos": "动词", "jmdict_id": "1586440", "verb_type": "一段动词"},
+            {"id": "WG-1322540", "word": "煮る", "kana": "にる", "pos": "动词", "jmdict_id": "1322540", "verb_type": "一段动词"},
+            {"id": "WG-1568920", "word": "炒める", "kana": "いためる", "pos": "动词", "jmdict_id": "1568920", "verb_type": "一段动词"},
+            {"id": "WG-1350600", "word": "焼く", "kana": "やく", "pos": "动词", "jmdict_id": "1350600", "verb_type": "五段动词"},
+            {"id": "WG-1581730", "word": "注ぐ", "kana": "そそぐ", "pos": "动词", "jmdict_id": "1581730", "verb_type": "五段动词"},
+            {"id": "WG-1557640", "word": "こぼす", "kana": "こぼす", "pos": "动词", "jmdict_id": "1557640", "verb_type": "五段动词"},
+            {"id": "WG-1557650", "word": "こぼれる", "kana": "こぼれる", "pos": "动词", "jmdict_id": "1557650", "verb_type": "一段动词"},
+            {"id": "WG-1357240", "word": "拭く", "kana": "ふく", "pos": "动词", "jmdict_id": "1357240", "verb_type": "五段动词"},
+            {"id": "WG-1209630", "word": "乾かす", "kana": "かわかす", "pos": "动词", "jmdict_id": "1209630", "verb_type": "五段动词"},
+            {"id": "WG-1467620", "word": "ぬれる", "kana": "ぬれる", "pos": "动词", "jmdict_id": "1467620", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-05",
+          "topic": "健康、身体与照顾",
+          "words": [
+            {"id": "WG-1432710", "word": "痛む", "kana": "いたむ", "pos": "动词", "jmdict_id": "1432710", "verb_type": "五段动词", "variants": [{"word": "傷む", "kana": "いたむ"}]},
+            {"id": "WG-1328910", "word": "腫れる", "kana": "はれる", "pos": "动词", "jmdict_id": "1328910", "verb_type": "一段动词"},
+            {"id": "WG-1556770", "word": "冷やす", "kana": "ひやす", "pos": "动词", "jmdict_id": "1556770", "verb_type": "五段动词"},
+            {"id": "WG-1445790", "word": "倒れる", "kana": "たおれる", "pos": "动词", "jmdict_id": "1445790", "verb_type": "一段动词"},
+            {"id": "WG-1582130", "word": "転ぶ", "kana": "ころぶ", "pos": "动词", "jmdict_id": "1582130", "verb_type": "五段动词"},
+            {"id": "WG-1208640", "word": "滑る", "kana": "すべる", "pos": "动词", "jmdict_id": "1208640", "verb_type": "五段动词"},
+            {"id": "WG-1344410", "word": "助ける", "kana": "たすける", "pos": "动词", "jmdict_id": "1344410", "verb_type": "一段动词"},
+            {"id": "WG-1344380", "word": "助かる", "kana": "たすかる", "pos": "动词", "jmdict_id": "1344380", "verb_type": "五段动词"},
+            {"id": "WG-1259990", "word": "見舞う", "kana": "みまう", "pos": "动词", "jmdict_id": "1259990", "verb_type": "五段动词"},
+            {"id": "WG-1495700", "word": "付き添う", "kana": "つきそう", "pos": "动词", "jmdict_id": "1495700", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-06",
+          "topic": "见面、交友与相处",
+          "words": [
+            {"id": "WG-1541900", "word": "誘う", "kana": "さそう", "pos": "动词", "jmdict_id": "1541900", "verb_type": "五段动词"},
+            {"id": "WG-1419570", "word": "断る", "kana": "ことわる", "pos": "动词", "jmdict_id": "1419570", "verb_type": "五段动词"},
+            {"id": "WG-1597790", "word": "付き合う", "kana": "つきあう", "pos": "动词", "jmdict_id": "1597790", "verb_type": "五段动词"},
+            {"id": "WG-1426100", "word": "仲良し", "kana": "なかよし", "pos": "名词／代词", "jmdict_id": "1426100"},
+            {"id": "WG-1408620", "word": "打ち解ける", "kana": "うちとける", "pos": "动词", "jmdict_id": "1408620", "verb_type": "一段动词"},
+            {"id": "WG-1314680", "word": "似合う", "kana": "にあう", "pos": "动词", "jmdict_id": "1314680", "verb_type": "五段动词"},
+            {"id": "WG-1603550", "word": "褒める", "kana": "ほめる", "pos": "动词", "jmdict_id": "1603550", "verb_type": "一段动词"},
+            {"id": "WG-1232870", "word": "許す", "kana": "ゆるす", "pos": "动词", "jmdict_id": "1232870", "verb_type": "五段动词"},
+            {"id": "WG-1598530", "word": "出会う", "kana": "であう", "pos": "动词", "jmdict_id": "1598530", "verb_type": "五段动词"},
+            {"id": "WG-1344970", "word": "女の子", "kana": "おんなのこ", "pos": "名词／代词", "jmdict_id": "1344970"}
+          ]
+        },
+        {
+          "id": "life_work-07",
+          "topic": "职场｜需求、安排与交接",
+          "words": [
+            {"id": "WG-1259790", "word": "見積もる", "kana": "みつもる", "pos": "动词", "jmdict_id": "1259790", "verb_type": "五段动词"},
+            {"id": "WG-1168910", "word": "引き継ぐ", "kana": "ひきつぐ", "pos": "动词", "jmdict_id": "1168910", "verb_type": "五段动词"},
+            {"id": "WG-1361280", "word": "振り分ける", "kana": "ふりわける", "pos": "动词", "jmdict_id": "1361280", "verb_type": "一段动词"},
+            {"id": "WG-1659460", "word": "取りまとめる", "kana": "とりまとめる", "pos": "动词", "jmdict_id": "1659460", "verb_type": "一段动词"},
+            {"id": "WG-1601080", "word": "早める", "kana": "はやめる", "pos": "动词", "jmdict_id": "1601080", "verb_type": "一段动词", "variants": [{"word": "速める", "kana": "はやめる"}]},
+            {"id": "WG-1766420", "word": "先送り", "kana": "さきおくり", "pos": "名词／代词", "jmdict_id": "1766420"},
+            {"id": "WG-1259830", "word": "見送る", "kana": "みおくる", "pos": "动词", "jmdict_id": "1259830", "verb_type": "五段动词"},
+            {"id": "WG-1259570", "word": "見合わせる", "kana": "みあわせる", "pos": "动词", "jmdict_id": "1259570", "verb_type": "一段动词"},
+            {"id": "WG-1467150", "word": "任せる", "kana": "まかせる", "pos": "动词", "jmdict_id": "1467150", "verb_type": "一段动词"},
+            {"id": "WG-1362930", "word": "申し出る", "kana": "もうしでる", "pos": "动词", "jmdict_id": "1362930", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-08",
+          "topic": "软件现场｜修改与返工",
+          "words": [
+            {"id": "WG-1259900", "word": "見直す", "kana": "みなおす", "pos": "动词", "jmdict_id": "1259900", "verb_type": "五段动词"},
+            {"id": "WG-1605620", "word": "やり直す", "kana": "やりなおす", "pos": "动词", "jmdict_id": "1605620", "verb_type": "五段动词"},
+            {"id": "WG-1305140", "word": "仕上げる", "kana": "しあげる", "pos": "动词", "jmdict_id": "1305140", "verb_type": "一段动词"},
+            {"id": "WG-1328140", "word": "手直し", "kana": "てなおし", "pos": "名词／代词", "jmdict_id": "1328140"},
+            {"id": "WG-2422000", "word": "手戻り", "kana": "てもどり", "pos": "名词／代词", "jmdict_id": "2422000"},
+            {"id": "WG-1664660", "word": "差し替える", "kana": "さしかえる", "pos": "动词", "jmdict_id": "1664660", "verb_type": "一段动词"},
+            {"id": "WG-1260140", "word": "見落とす", "kana": "みおとす", "pos": "动词", "jmdict_id": "1260140", "verb_type": "五段动词"},
+            {"id": "WG-1343830", "word": "書き直す", "kana": "かきなおす", "pos": "动词", "jmdict_id": "1343830", "verb_type": "五段动词"},
+            {"id": "WG-1599390", "word": "直す", "kana": "なおす", "pos": "动词", "jmdict_id": "1599390", "verb_type": "五段动词"},
+            {"id": "WG-1397580", "word": "組み立てる", "kana": "くみたてる", "pos": "动词", "jmdict_id": "1397580", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-09",
+          "topic": "软件现场｜操作、部署与排查",
+          "words": [
+            {"id": "WG-1397510", "word": "組み込む", "kana": "くみこむ", "pos": "动词", "jmdict_id": "1397510", "verb_type": "五段动词"},
+            {"id": "WG-1591780", "word": "切り替える", "kana": "きりかえる", "pos": "动词", "jmdict_id": "1591780", "verb_type": "一段动词"},
+            {"id": "WG-1384660", "word": "切り分ける", "kana": "きりわける", "pos": "动词", "jmdict_id": "1384660", "verb_type": "一段动词"},
+            {"id": "WG-1551380", "word": "立ち上げる", "kana": "たちあげる", "pos": "动词", "jmdict_id": "1551380", "verb_type": "一段动词"},
+            {"id": "WG-1548550", "word": "落ちる", "kana": "おちる", "pos": "动词", "jmdict_id": "1548550", "verb_type": "一段动词"},
+            {"id": "WG-1211190", "word": "巻き戻す", "kana": "まきもどす", "pos": "动词", "jmdict_id": "1211190", "verb_type": "五段动词"},
+            {"id": "WG-1343730", "word": "書き込む", "kana": "かきこむ", "pos": "动词", "jmdict_id": "1343730", "verb_type": "五段动词"},
+            {"id": "WG-1456200", "word": "読み込む", "kana": "よみこむ", "pos": "动词", "jmdict_id": "1456200", "verb_type": "五段动词"},
+            {"id": "WG-1456210", "word": "読み取る", "kana": "よみとる", "pos": "动词", "jmdict_id": "1456210", "verb_type": "五段动词"},
+            {"id": "WG-1006460", "word": "ずれる", "kana": "ずれる", "pos": "动词", "jmdict_id": "1006460", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-10",
+          "topic": "追问、转述与核对",
+          "words": [
+            {"id": "WG-1851140", "word": "聞き直す", "kana": "ききなおす", "pos": "动词", "jmdict_id": "1851140", "verb_type": "五段动词"},
+            {"id": "WG-1505800", "word": "聞き取る", "kana": "ききとる", "pos": "动词", "jmdict_id": "1505800", "verb_type": "五段动词"},
+            {"id": "WG-1591060", "word": "聞き返す", "kana": "ききかえす", "pos": "动词", "jmdict_id": "1591060", "verb_type": "五段动词"},
+            {"id": "WG-1610580", "word": "言い換える", "kana": "いいかえる", "pos": "动词", "jmdict_id": "1610580", "verb_type": "一段动词"},
+            {"id": "WG-1264080", "word": "言い出す", "kana": "いいだす", "pos": "动词", "jmdict_id": "1264080", "verb_type": "五段动词"},
+            {"id": "WG-1848310", "word": "言い直す", "kana": "いいなおす", "pos": "动词", "jmdict_id": "1848310", "verb_type": "五段动词"},
+            {"id": "WG-1205780", "word": "確かめる", "kana": "たしかめる", "pos": "动词", "jmdict_id": "1205780", "verb_type": "一段动词"},
+            {"id": "WG-1358110", "word": "食い違う", "kana": "くいちがう", "pos": "动词", "jmdict_id": "1358110", "verb_type": "五段动词"},
+            {"id": "WG-1326560", "word": "取り違える", "kana": "とりちがえる", "pos": "动词", "jmdict_id": "1326560", "verb_type": "一段动词"},
+            {"id": "WG-1012940", "word": "やり取り", "kana": "やりとり", "pos": "名词／代词", "jmdict_id": "1012940"}
+          ]
+        },
+        {
+          "id": "life_work-11",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1352290", "word": "上がる", "kana": "あがる", "pos": "动词", "jmdict_id": "1352290", "verb_type": "五段动词"},
+            {"id": "WG-1429700", "word": "飛ぶ", "kana": "とぶ", "pos": "动词", "jmdict_id": "1429700", "verb_type": "五段动词", "variants": [{"word": "跳ぶ", "kana": "とぶ"}]},
+            {"id": "WG-1282790", "word": "降る", "kana": "ふる", "pos": "动词", "jmdict_id": "1282790", "verb_type": "五段动词"},
+            {"id": "WG-1333550", "word": "集まる", "kana": "あつまる", "pos": "动词", "jmdict_id": "1333550", "verb_type": "五段动词"},
+            {"id": "WG-1589260", "word": "落とす", "kana": "おとす", "pos": "动词", "jmdict_id": "1589260", "verb_type": "五段动词"},
+            {"id": "WG-1352570", "word": "登る", "kana": "のぼる", "pos": "动词", "jmdict_id": "1352570", "verb_type": "五段动词", "variants": [{"word": "上る", "kana": "のぼる"}, {"word": "昇る", "kana": "のぼる"}]},
+            {"id": "WG-1365980", "word": "進む", "kana": "すすむ", "pos": "动词", "jmdict_id": "1365980", "verb_type": "五段动词"},
+            {"id": "WG-1199890", "word": "壊す", "kana": "こわす", "pos": "动词", "jmdict_id": "1199890", "verb_type": "五段动词"},
+            {"id": "WG-1419370", "word": "弾く", "kana": "ひく", "pos": "动词", "jmdict_id": "1419370", "verb_type": "五段动词"},
+            {"id": "WG-1495770", "word": "付ける", "kana": "つける", "pos": "动词", "jmdict_id": "1495770", "verb_type": "一段动词", "variants": [{"word": "着ける", "kana": "つける"}]}
+          ]
+        },
+        {
+          "id": "life_work-12",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1451210", "word": "動く", "kana": "うごく", "pos": "动词", "jmdict_id": "1451210", "verb_type": "五段动词"},
+            {"id": "WG-1009320", "word": "どんどん", "kana": "どんどん", "pos": "副词", "jmdict_id": "1009320"},
+            {"id": "WG-1604300", "word": "回る", "kana": "まわる", "pos": "动词", "jmdict_id": "1604300", "verb_type": "五段动词"},
+            {"id": "WG-1602440", "word": "増える", "kana": "ふえる", "pos": "动词", "jmdict_id": "1602440", "verb_type": "一段动词"},
+            {"id": "WG-1408810", "word": "打つ", "kana": "うつ", "pos": "动词", "jmdict_id": "1408810", "verb_type": "五段动词"},
+            {"id": "WG-1427900", "word": "張る", "kana": "はる", "pos": "动词", "jmdict_id": "1427900", "verb_type": "五段动词"},
+            {"id": "WG-1384860", "word": "切れる", "kana": "きれる", "pos": "动词", "jmdict_id": "1384860", "verb_type": "一段动词"},
+            {"id": "WG-1503000", "word": "分ける", "kana": "わける", "pos": "动词", "jmdict_id": "1503000", "verb_type": "一段动词"},
+            {"id": "WG-1508380", "word": "並ぶ", "kana": "ならぶ", "pos": "动词", "jmdict_id": "1508380", "verb_type": "五段动词"},
+            {"id": "WG-1263120", "word": "減る", "kana": "へる", "pos": "动词", "jmdict_id": "1263120", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-13",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1589080", "word": "押さえる", "kana": "おさえる", "pos": "动词", "jmdict_id": "1589080", "verb_type": "一段动词"},
+            {"id": "WG-1184170", "word": "下げる", "kana": "さげる", "pos": "动词", "jmdict_id": "1184170", "verb_type": "一段动词"},
+            {"id": "WG-1219680", "word": "寄る", "kana": "よる", "pos": "动词", "jmdict_id": "1219680", "verb_type": "五段动词"},
+            {"id": "WG-1184160", "word": "下がる", "kana": "さがる", "pos": "动词", "jmdict_id": "1184160", "verb_type": "五段动词"},
+            {"id": "WG-1606600", "word": "分かれる", "kana": "わかれる", "pos": "动词", "jmdict_id": "1606600", "verb_type": "一段动词"},
+            {"id": "WG-1552140", "word": "流れる", "kana": "ながれる", "pos": "动词", "jmdict_id": "1552140", "verb_type": "一段动词"},
+            {"id": "WG-1203270", "word": "外す", "kana": "はずす", "pos": "动词", "jmdict_id": "1203270", "verb_type": "五段动词"},
+            {"id": "WG-1408220", "word": "太る", "kana": "ふとる", "pos": "动词", "jmdict_id": "1408220", "verb_type": "五段动词"},
+            {"id": "WG-1535850", "word": "戻す", "kana": "もどす", "pos": "动词", "jmdict_id": "1535850", "verb_type": "五段动词"},
+            {"id": "WG-1552310", "word": "はやる", "kana": "はやる", "pos": "动词", "jmdict_id": "1552310", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-14",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1202440", "word": "開く", "kana": "ひらく", "pos": "动词", "jmdict_id": "1202440", "verb_type": "五段动词"},
+            {"id": "WG-1552120", "word": "流す", "kana": "ながす", "pos": "动词", "jmdict_id": "1552120", "verb_type": "五段动词"},
+            {"id": "WG-1451170", "word": "動かす", "kana": "うごかす", "pos": "动词", "jmdict_id": "1451170", "verb_type": "五段动词"},
+            {"id": "WG-1436570", "word": "締める", "kana": "しめる", "pos": "动词", "jmdict_id": "1436570", "verb_type": "一段动词"},
+            {"id": "WG-1432900", "word": "通す", "kana": "とおす", "pos": "动词", "jmdict_id": "1432900", "verb_type": "五段动词"},
+            {"id": "WG-1450330", "word": "逃げる", "kana": "にげる", "pos": "动词", "jmdict_id": "1450330", "verb_type": "一段动词"},
+            {"id": "WG-1432850", "word": "通う", "kana": "かよう", "pos": "动词", "jmdict_id": "1432850", "verb_type": "五段动词"},
+            {"id": "WG-1333560", "word": "集める", "kana": "あつめる", "pos": "动词", "jmdict_id": "1333560", "verb_type": "一段动词"},
+            {"id": "WG-1208000", "word": "割る", "kana": "わる", "pos": "动词", "jmdict_id": "1208000", "verb_type": "五段动词"},
+            {"id": "WG-1158210", "word": "移る", "kana": "うつる", "pos": "动词", "jmdict_id": "1158210", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-15",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1208020", "word": "割れる", "kana": "われる", "pos": "动词", "jmdict_id": "1208020", "verb_type": "一段动词"},
+            {"id": "WG-1365990", "word": "進める", "kana": "すすめる", "pos": "动词", "jmdict_id": "1365990", "verb_type": "一段动词"},
+            {"id": "WG-1385910", "word": "折る", "kana": "おる", "pos": "动词", "jmdict_id": "1385910", "verb_type": "五段动词"},
+            {"id": "WG-1199900", "word": "壊れる", "kana": "こわれる", "pos": "动词", "jmdict_id": "1199900", "verb_type": "一段动词"},
+            {"id": "WG-1203310", "word": "外れる", "kana": "はずれる", "pos": "动词", "jmdict_id": "1203310", "verb_type": "一段动词"},
+            {"id": "WG-1385920", "word": "折れる", "kana": "おれる", "pos": "动词", "jmdict_id": "1385920", "verb_type": "一段动词"},
+            {"id": "WG-1169340", "word": "引っ越す", "kana": "ひっこす", "pos": "动词", "jmdict_id": "1169340", "verb_type": "五段动词"},
+            {"id": "WG-1508390", "word": "並べる", "kana": "ならべる", "pos": "动词", "jmdict_id": "1508390", "verb_type": "一段动词"},
+            {"id": "WG-1508550", "word": "閉じる", "kana": "とじる", "pos": "动词", "jmdict_id": "1508550", "verb_type": "一段动词"},
+            {"id": "WG-1588810", "word": "追いつく", "kana": "おいつく", "pos": "动词", "jmdict_id": "1588810", "verb_type": "五段动词", "variants": [{"word": "追い付く", "kana": "おいつく"}]}
+          ]
+        },
+        {
+          "id": "life_work-16",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1207610", "word": "掛ける", "kana": "かける", "pos": "动词", "jmdict_id": "1207610", "verb_type": "一段动词"},
+            {"id": "WG-1559290", "word": "連れる", "kana": "つれる", "pos": "动词", "jmdict_id": "1559290", "verb_type": "一段动词"},
+            {"id": "WG-1478190", "word": "抜く", "kana": "ぬく", "pos": "动词", "jmdict_id": "1478190", "verb_type": "五段动词"},
+            {"id": "WG-1199350", "word": "回す", "kana": "まわす", "pos": "动词", "jmdict_id": "1199350", "verb_type": "五段动词"},
+            {"id": "WG-1251880", "word": "つながる", "kana": "つながる", "pos": "动词", "jmdict_id": "1251880", "verb_type": "五段动词"},
+            {"id": "WG-1600270", "word": "乗せる", "kana": "のせる", "pos": "动词", "jmdict_id": "1600270", "verb_type": "一段动词", "variants": [{"word": "載せる", "kana": "のせる"}]},
+            {"id": "WG-1358870", "word": "伸びる", "kana": "のびる", "pos": "动词", "jmdict_id": "1358870", "verb_type": "一段动词", "variants": [{"word": "延びる", "kana": "のびる"}]},
+            {"id": "WG-1226480", "word": "詰まる", "kana": "つまる", "pos": "动词", "jmdict_id": "1226480", "verb_type": "五段动词"},
+            {"id": "WG-1361330", "word": "振る", "kana": "ふる", "pos": "动词", "jmdict_id": "1361330", "verb_type": "五段动词"},
+            {"id": "WG-1478200", "word": "抜ける", "kana": "ぬける", "pos": "动词", "jmdict_id": "1478200", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-17",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1550840", "word": "離れる", "kana": "はなれる", "pos": "动词", "jmdict_id": "1550840", "verb_type": "一段动词"},
+            {"id": "WG-1290310", "word": "交ぜる", "kana": "まぜる", "pos": "动词", "jmdict_id": "1290310", "verb_type": "一段动词", "variants": [{"word": "混ぜる", "kana": "まぜる"}]},
+            {"id": "WG-1600290", "word": "伸ばす", "kana": "のばす", "pos": "动词", "jmdict_id": "1600290", "verb_type": "五段动词", "variants": [{"word": "延ばす", "kana": "のばす"}], "variant_note": "部分写法对应不同搭配或义项，后续以具体义项辨析。"},
+            {"id": "WG-1291330", "word": "差す", "kana": "さす", "pos": "动词", "jmdict_id": "1291330", "verb_type": "五段动词"},
+            {"id": "WG-1589580", "word": "下ろす", "kana": "おろす", "pos": "动词", "jmdict_id": "1589580", "verb_type": "五段动词", "variants": [{"word": "降ろす", "kana": "おろす"}]},
+            {"id": "WG-1404700", "word": "足す", "kana": "たす", "pos": "动词", "jmdict_id": "1404700", "verb_type": "五段动词"},
+            {"id": "WG-1601900", "word": "引っ張る", "kana": "ひっぱる", "pos": "动词", "jmdict_id": "1601900", "verb_type": "五段动词"},
+            {"id": "WG-1003860", "word": "くっ付く", "kana": "くっつく", "pos": "动词", "jmdict_id": "1003860", "verb_type": "五段动词"},
+            {"id": "WG-1397590", "word": "組む", "kana": "くむ", "pos": "动词", "jmdict_id": "1397590", "verb_type": "五段动词"},
+            {"id": "WG-1552650", "word": "たまる", "kana": "たまる", "pos": "动词", "jmdict_id": "1552650", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-18",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1485230", "word": "飛ばす", "kana": "とばす", "pos": "动词", "jmdict_id": "1485230", "verb_type": "五段动词"},
+            {"id": "WG-1602370", "word": "広げる", "kana": "ひろげる", "pos": "动词", "jmdict_id": "1602370", "verb_type": "一段动词"},
+            {"id": "WG-1251900", "word": "つなぐ", "kana": "つなぐ", "pos": "动词", "jmdict_id": "1251900", "verb_type": "五段动词"},
+            {"id": "WG-1602880", "word": "増やす", "kana": "ふやす", "pos": "动词", "jmdict_id": "1602880", "verb_type": "五段动词"},
+            {"id": "WG-1433830", "word": "潰れる", "kana": "つぶれる", "pos": "动词", "jmdict_id": "1433830", "verb_type": "一段动词"},
+            {"id": "WG-1264640", "word": "限る", "kana": "かぎる", "pos": "动词", "jmdict_id": "1264640", "verb_type": "五段动词"},
+            {"id": "WG-1603920", "word": "混ざる", "kana": "まざる", "pos": "动词", "jmdict_id": "1603920", "verb_type": "五段动词"},
+            {"id": "WG-1169350", "word": "引っ掛かる", "kana": "ひっかかる", "pos": "动词", "jmdict_id": "1169350", "verb_type": "五段动词"},
+            {"id": "WG-1406110", "word": "そろう", "kana": "そろう", "pos": "动词", "jmdict_id": "1406110", "verb_type": "五段动词"},
+            {"id": "WG-1357990", "word": "触れる", "kana": "ふれる", "pos": "动词", "jmdict_id": "1357990", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-19",
+          "topic": "方位与空间",
+          "words": [
+            {"id": "WG-1582820", "word": "入り口", "kana": "いりぐち", "pos": "名词／代词", "jmdict_id": "1582820"},
+            {"id": "WG-1206110", "word": "角", "kana": "かど", "pos": "名词／代词", "jmdict_id": "1206110"},
+            {"id": "WG-1250220", "word": "形", "kana": "かたち", "pos": "名词／代词", "jmdict_id": "1250220"},
+            {"id": "WG-1580600", "word": "まっすぐ", "kana": "まっすぐ", "pos": "副词", "jmdict_id": "1580600"},
+            {"id": "WG-1604230", "word": "丸い", "kana": "まるい", "pos": "形容词", "jmdict_id": "1604230"},
+            {"id": "WG-1254480", "word": "穴", "kana": "あな", "pos": "名词／代词", "jmdict_id": "1254480"},
+            {"id": "WG-1520670", "word": "北", "kana": "きた", "pos": "名词／代词", "jmdict_id": "1520670"},
+            {"id": "WG-1179320", "word": "奥", "kana": "おく", "pos": "名词／代词", "jmdict_id": "1179320"},
+            {"id": "WG-1512080", "word": "辺り", "kana": "あたり", "pos": "名词／代词", "jmdict_id": "1512080"},
+            {"id": "WG-1177820", "word": "遠く", "kana": "とおく", "pos": "名词／代词", "jmdict_id": "1177820"}
+          ]
+        },
+        {
+          "id": "life_work-20",
+          "topic": "方位与空间",
+          "words": [
+            {"id": "WG-1403830", "word": "側", "kana": "そば", "pos": "名词／代词", "jmdict_id": "1403830"},
+            {"id": "WG-1459870", "word": "南", "kana": "みなみ", "pos": "名词／代词", "jmdict_id": "1459870"},
+            {"id": "WG-1604350", "word": "真ん中", "kana": "まんなか", "pos": "名词／代词", "jmdict_id": "1604350"},
+            {"id": "WG-1550190", "word": "裏", "kana": "うら", "pos": "名词／代词", "jmdict_id": "1550190"},
+            {"id": "WG-1328030", "word": "手前", "kana": "てまえ", "pos": "名词／代词", "jmdict_id": "1328030"},
+            {"id": "WG-1335640", "word": "縦", "kana": "たて", "pos": "名词／代词", "jmdict_id": "1335640"},
+            {"id": "WG-1576400", "word": "右側", "kana": "みぎがわ", "pos": "名词／代词", "jmdict_id": "1576400"},
+            {"id": "WG-1579180", "word": "左側", "kana": "ひだりがわ", "pos": "名词／代词", "jmdict_id": "1579180"},
+            {"id": "WG-1604830", "word": "向こう側", "kana": "むこうがわ", "pos": "名词／代词", "jmdict_id": "1604830"},
+            {"id": "WG-1277080", "word": "向く", "kana": "むく", "pos": "动词", "jmdict_id": "1277080", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-21",
+          "topic": "时间和先后",
+          "words": [
+            {"id": "WG-1584640", "word": "あさって", "kana": "あさって", "pos": "名词／代词", "jmdict_id": "1584640"},
+            {"id": "WG-1579080", "word": "ころ", "kana": "ころ", "pos": "名词／代词", "jmdict_id": "1579080"},
+            {"id": "WG-1324300", "word": "若い", "kana": "わかい", "pos": "形容词", "jmdict_id": "1324300"},
+            {"id": "WG-1342550", "word": "初めて", "kana": "はじめて", "pos": "副词", "jmdict_id": "1342550"},
+            {"id": "WG-1468060", "word": "年", "kana": "とし", "pos": "名词／代词", "jmdict_id": "1468060"},
+            {"id": "WG-1598680", "word": "時々", "kana": "ときどき", "pos": "副词", "jmdict_id": "1598680"},
+            {"id": "WG-1542790", "word": "夕方", "kana": "ゆうがた", "pos": "名词／代词", "jmdict_id": "1542790"},
+            {"id": "WG-1400150", "word": "早く", "kana": "はやく", "pos": "名词／代词", "jmdict_id": "1400150"},
+            {"id": "WG-1382370", "word": "昔", "kana": "むかし", "pos": "名词／代词", "jmdict_id": "1382370"},
+            {"id": "WG-1316380", "word": "次", "kana": "つぎ", "pos": "名词／代词", "jmdict_id": "1316380"}
+          ]
+        },
+        {
+          "id": "life_work-22",
+          "topic": "时间和先后",
+          "words": [
+            {"id": "WG-1387240", "word": "まず", "kana": "まず", "pos": "副词", "jmdict_id": "1387240"},
+            {"id": "WG-1355810", "word": "場合", "kana": "ばあい", "pos": "名词／代词", "jmdict_id": "1355810"},
+            {"id": "WG-1634500", "word": "たまに", "kana": "たまに", "pos": "副词", "jmdict_id": "1634500"},
+            {"id": "WG-1251100", "word": "経つ", "kana": "たつ", "pos": "动词", "jmdict_id": "1251100", "verb_type": "五段动词"},
+            {"id": "WG-1215240", "word": "間", "kana": "ま", "pos": "名词／代词", "jmdict_id": "1215240"},
+            {"id": "WG-1345605", "word": "そろそろ", "kana": "そろそろ", "pos": "副词", "jmdict_id": "1345605"},
+            {"id": "WG-1342540", "word": "初め", "kana": "はじめ", "pos": "名词／代词", "jmdict_id": "1342540", "variants": [{"word": "始め", "kana": "はじめ"}]},
+            {"id": "WG-1551710", "word": "立場", "kana": "たちば", "pos": "名词／代词", "jmdict_id": "1551710"},
+            {"id": "WG-1581710", "word": "昼間", "kana": "ひるま", "pos": "名词／代词", "jmdict_id": "1581710"},
+            {"id": "WG-1536930", "word": "夜中", "kana": "よなか", "pos": "名词／代词", "jmdict_id": "1536930"}
+          ]
+        },
+        {
+          "id": "life_work-23",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1602060", "word": "ひどい", "kana": "ひどい", "pos": "形容词", "jmdict_id": "1602060"},
+            {"id": "WG-1554820", "word": "力", "kana": "ちから", "pos": "名词／代词", "jmdict_id": "1554820"},
+            {"id": "WG-1600720", "word": "激しい", "kana": "はげしい", "pos": "形容词", "jmdict_id": "1600720"},
+            {"id": "WG-1003450", "word": "きつい", "kana": "きつい", "pos": "形容词", "jmdict_id": "1003450"},
+            {"id": "WG-1502630", "word": "ものすごい", "kana": "ものすごい", "pos": "形容词", "jmdict_id": "1502630"},
+            {"id": "WG-1375040", "word": "勢い", "kana": "いきおい", "pos": "名词／代词", "jmdict_id": "1375040"},
+            {"id": "WG-1322320", "word": "捨てる", "kana": "すてる", "pos": "动词", "jmdict_id": "1322320", "verb_type": "一段动词"},
+            {"id": "WG-1586265", "word": "すく", "kana": "すく", "pos": "动词", "jmdict_id": "1586265", "verb_type": "五段动词"},
+            {"id": "WG-1326990", "word": "取れる", "kana": "とれる", "pos": "动词", "jmdict_id": "1326990", "verb_type": "一段动词"},
+            {"id": "WG-1529550", "word": "無くなる", "kana": "なくなる", "pos": "动词", "jmdict_id": "1529550", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-24",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1304510", "word": "残る", "kana": "のこる", "pos": "动词", "jmdict_id": "1304510", "verb_type": "五段动词"},
+            {"id": "WG-1529560", "word": "無し", "kana": "なし", "pos": "名词／代词", "jmdict_id": "1529560"},
+            {"id": "WG-1487400", "word": "必ず", "kana": "かならず", "pos": "副词", "jmdict_id": "1487400"},
+            {"id": "WG-1223680", "word": "起こる", "kana": "おこる", "pos": "动词", "jmdict_id": "1223680", "verb_type": "五段动词"},
+            {"id": "WG-2150170", "word": "有り", "kana": "あり", "pos": "名词／代词", "jmdict_id": "2150170"},
+            {"id": "WG-1326780", "word": "取り除く", "kana": "とりのぞく", "pos": "动词", "jmdict_id": "1326780", "verb_type": "五段动词"},
+            {"id": "WG-1178940", "word": "汚い", "kana": "きたない", "pos": "形容词", "jmdict_id": "1178940"},
+            {"id": "WG-1262530", "word": "厳しい", "kana": "きびしい", "pos": "形容词", "jmdict_id": "1262530"},
+            {"id": "WG-1224890", "word": "よろしく", "kana": "よろしく", "pos": "副词", "jmdict_id": "1224890"},
+            {"id": "WG-1609270", "word": "色んな", "kana": "いろんな", "pos": "连体词／接续词", "jmdict_id": "1609270"}
+          ]
+        },
+        {
+          "id": "life_work-25",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1495000", "word": "まずい", "kana": "まずい", "pos": "形容词", "jmdict_id": "1495000"},
+            {"id": "WG-1431850", "word": "珍しい", "kana": "めずらしい", "pos": "形容词", "jmdict_id": "1431850"},
+            {"id": "WG-1599430", "word": "中身", "kana": "なかみ", "pos": "名词／代词", "jmdict_id": "1599430"},
+            {"id": "WG-1179005", "word": "汚れる", "kana": "よごれる", "pos": "动词", "jmdict_id": "1179005", "verb_type": "一段动词"},
+            {"id": "WG-1012840", "word": "やばい", "kana": "やばい", "pos": "形容词", "jmdict_id": "1012840"},
+            {"id": "WG-1214410", "word": "緩い", "kana": "ゆるい", "pos": "形容词", "jmdict_id": "1214410"},
+            {"id": "WG-1000590", "word": "あんな", "kana": "あんな", "pos": "连体词／接续词", "jmdict_id": "1000590"},
+            {"id": "WG-2845606", "word": "いかが", "kana": "いかが", "pos": "形容词", "jmdict_id": "2845606"},
+            {"id": "WG-1376600", "word": "正しい", "kana": "ただしい", "pos": "形容词", "jmdict_id": "1376600"},
+            {"id": "WG-1605280", "word": "元々", "kana": "もともと", "pos": "副词", "jmdict_id": "1605280"}
+          ]
+        },
+        {
+          "id": "life_work-26",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1376640", "word": "正に", "kana": "まさに", "pos": "副词", "jmdict_id": "1376640"},
+            {"id": "WG-1579840", "word": "十", "kana": "とお", "pos": "名词／代词", "jmdict_id": "1579840"},
+            {"id": "WG-2225040", "word": "一日", "kana": "ついたち", "pos": "名词／代词", "jmdict_id": "2225040"},
+            {"id": "WG-1275320", "word": "厚い", "kana": "あつい", "pos": "形容词", "jmdict_id": "1275320"},
+            {"id": "WG-1348870", "word": "少し", "kana": "すこし", "pos": "副词", "jmdict_id": "1348870"},
+            {"id": "WG-1475480", "word": "薄い", "kana": "うすい", "pos": "形容词", "jmdict_id": "1475480"},
+            {"id": "WG-1397450", "word": "組", "kana": "くみ", "pos": "名词／代词", "jmdict_id": "1397450"},
+            {"id": "WG-1412890", "word": "大きな", "kana": "おおきな", "pos": "连体词／接续词", "jmdict_id": "1412890"},
+            {"id": "WG-1580820", "word": "数", "kana": "かず", "pos": "名词／代词", "jmdict_id": "1580820"},
+            {"id": "WG-2136180", "word": "小さな", "kana": "ちいさな", "pos": "连体词／接续词", "jmdict_id": "2136180"}
+          ]
+        },
+        {
+          "id": "life_work-27",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1408180", "word": "太い", "kana": "ふとい", "pos": "形容词", "jmdict_id": "1408180"},
+            {"id": "WG-1195970", "word": "過ぎる", "kana": "すぎる", "pos": "动词", "jmdict_id": "1195970", "verb_type": "一段动词"},
+            {"id": "WG-1522050", "word": "ほとんど", "kana": "ほとんど", "pos": "名词／代词", "jmdict_id": "1522050"},
+            {"id": "WG-1394800", "word": "全く", "kana": "まったく", "pos": "副词", "jmdict_id": "1394800"},
+            {"id": "WG-1604290", "word": "周り", "kana": "まわり", "pos": "名词／代词", "jmdict_id": "1604290"},
+            {"id": "WG-1404740", "word": "足りる", "kana": "たりる", "pos": "动词", "jmdict_id": "1404740", "verb_type": "一段动词"},
+            {"id": "WG-1596690", "word": "それぞれ", "kana": "それぞれ", "pos": "名词／代词", "jmdict_id": "1596690"},
+            {"id": "WG-1595730", "word": "全て", "kana": "すべて", "pos": "名词／代词", "jmdict_id": "1595730"},
+            {"id": "WG-1543910", "word": "余る", "kana": "あまる", "pos": "动词", "jmdict_id": "1543910", "verb_type": "五段动词"},
+            {"id": "WG-1012070", "word": "まあまあ", "kana": "まあまあ", "pos": "形容词", "jmdict_id": "1012070"}
+          ]
+        },
+        {
+          "id": "life_work-28",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1335780", "word": "重たい", "kana": "おもたい", "pos": "形容词", "jmdict_id": "1335780"},
+            {"id": "WG-1362640", "word": "深い", "kana": "ふかい", "pos": "形容词", "jmdict_id": "1362640"},
+            {"id": "WG-1612530", "word": "一人一人", "kana": "ひとりひとり", "pos": "名词／代词", "jmdict_id": "1612530"},
+            {"id": "WG-1202150", "word": "皆", "kana": "みな", "pos": "名词／代词", "jmdict_id": "1202150"},
+            {"id": "WG-1013190", "word": "より", "kana": "より", "pos": "副词", "jmdict_id": "1013190"},
+            {"id": "WG-1599420", "word": "中々", "kana": "なかなか", "pos": "副词", "jmdict_id": "1599420"},
+            {"id": "WG-2007420", "word": "うんと", "kana": "うんと", "pos": "副词", "jmdict_id": "2007420"},
+            {"id": "WG-1983690", "word": "割と", "kana": "わりと", "pos": "副词", "jmdict_id": "1983690"},
+            {"id": "WG-1606800", "word": "割", "kana": "わり", "pos": "名词／代词", "jmdict_id": "1606800"},
+            {"id": "WG-1003660", "word": "ぎりぎり", "kana": "ぎりぎり", "pos": "副词", "jmdict_id": "1003660"}
+          ]
+        },
+        {
+          "id": "life_work-29",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1375620", "word": "なるべく", "kana": "なるべく", "pos": "副词", "jmdict_id": "1375620"},
+            {"id": "WG-1010320", "word": "ばらばら", "kana": "ばらばら", "pos": "形容词", "jmdict_id": "1010320"},
+            {"id": "WG-1157080", "word": "為", "kana": "ため", "pos": "名词／代词", "jmdict_id": "1157080"},
+            {"id": "WG-1333150", "word": "臭い", "kana": "くさい", "pos": "形容词", "jmdict_id": "1333150"},
+            {"id": "WG-1432920", "word": "通り", "kana": "とおり", "pos": "名词／代词", "jmdict_id": "1432920"},
+            {"id": "WG-1314600", "word": "似る", "kana": "にる", "pos": "动词", "jmdict_id": "1314600", "verb_type": "一段动词"},
+            {"id": "WG-1591100", "word": "効く", "kana": "きく", "pos": "动词", "jmdict_id": "1591100", "verb_type": "五段动词", "variants": [{"word": "利く", "kana": "きく"}]},
+            {"id": "WG-1448800", "word": "当たり前", "kana": "あたりまえ", "pos": "名词／代词", "jmdict_id": "1448800"},
+            {"id": "WG-1425710", "word": "仲", "kana": "なか", "pos": "名词／代词", "jmdict_id": "1425710"},
+            {"id": "WG-1260670", "word": "元", "kana": "もと", "pos": "名词／代词", "jmdict_id": "1260670", "variants": [{"word": "基", "kana": "もと"}]}
+          ]
+        },
+        {
+          "id": "life_work-30",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1008950", "word": "どうせ", "kana": "どうせ", "pos": "副词", "jmdict_id": "1008950"},
+            {"id": "WG-1363540", "word": "まさか", "kana": "まさか", "pos": "副词", "jmdict_id": "1363540"},
+            {"id": "WG-1257240", "word": "嫌い", "kana": "きらい", "pos": "形容词", "jmdict_id": "1257240"},
+            {"id": "WG-1586420", "word": "温かい", "kana": "あたたかい", "pos": "形容词", "jmdict_id": "1586420", "variants": [{"word": "暖かい", "kana": "あたたかい"}]},
+            {"id": "WG-1289590", "word": "困る", "kana": "こまる", "pos": "动词", "jmdict_id": "1289590", "verb_type": "五段动词"},
+            {"id": "WG-1219510", "word": "うれしい", "kana": "うれしい", "pos": "形容词", "jmdict_id": "1219510"},
+            {"id": "WG-1483740", "word": "疲れる", "kana": "つかれる", "pos": "动词", "jmdict_id": "1483740", "verb_type": "一段动词"},
+            {"id": "WG-1481920", "word": "うるさい", "kana": "うるさい", "pos": "形容词", "jmdict_id": "1481920"},
+            {"id": "WG-1590740", "word": "かわいそう", "kana": "かわいそう", "pos": "形容词", "jmdict_id": "1590740"},
+            {"id": "WG-1483190", "word": "悲しい", "kana": "かなしい", "pos": "形容词", "jmdict_id": "1483190"}
+          ]
+        },
+        {
+          "id": "life_work-31",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1360480", "word": "心", "kana": "こころ", "pos": "名词／代词", "jmdict_id": "1360480"},
+            {"id": "WG-1207270", "word": "楽しむ", "kana": "たのしむ", "pos": "动词", "jmdict_id": "1207270", "verb_type": "五段动词"},
+            {"id": "WG-1523940", "word": "磨く", "kana": "みがく", "pos": "动词", "jmdict_id": "1523940", "verb_type": "五段动词"},
+            {"id": "WG-1244310", "word": "苦い", "kana": "にがい", "pos": "形容词", "jmdict_id": "1244310"},
+            {"id": "WG-1190860", "word": "おかしい", "kana": "おかしい", "pos": "形容词", "jmdict_id": "1190860"},
+            {"id": "WG-1586840", "word": "或る", "kana": "ある", "pos": "连体词／接续词", "jmdict_id": "1586840"},
+            {"id": "WG-1445690", "word": "怒る", "kana": "おこる", "pos": "动词", "jmdict_id": "1445690", "verb_type": "五段动词"},
+            {"id": "WG-1215330", "word": "間違える", "kana": "まちがえる", "pos": "动词", "jmdict_id": "1215330", "verb_type": "一段动词"},
+            {"id": "WG-1212670", "word": "慣れる", "kana": "なれる", "pos": "动词", "jmdict_id": "1212670", "verb_type": "一段动词"},
+            {"id": "WG-1309260", "word": "思い出す", "kana": "おもいだす", "pos": "动词", "jmdict_id": "1309260", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-32",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1295530", "word": "細かい", "kana": "こまかい", "pos": "形容词", "jmdict_id": "1295530"},
+            {"id": "WG-1218760", "word": "喜ぶ", "kana": "よろこぶ", "pos": "动词", "jmdict_id": "1218760", "verb_type": "五段动词"},
+            {"id": "WG-1509350", "word": "癖", "kana": "くせ", "pos": "名词／代词", "jmdict_id": "1509350"},
+            {"id": "WG-1611610", "word": "間違う", "kana": "まちがう", "pos": "动词", "jmdict_id": "1611610", "verb_type": "五段动词"},
+            {"id": "WG-1421630", "word": "恥ずかしい", "kana": "はずかしい", "pos": "形容词", "jmdict_id": "1421630"},
+            {"id": "WG-1569570", "word": "かゆい", "kana": "かゆい", "pos": "形容词", "jmdict_id": "1569570"},
+            {"id": "WG-1333070", "word": "習う", "kana": "ならう", "pos": "动词", "jmdict_id": "1333070", "verb_type": "五段动词"},
+            {"id": "WG-1372650", "word": "酔う", "kana": "よう", "pos": "动词", "jmdict_id": "1372650", "verb_type": "五段动词"},
+            {"id": "WG-1529410", "word": "夢", "kana": "ゆめ", "pos": "名词／代词", "jmdict_id": "1529410"},
+            {"id": "WG-1372670", "word": "酔っ払う", "kana": "よっぱらう", "pos": "动词", "jmdict_id": "1372670", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-33",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1351730", "word": "詳しい", "kana": "くわしい", "pos": "形容词", "jmdict_id": "1351730"},
+            {"id": "WG-1236690", "word": "恐ろしい", "kana": "おそろしい", "pos": "形容词", "jmdict_id": "1236690"},
+            {"id": "WG-1209650", "word": "乾く", "kana": "かわく", "pos": "动词", "jmdict_id": "1209650", "verb_type": "五段动词"},
+            {"id": "WG-1244320", "word": "苦しい", "kana": "くるしい", "pos": "形容词", "jmdict_id": "1244320"},
+            {"id": "WG-1420490", "word": "知れる", "kana": "しれる", "pos": "动词", "jmdict_id": "1420490", "verb_type": "一段动词"},
+            {"id": "WG-1217950", "word": "願う", "kana": "ねがう", "pos": "动词", "jmdict_id": "1217950", "verb_type": "五段动词"},
+            {"id": "WG-1346190", "word": "勝手", "kana": "かって", "pos": "形容词", "jmdict_id": "1346190"},
+            {"id": "WG-1382980", "word": "積り", "kana": "つもり", "pos": "名词／代词", "jmdict_id": "1382980"},
+            {"id": "WG-1200490", "word": "懐かしい", "kana": "なつかしい", "pos": "形容词", "jmdict_id": "1200490"},
+            {"id": "WG-1541560", "word": "有り難い", "kana": "ありがたい", "pos": "形容词", "jmdict_id": "1541560"}
+          ]
+        },
+        {
+          "id": "life_work-34",
+          "topic": "语言与交流",
+          "words": [
+            {"id": "WG-1172400", "word": "うそ", "kana": "うそ", "pos": "名词／代词", "jmdict_id": "1172400"},
+            {"id": "WG-1577120", "word": "なぜ", "kana": "なぜ", "pos": "副词", "jmdict_id": "1577120"},
+            {"id": "WG-1006730", "word": "そして", "kana": "そして", "pos": "连体词／接续词", "jmdict_id": "1006730"},
+            {"id": "WG-1556370", "word": "例えば", "kana": "たとえば", "pos": "副词", "jmdict_id": "1556370"},
+            {"id": "WG-1586850", "word": "あるいは", "kana": "あるいは", "pos": "副词", "jmdict_id": "1586850"},
+            {"id": "WG-1193180", "word": "歌", "kana": "うた", "pos": "名词／代词", "jmdict_id": "1193180"},
+            {"id": "WG-1507090", "word": "平仮名", "kana": "ひらがな", "pos": "名词／代词", "jmdict_id": "1507090"},
+            {"id": "WG-1264540", "word": "言葉", "kana": "ことば", "pos": "名词／代词", "jmdict_id": "1264540"},
+            {"id": "WG-1266440", "word": "呼ぶ", "kana": "よぶ", "pos": "动词", "jmdict_id": "1266440", "verb_type": "五段动词"},
+            {"id": "WG-1449540", "word": "答える", "kana": "こたえる", "pos": "动词", "jmdict_id": "1449540", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-35",
+          "topic": "人物、称谓与人际",
+          "words": [
+            {"id": "WG-1346150", "word": "勝つ", "kana": "かつ", "pos": "动词", "jmdict_id": "1346150", "verb_type": "五段动词"},
+            {"id": "WG-1497980", "word": "負ける", "kana": "まける", "pos": "动词", "jmdict_id": "1497980", "verb_type": "一段动词"},
+            {"id": "WG-1327120", "word": "守る", "kana": "まもる", "pos": "动词", "jmdict_id": "1327120", "verb_type": "五段动词"},
+            {"id": "WG-1242970", "word": "金持ち", "kana": "かねもち", "pos": "名词／代词", "jmdict_id": "1242970"},
+            {"id": "WG-1344930", "word": "女", "kana": "おんな", "pos": "名词／代词", "jmdict_id": "1344930"},
+            {"id": "WG-1420010", "word": "男の子", "kana": "おとこのこ", "pos": "名词／代词", "jmdict_id": "1420010"},
+            {"id": "WG-1483070", "word": "彼", "kana": "かれ", "pos": "名词／代词", "jmdict_id": "1483070"},
+            {"id": "WG-1607070", "word": "伯父", "kana": "おじ", "pos": "名词／代词", "jmdict_id": "1607070"},
+            {"id": "WG-1607100", "word": "伯母", "kana": "おば", "pos": "名词／代词", "jmdict_id": "1607100"},
+            {"id": "WG-1383260", "word": "赤ちゃん", "kana": "あかちゃん", "pos": "名词／代词", "jmdict_id": "1383260"}
+          ]
+        },
+        {
+          "id": "life_work-36",
+          "topic": "人物、称谓与人际",
+          "words": [
+            {"id": "WG-1364440", "word": "神", "kana": "かみ", "pos": "名词／代词", "jmdict_id": "1364440"},
+            {"id": "WG-1598750", "word": "年寄り", "kana": "としより", "pos": "名词／代词", "jmdict_id": "1598750"},
+            {"id": "WG-1607050", "word": "我々", "kana": "われわれ", "pos": "名词／代词", "jmdict_id": "1607050"},
+            {"id": "WG-1401000", "word": "相手", "kana": "あいて", "pos": "名词／代词", "jmdict_id": "1401000"},
+            {"id": "WG-1425790", "word": "仲間", "kana": "なかま", "pos": "名词／代词", "jmdict_id": "1425790"},
+            {"id": "WG-1592250", "word": "国", "kana": "くに", "pos": "名词／代词", "jmdict_id": "1592250"},
+            {"id": "WG-1603990", "word": "町", "kana": "まち", "pos": "名词／代词", "jmdict_id": "1603990", "variants": [{"word": "街", "kana": "まち"}]},
+            {"id": "WG-1447440", "word": "東", "kana": "ひがし", "pos": "名词／代词", "jmdict_id": "1447440"},
+            {"id": "WG-1380840", "word": "西", "kana": "にし", "pos": "名词／代词", "jmdict_id": "1380840"},
+            {"id": "WG-1442750", "word": "田舎", "kana": "いなか", "pos": "名词／代词", "jmdict_id": "1442750"}
+          ]
+        },
+        {
+          "id": "life_work-37",
+          "topic": "人物、称谓与人际",
+          "words": [
+            {"id": "WG-1406820", "word": "村", "kana": "むら", "pos": "名词／代词", "jmdict_id": "1406820"},
+            {"id": "WG-1581930", "word": "弟", "kana": "おとうと", "pos": "名词／代词", "jmdict_id": "1581930"},
+            {"id": "WG-1524590", "word": "妹", "kana": "いもうと", "pos": "名词／代词", "jmdict_id": "1524590"},
+            {"id": "WG-1249900", "word": "兄", "kana": "あに", "pos": "名词／代词", "jmdict_id": "1249900"},
+            {"id": "WG-1307630", "word": "姉", "kana": "あね", "pos": "名词／代词", "jmdict_id": "1307630"},
+            {"id": "WG-1365040", "word": "親", "kana": "おや", "pos": "名词／代词", "jmdict_id": "1365040"},
+            {"id": "WG-1404390", "word": "息子", "kana": "むすこ", "pos": "名词／代词", "jmdict_id": "1404390"},
+            {"id": "WG-1531190", "word": "娘", "kana": "むすめ", "pos": "名词／代词", "jmdict_id": "1531190"},
+            {"id": "WG-1406230", "word": "孫", "kana": "まご", "pos": "名词／代词", "jmdict_id": "1406230"},
+            {"id": "WG-1515120", "word": "母親", "kana": "ははおや", "pos": "名词／代词", "jmdict_id": "1515120"}
+          ]
+        },
+        {
+          "id": "life_work-38",
+          "topic": "日常行为与健康",
+          "words": [
+            {"id": "WG-1583720", "word": "風邪", "kana": "かぜ", "pos": "名词／代词", "jmdict_id": "1583720"},
+            {"id": "WG-1378690", "word": "生まれる", "kana": "うまれる", "pos": "动词", "jmdict_id": "1378690", "verb_type": "一段动词"},
+            {"id": "WG-1518540", "word": "亡くなる", "kana": "なくなる", "pos": "动词", "jmdict_id": "1518540", "verb_type": "五段动词"},
+            {"id": "WG-2846390", "word": "直る", "kana": "なおる", "pos": "动词", "jmdict_id": "2846390", "verb_type": "五段动词"},
+            {"id": "WG-1404320", "word": "息", "kana": "いき", "pos": "名词／代词", "jmdict_id": "1404320"},
+            {"id": "WG-1297210", "word": "咲く", "kana": "さく", "pos": "动词", "jmdict_id": "1297210", "verb_type": "五段动词"},
+            {"id": "WG-1588410", "word": "生む", "kana": "うむ", "pos": "动词", "jmdict_id": "1588410", "verb_type": "五段动词"},
+            {"id": "WG-1299030", "word": "殺す", "kana": "ころす", "pos": "动词", "jmdict_id": "1299030", "verb_type": "五段动词"},
+            {"id": "WG-1610940", "word": "長生き", "kana": "ながいき", "pos": "名词／代词", "jmdict_id": "1610940"},
+            {"id": "WG-1378490", "word": "生える", "kana": "はえる", "pos": "动词", "jmdict_id": "1378490", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-39",
+          "topic": "日常行为与健康",
+          "words": [
+            {"id": "WG-1228260", "word": "吸う", "kana": "すう", "pos": "动词", "jmdict_id": "1228260", "verb_type": "五段动词"},
+            {"id": "WG-1577280", "word": "暇", "kana": "ひま", "pos": "名词／代词", "jmdict_id": "1577280"},
+            {"id": "WG-1607260", "word": "履く", "kana": "はく", "pos": "动词", "jmdict_id": "1607260", "verb_type": "五段动词"},
+            {"id": "WG-1191420", "word": "夏休み", "kana": "なつやすみ", "pos": "名词／代词", "jmdict_id": "1191420"},
+            {"id": "WG-1542070", "word": "遊び", "kana": "あそび", "pos": "名词／代词", "jmdict_id": "1542070"},
+            {"id": "WG-1416400", "word": "脱ぐ", "kana": "ぬぐ", "pos": "动词", "jmdict_id": "1416400", "verb_type": "五段动词"},
+            {"id": "WG-2646460", "word": "吐く", "kana": "はく", "pos": "动词", "jmdict_id": "2646460", "verb_type": "五段动词"},
+            {"id": "WG-1002770", "word": "おしゃれ", "kana": "おしゃれ", "pos": "名词／代词", "jmdict_id": "1002770"},
+            {"id": "WG-1447000", "word": "投げる", "kana": "なげる", "pos": "动词", "jmdict_id": "1447000", "verb_type": "一段动词"},
+            {"id": "WG-1594060", "word": "幸せ", "kana": "しあわせ", "pos": "名词／代词", "jmdict_id": "1594060"}
+          ]
+        },
+        {
+          "id": "life_work-40",
+          "topic": "日常行为与健康",
+          "words": [
+            {"id": "WG-1450270", "word": "踏む", "kana": "ふむ", "pos": "动词", "jmdict_id": "1450270", "verb_type": "五段动词"},
+            {"id": "WG-1604130", "word": "祭り", "kana": "まつり", "pos": "名词／代词", "jmdict_id": "1604130"},
+            {"id": "WG-1240825", "word": "勤める", "kana": "つとめる", "pos": "动词", "jmdict_id": "1240825", "verb_type": "一段动词"},
+            {"id": "WG-1514940", "word": "暮らす", "kana": "くらす", "pos": "动词", "jmdict_id": "1514940", "verb_type": "五段动词"},
+            {"id": "WG-1538440", "word": "踊る", "kana": "おどる", "pos": "动词", "jmdict_id": "1538440", "verb_type": "五段动词"},
+            {"id": "WG-1196000", "word": "過ごす", "kana": "すごす", "pos": "动词", "jmdict_id": "1196000", "verb_type": "五段动词"},
+            {"id": "WG-1553120", "word": "旅", "kana": "たび", "pos": "名词／代词", "jmdict_id": "1553120"},
+            {"id": "WG-1423170", "word": "着替える", "kana": "きかえる", "pos": "动词", "jmdict_id": "1423170", "verb_type": "一段动词"},
+            {"id": "WG-1592100", "word": "食う", "kana": "くう", "pos": "动词", "jmdict_id": "1592100", "verb_type": "五段动词"},
+            {"id": "WG-1608630", "word": "めでたい", "kana": "めでたい", "pos": "形容词", "jmdict_id": "1608630"}
+          ]
+        },
+        {
+          "id": "life_work-41",
+          "topic": "日常行为与健康",
+          "words": [
+            {"id": "WG-1484330", "word": "かぶる", "kana": "かぶる", "pos": "动词", "jmdict_id": "1484330", "verb_type": "五段动词"},
+            {"id": "WG-1416170", "word": "たたく", "kana": "たたく", "pos": "动词", "jmdict_id": "1416170", "verb_type": "五段动词"},
+            {"id": "WG-1539040", "word": "優しい", "kana": "やさしい", "pos": "形容词", "jmdict_id": "1539040"},
+            {"id": "WG-1185200", "word": "下手", "kana": "へた", "pos": "名词／代词", "jmdict_id": "1185200"},
+            {"id": "WG-1364360", "word": "まじめ", "kana": "まじめ", "pos": "名词／代词", "jmdict_id": "1364360"},
+            {"id": "WG-1329590", "word": "受ける", "kana": "うける", "pos": "动词", "jmdict_id": "1329590", "verb_type": "一段动词"},
+            {"id": "WG-1155780", "word": "偉い", "kana": "えらい", "pos": "形容词", "jmdict_id": "1155780"},
+            {"id": "WG-1244470", "word": "苦手", "kana": "にがて", "pos": "名词／代词", "jmdict_id": "1244470"},
+            {"id": "WG-1589060", "word": "行う", "kana": "おこなう", "pos": "动词", "jmdict_id": "1589060", "verb_type": "五段动词"},
+            {"id": "WG-1414190", "word": "おとなしい", "kana": "おとなしい", "pos": "形容词", "jmdict_id": "1414190"}
+          ]
+        },
+        {
+          "id": "life_work-42",
+          "topic": "日常行为与健康",
+          "words": [
+            {"id": "WG-1549140", "word": "卵", "kana": "たまご", "pos": "名词／代词", "jmdict_id": "1549140"},
+            {"id": "WG-1002610", "word": "おなか", "kana": "おなか", "pos": "名词／代词", "jmdict_id": "1002610"},
+            {"id": "WG-1313000", "word": "歯", "kana": "は", "pos": "名词／代词", "jmdict_id": "1313000"},
+            {"id": "WG-1592270", "word": "首", "kana": "くび", "pos": "名词／代词", "jmdict_id": "1592270"},
+            {"id": "WG-1258950", "word": "肩", "kana": "かた", "pos": "名词／代词", "jmdict_id": "1258950"},
+            {"id": "WG-1433880", "word": "爪", "kana": "つめ", "pos": "名词／代词", "jmdict_id": "1433880"},
+            {"id": "WG-1309650", "word": "指", "kana": "ゆび", "pos": "名词／代词", "jmdict_id": "1309650"},
+            {"id": "WG-1600280", "word": "喉", "kana": "のど", "pos": "名词／代词", "jmdict_id": "1600280"},
+            {"id": "WG-1477950", "word": "髪", "kana": "かみ", "pos": "名词／代词", "jmdict_id": "1477950"},
+            {"id": "WG-1562850", "word": "腕", "kana": "うで", "pos": "名词／代词", "jmdict_id": "1562850"}
+          ]
+        },
+        {
+          "id": "life_work-43",
+          "topic": "日常行为与健康",
+          "words": [
+            {"id": "WG-2147990", "word": "背", "kana": "せ", "pos": "名词／代词", "jmdict_id": "2147990"},
+            {"id": "WG-1171120", "word": "右手", "kana": "みぎて", "pos": "名词／代词", "jmdict_id": "1171120"},
+            {"id": "WG-1472800", "word": "背中", "kana": "せなか", "pos": "名词／代词", "jmdict_id": "1472800"},
+            {"id": "WG-1605510", "word": "やせる", "kana": "やせる", "pos": "动词", "jmdict_id": "1605510", "verb_type": "一段动词"},
+            {"id": "WG-1483800", "word": "皮", "kana": "かわ", "pos": "名词／代词", "jmdict_id": "1483800"},
+            {"id": "WG-1288340", "word": "腰", "kana": "こし", "pos": "名词／代词", "jmdict_id": "1288340"},
+            {"id": "WG-1358760", "word": "尻", "kana": "しり", "pos": "名词／代词", "jmdict_id": "1358760"},
+            {"id": "WG-1255060", "word": "血", "kana": "ち", "pos": "名词／代词", "jmdict_id": "1255060"},
+            {"id": "WG-1213060", "word": "汗", "kana": "あせ", "pos": "名词／代词", "jmdict_id": "1213060"},
+            {"id": "WG-1207560", "word": "あご", "kana": "あご", "pos": "名词／代词", "jmdict_id": "1207560"}
+          ]
+        },
+        {
+          "id": "life_work-44",
+          "topic": "食物、衣物与居住",
+          "words": [
+            {"id": "WG-1220210", "word": "机", "kana": "つくえ", "pos": "名词／代词", "jmdict_id": "1220210"},
+            {"id": "WG-1509290", "word": "壁", "kana": "かべ", "pos": "名词／代词", "jmdict_id": "1509290"},
+            {"id": "WG-1257540", "word": "建物", "kana": "たてもの", "pos": "名词／代词", "jmdict_id": "1257540"},
+            {"id": "WG-1401400", "word": "窓", "kana": "まど", "pos": "名词／代词", "jmdict_id": "1401400"},
+            {"id": "WG-1416700", "word": "棚", "kana": "たな", "pos": "名词／代词", "jmdict_id": "1416700"},
+            {"id": "WG-1349380", "word": "床", "kana": "ゆか", "pos": "名词／代词", "jmdict_id": "1349380"},
+            {"id": "WG-1246740", "word": "靴下", "kana": "くつした", "pos": "名词／代词", "jmdict_id": "1246740"},
+            {"id": "WG-1423240", "word": "着物", "kana": "きもの", "pos": "名词／代词", "jmdict_id": "1423240"},
+            {"id": "WG-1423160", "word": "着替え", "kana": "きがえ", "pos": "名词／代词", "jmdict_id": "1423160"},
+            {"id": "WG-1595650", "word": "すし", "kana": "すし", "pos": "名词／代词", "jmdict_id": "1595650"}
+          ]
+        },
+        {
+          "id": "life_work-45",
+          "topic": "事物、场景与概念",
+          "words": [
+            {"id": "WG-1600790", "word": "二十歳", "kana": "はたち", "pos": "名词／代词", "jmdict_id": "1600790"},
+            {"id": "WG-1511600", "word": "片仮名", "kana": "かたかな", "pos": "名词／代词", "jmdict_id": "1511600"},
+            {"id": "WG-1477960", "word": "髪の毛", "kana": "かみのけ", "pos": "名词／代词", "jmdict_id": "1477960"},
+            {"id": "WG-1177390", "word": "猿", "kana": "さる", "pos": "名词／代词", "jmdict_id": "1177390"},
+            {"id": "WG-1167960", "word": "芋", "kana": "いも", "pos": "名词／代词", "jmdict_id": "1167960"},
+            {"id": "WG-1519230", "word": "忘れ物", "kana": "わすれもの", "pos": "名词／代词", "jmdict_id": "1519230"},
+            {"id": "WG-1589250", "word": "落とし物", "kana": "おとしもの", "pos": "名词／代词", "jmdict_id": "1589250"},
+            {"id": "WG-1611230", "word": "葉っぱ", "kana": "はっぱ", "pos": "名词／代词", "jmdict_id": "1611230"},
+            {"id": "WG-1596900", "word": "竹の子", "kana": "たけのこ", "pos": "名词／代词", "jmdict_id": "1596900"},
+            {"id": "WG-1259710", "word": "見出し", "kana": "みだし", "pos": "名词／代词", "jmdict_id": "1259710"}
+          ]
+        },
+        {
+          "id": "life_work-46",
+          "topic": "用品、设施与物料",
+          "words": [
+            {"id": "WG-1577670", "word": "めがね", "kana": "めがね", "pos": "名词／代词", "jmdict_id": "1577670"},
+            {"id": "WG-1602800", "word": "船", "kana": "ふね", "pos": "名词／代词", "jmdict_id": "1602800"},
+            {"id": "WG-1238550", "word": "鏡", "kana": "かがみ", "pos": "名词／代词", "jmdict_id": "1238550"},
+            {"id": "WG-1445360", "word": "土産", "kana": "みやげ", "pos": "名词／代词", "jmdict_id": "1445360"},
+            {"id": "WG-1173100", "word": "雲", "kana": "くも", "pos": "名词／代词", "jmdict_id": "1173100"},
+            {"id": "WG-1488840", "word": "氷", "kana": "こおり", "pos": "名词／代词", "jmdict_id": "1488840"},
+            {"id": "WG-1376470", "word": "晴れる", "kana": "はれる", "pos": "动词", "jmdict_id": "1376470", "verb_type": "一段动词"},
+            {"id": "WG-1350610", "word": "焼ける", "kana": "やける", "pos": "动词", "jmdict_id": "1350610", "verb_type": "一段动词"},
+            {"id": "WG-1194580", "word": "花火", "kana": "はなび", "pos": "名词／代词", "jmdict_id": "1194580"},
+            {"id": "WG-1504770", "word": "粉", "kana": "こな", "pos": "名词／代词", "jmdict_id": "1504770", "variants": [{"word": "粉", "kana": "こ"}]}
+          ]
+        },
+        {
+          "id": "life_work-47",
+          "topic": "自然与环境",
+          "words": [
+            {"id": "WG-1258330", "word": "犬", "kana": "いぬ", "pos": "名词／代词", "jmdict_id": "1258330"},
+            {"id": "WG-1467640", "word": "猫", "kana": "ねこ", "pos": "名词／代词", "jmdict_id": "1467640"},
+            {"id": "WG-1430250", "word": "鳥", "kana": "とり", "pos": "名词／代词", "jmdict_id": "1430250"},
+            {"id": "WG-1457390", "word": "豚", "kana": "ぶた", "pos": "名词／代词", "jmdict_id": "1457390"},
+            {"id": "WG-1443970", "word": "うさぎ", "kana": "うさぎ", "pos": "名词／代词", "jmdict_id": "1443970"},
+            {"id": "WG-1231490", "word": "牛", "kana": "うし", "pos": "名词／代词", "jmdict_id": "1231490"},
+            {"id": "WG-1471560", "word": "馬", "kana": "うま", "pos": "名词／代词", "jmdict_id": "1471560"},
+            {"id": "WG-1426680", "word": "虫", "kana": "むし", "pos": "名词／代词", "jmdict_id": "1426680"},
+            {"id": "WG-1546490", "word": "羊", "kana": "ひつじ", "pos": "名词／代词", "jmdict_id": "1546490"},
+            {"id": "WG-1202410", "word": "かに", "kana": "かに", "pos": "名词／代词", "jmdict_id": "1202410"}
+          ]
+        },
+        {
+          "id": "life_work-48",
+          "topic": "自然与环境",
+          "words": [
+            {"id": "WG-1252990", "word": "鶏", "kana": "にわとり", "pos": "名词／代词", "jmdict_id": "1252990"},
+            {"id": "WG-1203100", "word": "貝", "kana": "かい", "pos": "名词／代词", "jmdict_id": "1203100"},
+            {"id": "WG-1577460", "word": "かえる", "kana": "かえる", "pos": "名词／代词", "jmdict_id": "1577460"},
+            {"id": "WG-1524880", "word": "まぐろ", "kana": "まぐろ", "pos": "名词／代词", "jmdict_id": "1524880"},
+            {"id": "WG-1237410", "word": "橋", "kana": "はし", "pos": "名词／代词", "jmdict_id": "1237410"},
+            {"id": "WG-1436130", "word": "庭", "kana": "にわ", "pos": "名词／代词", "jmdict_id": "1436130"},
+            {"id": "WG-1476520", "word": "畑", "kana": "はたけ", "pos": "名词／代词", "jmdict_id": "1476520"},
+            {"id": "WG-1446760", "word": "島", "kana": "しま", "pos": "名词／代词", "jmdict_id": "1446760"},
+            {"id": "WG-1376310", "word": "星", "kana": "ほし", "pos": "名词／代词", "jmdict_id": "1376310"},
+            {"id": "WG-1362490", "word": "森", "kana": "もり", "pos": "名词／代词", "jmdict_id": "1362490"}
+          ]
+        },
+        {
+          "id": "life_work-49",
+          "topic": "自然与环境",
+          "words": [
+            {"id": "WG-1591500", "word": "きゅうり", "kana": "きゅうり", "pos": "名词／代词", "jmdict_id": "1591500"},
+            {"id": "WG-1593710", "word": "桜", "kana": "さくら", "pos": "名词／代词", "jmdict_id": "1593710"},
+            {"id": "WG-1240670", "word": "たまねぎ", "kana": "たまねぎ", "pos": "名词／代词", "jmdict_id": "1240670"},
+            {"id": "WG-1467630", "word": "ねぎ", "kana": "ねぎ", "pos": "名词／代词", "jmdict_id": "1467630"},
+            {"id": "WG-1450030", "word": "豆", "kana": "まめ", "pos": "名词／代词", "jmdict_id": "1450030"},
+            {"id": "WG-1365850", "word": "辛い", "kana": "からい", "pos": "形容词", "jmdict_id": "1365850"},
+            {"id": "WG-1474910", "word": "白い", "kana": "しろい", "pos": "形容词", "jmdict_id": "1474910"},
+            {"id": "WG-1381380", "word": "青", "kana": "あお", "pos": "名词／代词", "jmdict_id": "1381380"},
+            {"id": "WG-2013900", "word": "赤", "kana": "あか", "pos": "名词／代词", "jmdict_id": "2013900"},
+            {"id": "WG-1474900", "word": "白", "kana": "しろ", "pos": "名词／代词", "jmdict_id": "1474900"}
+          ]
+        },
+        {
+          "id": "life_work-50",
+          "topic": "自然与环境",
+          "words": [
+            {"id": "WG-1287410", "word": "黒", "kana": "くろ", "pos": "名词／代词", "jmdict_id": "1287410"},
+            {"id": "WG-1287420", "word": "黒い", "kana": "くろい", "pos": "形容词", "jmdict_id": "1287420"},
+            {"id": "WG-1383240", "word": "赤い", "kana": "あかい", "pos": "形容词", "jmdict_id": "1383240"},
+            {"id": "WG-1381390", "word": "青い", "kana": "あおい", "pos": "形容词", "jmdict_id": "1381390"},
+            {"id": "WG-1576760", "word": "黄色", "kana": "きいろ", "pos": "名词／代词", "jmdict_id": "1576760"},
+            {"id": "WG-1381820", "word": "静か", "kana": "しずか", "pos": "形容词", "jmdict_id": "1381820"},
+            {"id": "WG-1182030", "word": "黄色い", "kana": "きいろい", "pos": "形容词", "jmdict_id": "1182030"},
+            {"id": "WG-1526960", "word": "味", "kana": "あじ", "pos": "名词／代词", "jmdict_id": "1526960", "variants": [{"word": "あじ", "kana": "あじ"}]},
+            {"id": "WG-1576900", "word": "音", "kana": "おと", "pos": "名词／代词", "jmdict_id": "1576900"},
+            {"id": "WG-1555300", "word": "緑", "kana": "みどり", "pos": "名词／代词", "jmdict_id": "1555300"}
+          ]
+        },
+        {
+          "id": "life_work-51",
+          "topic": "自然与环境",
+          "words": [
+            {"id": "WG-1599760", "word": "匂い", "kana": "におい", "pos": "名词／代词", "jmdict_id": "1599760"},
+            {"id": "WG-1469890", "word": "濃い", "kana": "こい", "pos": "形容词", "jmdict_id": "1469890"},
+            {"id": "WG-1257110", "word": "固い", "kana": "かたい", "pos": "形容词", "jmdict_id": "1257110", "variants": [{"word": "堅い", "kana": "かたい"}, {"word": "硬い", "kana": "かたい"}]},
+            {"id": "WG-1532910", "word": "鳴る", "kana": "なる", "pos": "动词", "jmdict_id": "1532910", "verb_type": "五段动词"},
+            {"id": "WG-1605630", "word": "柔らかい", "kana": "やわらかい", "pos": "形容词", "jmdict_id": "1605630", "variants": [{"word": "軟らかい", "kana": "やわらかい"}]},
+            {"id": "WG-1272780", "word": "光", "kana": "ひかり", "pos": "名词／代词", "jmdict_id": "1272780"},
+            {"id": "WG-1304280", "word": "酸っぱい", "kana": "すっぱい", "pos": "形容词", "jmdict_id": "1304280"},
+            {"id": "WG-1272820", "word": "光る", "kana": "ひかる", "pos": "动词", "jmdict_id": "1272820", "verb_type": "五段动词"},
+            {"id": "WG-1173710", "word": "映る", "kana": "うつる", "pos": "动词", "jmdict_id": "1173710", "verb_type": "五段动词"},
+            {"id": "WG-1589820", "word": "香り", "kana": "かおり", "pos": "名词／代词", "jmdict_id": "1589820"}
+          ]
+        },
+        {
+          "id": "life_work-52",
+          "topic": "行动与移动／常见动词",
+          "words": [
+            {"id": "WG-1602360", "word": "広がる", "kana": "ひろがる", "pos": "动词", "jmdict_id": "1602360", "verb_type": "五段动词"},
+            {"id": "WG-1583260", "word": "避ける", "kana": "さける", "pos": "动词", "jmdict_id": "1583260", "verb_type": "一段动词", "variants": [{"word": "よける", "kana": "よける"}]},
+            {"id": "WG-1006420", "word": "ずらす", "kana": "ずらす", "pos": "动词", "jmdict_id": "1006420", "verb_type": "五段动词"},
+            {"id": "WG-1211150", "word": "巻き込む", "kana": "まきこむ", "pos": "动词", "jmdict_id": "1211150", "verb_type": "五段动词"},
+            {"id": "WG-1551300", "word": "立ち寄る", "kana": "たちよる", "pos": "动词", "jmdict_id": "1551300", "verb_type": "五段动词"},
+            {"id": "WG-1610720", "word": "立て直す", "kana": "たてなおす", "pos": "动词", "jmdict_id": "1610720", "verb_type": "五段动词"},
+            {"id": "WG-1326910", "word": "取り付ける", "kana": "とりつける", "pos": "动词", "jmdict_id": "1326910", "verb_type": "一段动词"},
+            {"id": "WG-1329580", "word": "受かる", "kana": "うかる", "pos": "动词", "jmdict_id": "1329580", "verb_type": "五段动词"},
+            {"id": "WG-1589780", "word": "換える", "kana": "かえる", "pos": "动词", "jmdict_id": "1589780", "verb_type": "一段动词", "variants": [{"word": "替える", "kana": "かえる"}]},
+            {"id": "WG-1505920", "word": "聞き分ける", "kana": "ききわける", "pos": "动词", "jmdict_id": "1505920", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-53",
+          "topic": "常见动词／时间和先后",
+          "words": [
+            {"id": "WG-1611650", "word": "間に合わせる", "kana": "まにあわせる", "pos": "动词", "jmdict_id": "1611650", "verb_type": "一段动词"},
+            {"id": "WG-1320390", "word": "湿る", "kana": "しめる", "pos": "动词", "jmdict_id": "1320390", "verb_type": "五段动词"},
+            {"id": "WG-1432280", "word": "追い越す", "kana": "おいこす", "pos": "动词", "jmdict_id": "1432280", "verb_type": "五段动词"},
+            {"id": "WG-1271300", "word": "誤る", "kana": "あやまる", "pos": "动词", "jmdict_id": "1271300", "verb_type": "五段动词"},
+            {"id": "WG-1385900", "word": "折り返す", "kana": "おりかえす", "pos": "动词", "jmdict_id": "1385900", "verb_type": "五段动词"},
+            {"id": "WG-1326590", "word": "取り外す", "kana": "とりはずす", "pos": "动词", "jmdict_id": "1326590", "verb_type": "五段动词"},
+            {"id": "WG-1277100", "word": "向ける", "kana": "むける", "pos": "动词", "jmdict_id": "1277100", "verb_type": "一段动词"},
+            {"id": "WG-1445150", "word": "度", "kana": "たび", "pos": "名词／代词", "jmdict_id": "1445150"},
+            {"id": "WG-1598980", "word": "とりあえず", "kana": "とりあえず", "pos": "副词", "jmdict_id": "1598980"},
+            {"id": "WG-1282000", "word": "いきなり", "kana": "いきなり", "pos": "副词", "jmdict_id": "1282000"}
+          ]
+        },
+        {
+          "id": "life_work-54",
+          "topic": "时间和先后／状态与程度",
+          "words": [
+            {"id": "WG-1304420", "word": "しばらく", "kana": "しばらく", "pos": "副词", "jmdict_id": "1304420"},
+            {"id": "WG-1008030", "word": "つい", "kana": "つい", "pos": "副词", "jmdict_id": "1008030"},
+            {"id": "WG-1388170", "word": "先程", "kana": "さきほど", "pos": "名词／代词", "jmdict_id": "1388170", "variants": [{"word": "先ほど", "kana": "さきほど"}]},
+            {"id": "WG-1268770", "word": "互い", "kana": "たがい", "pos": "名词／代词", "jmdict_id": "1268770"},
+            {"id": "WG-1216890", "word": "含める", "kana": "ふくめる", "pos": "动词", "jmdict_id": "1216890", "verb_type": "一段动词"},
+            {"id": "WG-1589880", "word": "かかわる", "kana": "かかわる", "pos": "动词", "jmdict_id": "1589880", "verb_type": "五段动词"},
+            {"id": "WG-1224880", "word": "よろしい", "kana": "よろしい", "pos": "形容词", "jmdict_id": "1224880"},
+            {"id": "WG-1612040", "word": "申し訳ない", "kana": "もうしわけない", "pos": "形容词", "jmdict_id": "1612040"},
+            {"id": "WG-1589220", "word": "落ち着く", "kana": "おちつく", "pos": "动词", "jmdict_id": "1589220", "verb_type": "五段动词"},
+            {"id": "WG-1600650", "word": "測る", "kana": "はかる", "pos": "动词", "jmdict_id": "1600650", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "life_work-55",
+          "topic": "感受与判断／语言与交流",
+          "words": [
+            {"id": "WG-1469870", "word": "悩む", "kana": "なやむ", "pos": "动词", "jmdict_id": "1469870", "verb_type": "五段动词"},
+            {"id": "WG-1586250", "word": "飽きる", "kana": "あきる", "pos": "动词", "jmdict_id": "1586250", "verb_type": "一段动词"},
+            {"id": "WG-1229350", "word": "求める", "kana": "もとめる", "pos": "动词", "jmdict_id": "1229350", "verb_type": "一段动词"},
+            {"id": "WG-1279680", "word": "構う", "kana": "かまう", "pos": "动词", "jmdict_id": "1279680", "verb_type": "五段动词"},
+            {"id": "WG-1206530", "word": "学ぶ", "kana": "まなぶ", "pos": "动词", "jmdict_id": "1206530", "verb_type": "五段动词"},
+            {"id": "WG-1396590", "word": "狙う", "kana": "ねらう", "pos": "动词", "jmdict_id": "1396590", "verb_type": "五段动词"},
+            {"id": "WG-1312260", "word": "試す", "kana": "ためす", "pos": "动词", "jmdict_id": "1312260", "verb_type": "五段动词"},
+            {"id": "WG-1327720", "word": "手紙", "kana": "てがみ", "pos": "名词／代词", "jmdict_id": "1327720"},
+            {"id": "WG-1427510", "word": "しゃべる", "kana": "しゃべる", "pos": "动词", "jmdict_id": "1427510", "verb_type": "五段动词"},
+            {"id": "WG-1489340", "word": "表", "kana": "おもて", "pos": "名词／代词", "jmdict_id": "1489340"}
+          ]
+        },
+        {
+          "id": "life_work-56",
+          "topic": "人物、称谓与人际／语言与交流",
+          "words": [
+            {"id": "WG-1562310", "word": "話し合う", "kana": "はなしあう", "pos": "动词", "jmdict_id": "1562310", "verb_type": "五段动词"},
+            {"id": "WG-1575990", "word": "一言", "kana": "ひとこと", "pos": "名词／代词", "jmdict_id": "1575990"},
+            {"id": "WG-1598590", "word": "問い合わせ", "kana": "といあわせ", "pos": "名词／代词", "jmdict_id": "1598590"},
+            {"id": "WG-1347490", "word": "唱える", "kana": "となえる", "pos": "动词", "jmdict_id": "1347490", "verb_type": "一段动词"},
+            {"id": "WG-1365170", "word": "親子", "kana": "おやこ", "pos": "名词／代词", "jmdict_id": "1365170"},
+            {"id": "WG-1497680", "word": "父親", "kana": "ちちおや", "pos": "名词／代词", "jmdict_id": "1497680"},
+            {"id": "WG-1191680", "word": "嫁", "kana": "よめ", "pos": "名词／代词", "jmdict_id": "1191680"},
+            {"id": "WG-1582120", "word": "店", "kana": "みせ", "pos": "名词／代词", "jmdict_id": "1582120"},
+            {"id": "WG-1315240", "word": "寺", "kana": "てら", "pos": "名词／代词", "jmdict_id": "1315240"},
+            {"id": "WG-1231800", "word": "居酒屋", "kana": "いざかや", "pos": "名词／代词", "jmdict_id": "1231800"}
+          ]
+        },
+        {
+          "id": "life_work-57",
+          "topic": "请求与礼貌／日常行为与健康",
+          "words": [
+            {"id": "WG-1373850", "word": "世の中", "kana": "よのなか", "pos": "名词／代词", "jmdict_id": "1373850"},
+            {"id": "WG-1337190", "word": "宿", "kana": "やど", "pos": "名词／代词", "jmdict_id": "1337190"},
+            {"id": "WG-1365860", "word": "つらい", "kana": "つらい", "pos": "形容词", "jmdict_id": "1365860"},
+            {"id": "WG-1595680", "word": "勧める", "kana": "すすめる", "pos": "动词", "jmdict_id": "1595680", "verb_type": "一段动词"},
+            {"id": "WG-1323010", "word": "謝る", "kana": "あやまる", "pos": "动词", "jmdict_id": "1323010", "verb_type": "五段动词"},
+            {"id": "WG-1160570", "word": "育てる", "kana": "そだてる", "pos": "动词", "jmdict_id": "1160570", "verb_type": "一段动词"},
+            {"id": "WG-1365520", "word": "身", "kana": "み", "pos": "名词／代词", "jmdict_id": "1365520"},
+            {"id": "WG-1601810", "word": "ひげ", "kana": "ひげ", "pos": "名词／代词", "jmdict_id": "1601810"},
+            {"id": "WG-1476450", "word": "肌", "kana": "はだ", "pos": "名词／代词", "jmdict_id": "1476450"},
+            {"id": "WG-1358340", "word": "食べ物", "kana": "たべもの", "pos": "名词／代词", "jmdict_id": "1358340"}
+          ]
+        },
+        {
+          "id": "life_work-58",
+          "topic": "食物、衣物与居住／用品、设施与物料",
+          "words": [
+            {"id": "WG-1576630", "word": "塩", "kana": "しお", "pos": "名词／代词", "jmdict_id": "1576630"},
+            {"id": "WG-1538160", "word": "薬", "kana": "くすり", "pos": "名词／代词", "jmdict_id": "1538160"},
+            {"id": "WG-1600430", "word": "飲み物", "kana": "のみもの", "pos": "名词／代词", "jmdict_id": "1600430"},
+            {"id": "WG-1306570", "word": "刺し身", "kana": "さしみ", "pos": "名词／代词", "jmdict_id": "1306570"},
+            {"id": "WG-1193060", "word": "果物", "kana": "くだもの", "pos": "名词／代词", "jmdict_id": "1193060"},
+            {"id": "WG-1335520", "word": "汁", "kana": "しる", "pos": "名词／代词", "jmdict_id": "1335520"},
+            {"id": "WG-1448580", "word": "湯", "kana": "ゆ", "pos": "名词／代词", "jmdict_id": "1448580"},
+            {"id": "WG-1482010", "word": "飯", "kana": "めし", "pos": "名词／代词", "jmdict_id": "1482010"},
+            {"id": "WG-1266550", "word": "固まる", "kana": "かたまる", "pos": "动词", "jmdict_id": "1266550", "verb_type": "五段动词"},
+            {"id": "WG-1369900", "word": "ごみ", "kana": "ごみ", "pos": "名词／代词", "jmdict_id": "1369900"}
+          ]
+        },
+        {
+          "id": "life_work-59",
+          "topic": "用品、设施与物料／购物、付款与授受",
+          "words": [
+            {"id": "WG-1538590", "word": "油", "kana": "あぶら", "pos": "名词／代词", "jmdict_id": "1538590"},
+            {"id": "WG-1476410", "word": "箸", "kana": "はし", "pos": "名词／代词", "jmdict_id": "1476410"},
+            {"id": "WG-1573820", "word": "はさみ", "kana": "はさみ", "pos": "名词／代词", "jmdict_id": "1573820"},
+            {"id": "WG-1459720", "word": "鍋", "kana": "なべ", "pos": "名词／代词", "jmdict_id": "1459720"},
+            {"id": "WG-1204540", "word": "ふた", "kana": "ふた", "pos": "名词／代词", "jmdict_id": "1204540"},
+            {"id": "WG-1589730", "word": "買い物", "kana": "かいもの", "pos": "名词／代词", "jmdict_id": "1589730"},
+            {"id": "WG-1501620", "word": "払う", "kana": "はらう", "pos": "动词", "jmdict_id": "1501620", "verb_type": "五段动词"},
+            {"id": "WG-1472990", "word": "配る", "kana": "くばる", "pos": "动词", "jmdict_id": "1472990", "verb_type": "五段动词"},
+            {"id": "WG-1588760", "word": "得る", "kana": "える", "pos": "动词", "jmdict_id": "1588760", "verb_type": "一段动词"},
+            {"id": "WG-1544730", "word": "与える", "kana": "あたえる", "pos": "动词", "jmdict_id": "1544730", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "life_work-60",
+          "topic": "工作与操作／叙述与事理",
+          "words": [
+            {"id": "WG-1551530", "word": "立てる", "kana": "たてる", "pos": "动词", "jmdict_id": "1551530", "verb_type": "一段动词"},
+            {"id": "WG-1312970", "word": "飼う", "kana": "かう", "pos": "动词", "jmdict_id": "1312970", "verb_type": "五段动词"},
+            {"id": "WG-1357210", "word": "飾る", "kana": "かざる", "pos": "动词", "jmdict_id": "1357210", "verb_type": "五段动词"},
+            {"id": "WG-1172660", "word": "運ぶ", "kana": "はこぶ", "pos": "动词", "jmdict_id": "1172660", "verb_type": "五段动词"},
+            {"id": "WG-1434040", "word": "釣り", "kana": "つり", "pos": "名词／代词", "jmdict_id": "1434040"},
+            {"id": "WG-1444270", "word": "塗る", "kana": "ぬる", "pos": "动词", "jmdict_id": "1444270", "verb_type": "五段动词"},
+            {"id": "WG-1571470", "word": "ゆでる", "kana": "ゆでる", "pos": "动词", "jmdict_id": "1571470", "verb_type": "一段动词"},
+            {"id": "WG-1189370", "word": "どなた", "kana": "どなた", "pos": "名词／代词", "jmdict_id": "1189370"},
+            {"id": "WG-1203260", "word": "他", "kana": "ほか", "pos": "名词／代词", "jmdict_id": "1203260"},
+            {"id": "WG-1590770", "word": "代わり", "kana": "かわり", "pos": "名词／代词", "jmdict_id": "1590770"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "name": "N2 突破",
+      "groups": [
+        {
+          "id": "n2-01",
+          "topic": "论述｜原因、影响与变化",
+          "words": [
+            {"id": "WG-1478370", "word": "伴う", "kana": "ともなう", "pos": "动词", "jmdict_id": "1478370", "verb_type": "五段动词"},
+            {"id": "WG-1228170", "word": "及ぶ", "kana": "およぶ", "pos": "动词", "jmdict_id": "1228170", "verb_type": "五段动词"},
+            {"id": "WG-1228180", "word": "及ぼす", "kana": "およぼす", "pos": "动词", "jmdict_id": "1228180", "verb_type": "五段动词"},
+            {"id": "WG-1573190", "word": "もたらす", "kana": "もたらす", "pos": "动词", "jmdict_id": "1573190", "verb_type": "五段动词"},
+            {"id": "WG-2836285", "word": "抑える", "kana": "おさえる", "pos": "动词", "jmdict_id": "2836285", "verb_type": "一段动词"},
+            {"id": "WG-1403760", "word": "促す", "kana": "うながす", "pos": "动词", "jmdict_id": "1403760", "verb_type": "五段动词"},
+            {"id": "WG-1519120", "word": "妨げる", "kana": "さまたげる", "pos": "动词", "jmdict_id": "1519120", "verb_type": "一段动词"},
+            {"id": "WG-1596510", "word": "損なう", "kana": "そこなう", "pos": "动词", "jmdict_id": "1596510", "verb_type": "五段动词"},
+            {"id": "WG-1545630", "word": "揺らぐ", "kana": "ゆらぐ", "pos": "动词", "jmdict_id": "1545630", "verb_type": "五段动词"},
+            {"id": "WG-1372430", "word": "衰える", "kana": "おとろえる", "pos": "动词", "jmdict_id": "1372430", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "n2-02",
+          "topic": "论述｜比较、判断与取舍",
+          "words": [
+            {"id": "WG-1259580", "word": "見込む", "kana": "みこむ", "pos": "动词", "jmdict_id": "1259580", "verb_type": "五段动词"},
+            {"id": "WG-1450110", "word": "踏まえる", "kana": "ふまえる", "pos": "动词", "jmdict_id": "1450110", "verb_type": "一段动词"},
+            {"id": "WG-1352770", "word": "上回る", "kana": "うわまわる", "pos": "动词", "jmdict_id": "1352770", "verb_type": "五段动词"},
+            {"id": "WG-1184610", "word": "下回る", "kana": "したまわる", "pos": "动词", "jmdict_id": "1184610", "verb_type": "五段动词"},
+            {"id": "WG-1604630", "word": "見なす", "kana": "みなす", "pos": "动词", "jmdict_id": "1604630", "verb_type": "五段动词"},
+            {"id": "WG-1259490", "word": "見極める", "kana": "みきわめる", "pos": "动词", "jmdict_id": "1259490", "verb_type": "一段动词"},
+            {"id": "WG-1598960", "word": "捉える", "kana": "とらえる", "pos": "动词", "jmdict_id": "1598960", "verb_type": "一段动词", "variants": [{"word": "捕らえる", "kana": "とらえる"}], "variant_note": "部分写法对应不同搭配或义项，后续以具体义项辨析。"},
+            {"id": "WG-1467530", "word": "認める", "kana": "みとめる", "pos": "动词", "jmdict_id": "1467530", "verb_type": "一段动词"},
+            {"id": "WG-1535440", "word": "目指す", "kana": "めざす", "pos": "动词", "jmdict_id": "1535440", "verb_type": "五段动词"},
+            {"id": "WG-1259980", "word": "見抜く", "kana": "みぬく", "pos": "动词", "jmdict_id": "1259980", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-03",
+          "topic": "阅读｜程度、范围与强调",
+          "words": [
+            {"id": "WG-1212850", "word": "あえて", "kana": "あえて", "pos": "副词", "jmdict_id": "1212850", "variants": [{"word": "敢えて", "kana": "あえて"}]},
+            {"id": "WG-1240200", "word": "極めて", "kana": "きわめて", "pos": "副词", "jmdict_id": "1240200"},
+            {"id": "WG-1523450", "word": "およそ", "kana": "およそ", "pos": "副词", "jmdict_id": "1523450"},
+            {"id": "WG-1204410", "word": "おおむね", "kana": "おおむね", "pos": "副词", "jmdict_id": "1204410"},
+            {"id": "WG-1394760", "word": "さほど", "kana": "さほど", "pos": "副词", "jmdict_id": "1394760"},
+            {"id": "WG-1599150", "word": "とりわけ", "kana": "とりわけ", "pos": "副词", "jmdict_id": "1599150", "variants": [{"word": "取り分け", "kana": "とりわけ"}]},
+            {"id": "WG-1389740", "word": "もっぱら", "kana": "もっぱら", "pos": "副词", "jmdict_id": "1389740", "variants": [{"word": "専ら", "kana": "もっぱら"}]},
+            {"id": "WG-1518320", "word": "あくまで", "kana": "あくまで", "pos": "副词", "jmdict_id": "1518320"},
+            {"id": "WG-1349320", "word": "なおさら", "kana": "なおさら", "pos": "副词", "jmdict_id": "1349320"},
+            {"id": "WG-1612520", "word": "ひそか", "kana": "ひそか", "pos": "形容词", "jmdict_id": "1612520"}
+          ]
+        },
+        {
+          "id": "n2-04",
+          "topic": "听读｜时间、频度与预期",
+          "words": [
+            {"id": "WG-1542860", "word": "あらかじめ", "kana": "あらかじめ", "pos": "副词", "jmdict_id": "1542860"},
+            {"id": "WG-1220310", "word": "既に", "kana": "すでに", "pos": "副词", "jmdict_id": "1220310", "variants": [{"word": "すでに", "kana": "すでに"}]},
+            {"id": "WG-1005580", "word": "しばしば", "kana": "しばしば", "pos": "副词", "jmdict_id": "1005580"},
+            {"id": "WG-1288480", "word": "たちまち", "kana": "たちまち", "pos": "副词", "jmdict_id": "1288480"},
+            {"id": "WG-1365870", "word": "かろうじて", "kana": "かろうじて", "pos": "副词", "jmdict_id": "1365870", "variants": [{"word": "辛うじて", "kana": "かろうじて"}]},
+            {"id": "WG-1566210", "word": "いずれ", "kana": "いずれ", "pos": "名词／代词", "jmdict_id": "1566210"},
+            {"id": "WG-1226610", "word": "かえって", "kana": "かえって", "pos": "副词", "jmdict_id": "1226610"},
+            {"id": "WG-1372630", "word": "ついに", "kana": "ついに", "pos": "副词", "jmdict_id": "1372630"},
+            {"id": "WG-1601990", "word": "ひとまず", "kana": "ひとまず", "pos": "副词", "jmdict_id": "1601990"},
+            {"id": "WG-1600780", "word": "果たして", "kana": "はたして", "pos": "副词", "jmdict_id": "1600780", "variants": [{"word": "はたして", "kana": "はたして"}]}
+          ]
+        },
+        {
+          "id": "n2-05",
+          "topic": "抽象动词｜职责、资源与补足",
+          "words": [
+            {"id": "WG-1599900", "word": "担う", "kana": "になう", "pos": "动词", "jmdict_id": "1599900", "verb_type": "五段动词"},
+            {"id": "WG-1514460", "word": "補う", "kana": "おぎなう", "pos": "动词", "jmdict_id": "1514460", "verb_type": "五段动词"},
+            {"id": "WG-1524500", "word": "埋める", "kana": "うめる", "pos": "动词", "jmdict_id": "1524500", "verb_type": "一段动词"},
+            {"id": "WG-1526670", "word": "満たす", "kana": "みたす", "pos": "动词", "jmdict_id": "1526670", "verb_type": "五段动词"},
+            {"id": "WG-1253920", "word": "欠ける", "kana": "かける", "pos": "动词", "jmdict_id": "1253920", "verb_type": "一段动词"},
+            {"id": "WG-1253900", "word": "欠く", "kana": "かく", "pos": "动词", "jmdict_id": "1253900", "verb_type": "五段动词"},
+            {"id": "WG-1244960", "word": "備える", "kana": "そなえる", "pos": "动词", "jmdict_id": "1244960", "verb_type": "一段动词"},
+            {"id": "WG-1596640", "word": "備わる", "kana": "そなわる", "pos": "动词", "jmdict_id": "1596640", "verb_type": "五段动词"},
+            {"id": "WG-1596860", "word": "蓄える", "kana": "たくわえる", "pos": "动词", "jmdict_id": "1596860", "verb_type": "一段动词"},
+            {"id": "WG-1329640", "word": "受け持つ", "kana": "うけもつ", "pos": "动词", "jmdict_id": "1329640", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-06",
+          "topic": "复合动词｜行动、制约与处理",
+          "words": [
+            {"id": "WG-1326820", "word": "取り組む", "kana": "とりくむ", "pos": "动词", "jmdict_id": "1326820", "verb_type": "五段动词"},
+            {"id": "WG-1326540", "word": "取り扱う", "kana": "とりあつかう", "pos": "动词", "jmdict_id": "1326540", "verb_type": "五段动词"},
+            {"id": "WG-1707850", "word": "取り決める", "kana": "とりきめる", "pos": "动词", "jmdict_id": "1707850", "verb_type": "一段动词"},
+            {"id": "WG-1326800", "word": "取り上げる", "kana": "とりあげる", "pos": "动词", "jmdict_id": "1326800", "verb_type": "一段动词"},
+            {"id": "WG-1326940", "word": "取り戻す", "kana": "とりもどす", "pos": "动词", "jmdict_id": "1326940", "verb_type": "五段动词"},
+            {"id": "WG-1358210", "word": "食い止める", "kana": "くいとめる", "pos": "动词", "jmdict_id": "1358210", "verb_type": "一段动词"},
+            {"id": "WG-1601660", "word": "引き出す", "kana": "ひきだす", "pos": "动词", "jmdict_id": "1601660", "verb_type": "五段动词"},
+            {"id": "WG-1180270", "word": "押し切る", "kana": "おしきる", "pos": "动词", "jmdict_id": "1180270", "verb_type": "五段动词"},
+            {"id": "WG-1291100", "word": "差し引く", "kana": "さしひく", "pos": "动词", "jmdict_id": "1291100", "verb_type": "五段动词"},
+            {"id": "WG-1329600", "word": "受け継ぐ", "kana": "うけつぐ", "pos": "动词", "jmdict_id": "1329600", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-07",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1448810", "word": "当たる", "kana": "あたる", "pos": "动词", "jmdict_id": "1448810", "verb_type": "五段动词"},
+            {"id": "WG-1284480", "word": "合わせる", "kana": "あわせる", "pos": "动词", "jmdict_id": "1284480", "verb_type": "一段动词"},
+            {"id": "WG-1448860", "word": "当てる", "kana": "あてる", "pos": "动词", "jmdict_id": "1448860", "verb_type": "一段动词"},
+            {"id": "WG-1247030", "word": "繰り返す", "kana": "くりかえす", "pos": "动词", "jmdict_id": "1247030", "verb_type": "五段动词"},
+            {"id": "WG-1584060", "word": "包む", "kana": "つつむ", "pos": "动词", "jmdict_id": "1584060", "verb_type": "五段动词"},
+            {"id": "WG-1158160", "word": "移す", "kana": "うつす", "pos": "动词", "jmdict_id": "1158160", "verb_type": "五段动词"},
+            {"id": "WG-1356780", "word": "畳む", "kana": "たたむ", "pos": "动词", "jmdict_id": "1356780", "verb_type": "五段动词"},
+            {"id": "WG-1580260", "word": "傷", "kana": "きず", "pos": "名词／代词", "jmdict_id": "1580260"},
+            {"id": "WG-1382970", "word": "積む", "kana": "つむ", "pos": "动词", "jmdict_id": "1382970", "verb_type": "五段动词"},
+            {"id": "WG-1431670", "word": "沈む", "kana": "しずむ", "pos": "动词", "jmdict_id": "1431670", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-08",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1511760", "word": "片道", "kana": "かたみち", "pos": "名词／代词", "jmdict_id": "1511760"},
+            {"id": "WG-1593070", "word": "越える", "kana": "こえる", "pos": "动词", "jmdict_id": "1593070", "verb_type": "一段动词", "variants": [{"word": "超える", "kana": "こえる"}], "variant_note": "部分写法对应不同搭配或义项，后续以具体义项辨析。"},
+            {"id": "WG-1600740", "word": "挟む", "kana": "はさむ", "pos": "动词", "jmdict_id": "1600740", "verb_type": "五段动词"},
+            {"id": "WG-1545710", "word": "揺れる", "kana": "ゆれる", "pos": "动词", "jmdict_id": "1545710", "verb_type": "一段动词"},
+            {"id": "WG-1497020", "word": "敷く", "kana": "しく", "pos": "动词", "jmdict_id": "1497020", "verb_type": "五段动词"},
+            {"id": "WG-1379690", "word": "盛り上がる", "kana": "もりあがる", "pos": "动词", "jmdict_id": "1379690", "verb_type": "五段动词"},
+            {"id": "WG-1584340", "word": "埋まる", "kana": "うまる", "pos": "动词", "jmdict_id": "1584340", "verb_type": "五段动词"},
+            {"id": "WG-1211200", "word": "巻く", "kana": "まく", "pos": "动词", "jmdict_id": "1211200", "verb_type": "五段动词"},
+            {"id": "WG-1589090", "word": "収める", "kana": "おさめる", "pos": "动词", "jmdict_id": "1589090", "verb_type": "一段动词", "variants": [{"word": "納める", "kana": "おさめる"}], "variant_note": "部分写法对应不同搭配或义项，后续以具体义项辨析。"},
+            {"id": "WG-1406120", "word": "そろえる", "kana": "そろえる", "pos": "动词", "jmdict_id": "1406120", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "n2-09",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1516460", "word": "放す", "kana": "はなす", "pos": "动词", "jmdict_id": "1516460", "verb_type": "五段动词"},
+            {"id": "WG-1608720", "word": "追い掛ける", "kana": "おいかける", "pos": "动词", "jmdict_id": "1608720", "verb_type": "一段动词"},
+            {"id": "WG-1298090", "word": "削る", "kana": "けずる", "pos": "动词", "jmdict_id": "1298090", "verb_type": "五段动词"},
+            {"id": "WG-1184450", "word": "下る", "kana": "くだる", "pos": "动词", "jmdict_id": "1184450", "verb_type": "五段动词"},
+            {"id": "WG-1175300", "word": "越す", "kana": "こす", "pos": "动词", "jmdict_id": "1175300", "verb_type": "五段动词", "variants": [{"word": "超す", "kana": "こす"}]},
+            {"id": "WG-1497420", "word": "浮く", "kana": "うく", "pos": "动词", "jmdict_id": "1497420", "verb_type": "五段动词"},
+            {"id": "WG-1335800", "word": "重なる", "kana": "かさなる", "pos": "动词", "jmdict_id": "1335800", "verb_type": "五段动词"},
+            {"id": "WG-1008800", "word": "とんとん", "kana": "とんとん", "pos": "副词", "jmdict_id": "1008800"},
+            {"id": "WG-1263110", "word": "減らす", "kana": "へらす", "pos": "动词", "jmdict_id": "1263110", "verb_type": "五段动词"},
+            {"id": "WG-1251910", "word": "つなげる", "kana": "つなげる", "pos": "动词", "jmdict_id": "1251910", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "n2-10",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1003960", "word": "くるくる", "kana": "くるくる", "pos": "副词", "jmdict_id": "1003960"},
+            {"id": "WG-1315610", "word": "持ち上げる", "kana": "もちあげる", "pos": "动词", "jmdict_id": "1315610", "verb_type": "一段动词"},
+            {"id": "WG-1335830", "word": "重ねる", "kana": "かさねる", "pos": "动词", "jmdict_id": "1335830", "verb_type": "一段动词"},
+            {"id": "WG-1595080", "word": "どく", "kana": "どく", "pos": "动词", "jmdict_id": "1595080", "verb_type": "五段动词"},
+            {"id": "WG-1470970", "word": "波", "kana": "なみ", "pos": "名词／代词", "jmdict_id": "1470970"},
+            {"id": "WG-1011180", "word": "ぶつかる", "kana": "ぶつかる", "pos": "动词", "jmdict_id": "1011180", "verb_type": "五段动词"},
+            {"id": "WG-1432410", "word": "追う", "kana": "おう", "pos": "动词", "jmdict_id": "1432410", "verb_type": "五段动词"},
+            {"id": "WG-1310090", "word": "支える", "kana": "ささえる", "pos": "动词", "jmdict_id": "1310090", "verb_type": "一段动词"},
+            {"id": "WG-1611640", "word": "まとまる", "kana": "まとまる", "pos": "动词", "jmdict_id": "1611640", "verb_type": "五段动词"},
+            {"id": "WG-1003870", "word": "くっ付ける", "kana": "くっつける", "pos": "动词", "jmdict_id": "1003870", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "n2-11",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1326830", "word": "取り替える", "kana": "とりかえる", "pos": "动词", "jmdict_id": "1326830", "verb_type": "一段动词"},
+            {"id": "WG-1311870", "word": "至る", "kana": "いたる", "pos": "动词", "jmdict_id": "1311870", "verb_type": "五段动词"},
+            {"id": "WG-1167610", "word": "溢れる", "kana": "あふれる", "pos": "动词", "jmdict_id": "1167610", "verb_type": "一段动词"},
+            {"id": "WG-1004840", "word": "ころころ", "kana": "ころころ", "pos": "副词", "jmdict_id": "1004840"},
+            {"id": "WG-1497430", "word": "浮かぶ", "kana": "うかぶ", "pos": "动词", "jmdict_id": "1497430", "verb_type": "五段动词"},
+            {"id": "WG-1603930", "word": "交じる", "kana": "まじる", "pos": "动词", "jmdict_id": "1603930", "verb_type": "五段动词", "variants": [{"word": "混じる", "kana": "まじる"}]},
+            {"id": "WG-1441000", "word": "転がる", "kana": "ころがる", "pos": "动词", "jmdict_id": "1441000", "verb_type": "五段动词"},
+            {"id": "WG-1456890", "word": "突く", "kana": "つく", "pos": "动词", "jmdict_id": "1456890", "verb_type": "五段动词"},
+            {"id": "WG-1219560", "word": "寄せる", "kana": "よせる", "pos": "动词", "jmdict_id": "1219560", "verb_type": "一段动词"},
+            {"id": "WG-1595920", "word": "擦れ違う", "kana": "すれちがう", "pos": "动词", "jmdict_id": "1595920", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-12",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1402430", "word": "走り回る", "kana": "はしりまわる", "pos": "动词", "jmdict_id": "1402430", "verb_type": "五段动词"},
+            {"id": "WG-1463920", "word": "日帰り", "kana": "ひがえり", "pos": "名词／代词", "jmdict_id": "1463920"},
+            {"id": "WG-1516260", "word": "崩す", "kana": "くずす", "pos": "动词", "jmdict_id": "1516260", "verb_type": "五段动词"},
+            {"id": "WG-1189960", "word": "加える", "kana": "くわえる", "pos": "动词", "jmdict_id": "1189960", "verb_type": "一段动词"},
+            {"id": "WG-1155980", "word": "囲む", "kana": "かこむ", "pos": "动词", "jmdict_id": "1155980", "verb_type": "五段动词"},
+            {"id": "WG-1202460", "word": "開ける", "kana": "ひらける", "pos": "动词", "jmdict_id": "1202460", "verb_type": "一段动词"},
+            {"id": "WG-1180360", "word": "押し付ける", "kana": "おしつける", "pos": "动词", "jmdict_id": "1180360", "verb_type": "一段动词"},
+            {"id": "WG-1548570", "word": "落ち込む", "kana": "おちこむ", "pos": "动词", "jmdict_id": "1548570", "verb_type": "五段动词"},
+            {"id": "WG-1285890", "word": "刻む", "kana": "きざむ", "pos": "动词", "jmdict_id": "1285890", "verb_type": "五段动词"},
+            {"id": "WG-1391120", "word": "染みる", "kana": "しみる", "pos": "动词", "jmdict_id": "1391120", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "n2-13",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-2742080", "word": "ぶつける", "kana": "ぶつける", "pos": "动词", "jmdict_id": "2742080", "verb_type": "一段动词"},
+            {"id": "WG-1440980", "word": "転がす", "kana": "ころがす", "pos": "动词", "jmdict_id": "1440980", "verb_type": "五段动词"},
+            {"id": "WG-1231650", "word": "去る", "kana": "さる", "pos": "动词", "jmdict_id": "1231650", "verb_type": "五段动词"},
+            {"id": "WG-1278460", "word": "広める", "kana": "ひろめる", "pos": "动词", "jmdict_id": "1278460", "verb_type": "一段动词"},
+            {"id": "WG-1236840", "word": "挟まる", "kana": "はさまる", "pos": "动词", "jmdict_id": "1236840", "verb_type": "五段动词"},
+            {"id": "WG-1366310", "word": "震える", "kana": "ふるえる", "pos": "动词", "jmdict_id": "1366310", "verb_type": "一段动词"},
+            {"id": "WG-1432350", "word": "追い出す", "kana": "おいだす", "pos": "动词", "jmdict_id": "1432350", "verb_type": "五段动词"},
+            {"id": "WG-1590420", "word": "偏る", "kana": "かたよる", "pos": "动词", "jmdict_id": "1590420", "verb_type": "五段动词"},
+            {"id": "WG-1207730", "word": "裂く", "kana": "さく", "pos": "动词", "jmdict_id": "1207730", "verb_type": "五段动词", "variants": [{"word": "割く", "kana": "さく"}]},
+            {"id": "WG-1539080", "word": "優れる", "kana": "すぐれる", "pos": "动词", "jmdict_id": "1539080", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "n2-14",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1242230", "word": "近寄る", "kana": "ちかよる", "pos": "动词", "jmdict_id": "1242230", "verb_type": "五段动词"},
+            {"id": "WG-1226550", "word": "詰め込む", "kana": "つめこむ", "pos": "动词", "jmdict_id": "1226550", "verb_type": "五段动词"},
+            {"id": "WG-1598890", "word": "飛び込む", "kana": "とびこむ", "pos": "动词", "jmdict_id": "1598890", "verb_type": "五段动词"},
+            {"id": "WG-1485350", "word": "飛び出す", "kana": "とびだす", "pos": "动词", "jmdict_id": "1485350", "verb_type": "五段动词"},
+            {"id": "WG-1362680", "word": "深める", "kana": "ふかめる", "pos": "动词", "jmdict_id": "1362680", "verb_type": "一段动词"},
+            {"id": "WG-1520190", "word": "防ぐ", "kana": "ふせぐ", "pos": "动词", "jmdict_id": "1520190", "verb_type": "五段动词"},
+            {"id": "WG-1475720", "word": "迫る", "kana": "せまる", "pos": "动词", "jmdict_id": "1475720", "verb_type": "五段动词"},
+            {"id": "WG-1397480", "word": "組み合わせる", "kana": "くみあわせる", "pos": "动词", "jmdict_id": "1397480", "verb_type": "一段动词"},
+            {"id": "WG-1339910", "word": "出入り", "kana": "でいり", "pos": "名词／代词", "jmdict_id": "1339910"},
+            {"id": "WG-1362660", "word": "深まる", "kana": "ふかまる", "pos": "动词", "jmdict_id": "1362660", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-15",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1200750", "word": "改める", "kana": "あらためる", "pos": "动词", "jmdict_id": "1200750", "verb_type": "一段动词"},
+            {"id": "WG-1303490", "word": "散る", "kana": "ちる", "pos": "动词", "jmdict_id": "1303490", "verb_type": "五段动词"},
+            {"id": "WG-1497360", "word": "浮かべる", "kana": "うかべる", "pos": "动词", "jmdict_id": "1497360", "verb_type": "一段动词"},
+            {"id": "WG-1548520", "word": "絡む", "kana": "からむ", "pos": "动词", "jmdict_id": "1548520", "verb_type": "五段动词"},
+            {"id": "WG-1519990", "word": "膨らむ", "kana": "ふくらむ", "pos": "动词", "jmdict_id": "1519990", "verb_type": "五段动词"},
+            {"id": "WG-1600670", "word": "剥がす", "kana": "はがす", "pos": "动词", "jmdict_id": "1600670", "verb_type": "五段动词"},
+            {"id": "WG-1370870", "word": "垂れる", "kana": "たれる", "pos": "动词", "jmdict_id": "1370870", "verb_type": "一段动词"},
+            {"id": "WG-1242170", "word": "近づく", "kana": "ちかづく", "pos": "动词", "jmdict_id": "1242170", "verb_type": "五段动词"},
+            {"id": "WG-1330490", "word": "収まる", "kana": "おさまる", "pos": "动词", "jmdict_id": "1330490", "verb_type": "五段动词", "variants": [{"word": "納まる", "kana": "おさまる"}]},
+            {"id": "WG-1102580", "word": "ぱらぱら", "kana": "ぱらぱら", "pos": "副词", "jmdict_id": "1102580"}
+          ]
+        },
+        {
+          "id": "n2-16",
+          "topic": "行动与移动",
+          "words": [
+            {"id": "WG-1169360", "word": "引っ掛ける", "kana": "ひっかける", "pos": "动词", "jmdict_id": "1169360", "verb_type": "一段动词"},
+            {"id": "WG-1251750", "word": "継ぐ", "kana": "つぐ", "pos": "动词", "jmdict_id": "1251750", "verb_type": "五段动词"},
+            {"id": "WG-1179200", "word": "へこむ", "kana": "へこむ", "pos": "动词", "jmdict_id": "1179200", "verb_type": "五段动词"},
+            {"id": "WG-1581440", "word": "打ち込む", "kana": "うちこむ", "pos": "动词", "jmdict_id": "1581440", "verb_type": "五段动词"},
+            {"id": "WG-1429620", "word": "跳ねる", "kana": "はねる", "pos": "动词", "jmdict_id": "1429620", "verb_type": "一段动词"},
+            {"id": "WG-1342050", "word": "巡る", "kana": "めぐる", "pos": "动词", "jmdict_id": "1342050", "verb_type": "五段动词"},
+            {"id": "WG-1598690", "word": "途切れる", "kana": "とぎれる", "pos": "动词", "jmdict_id": "1598690", "verb_type": "一段动词"},
+            {"id": "WG-2007530", "word": "自ずと", "kana": "おのずと", "pos": "副词", "jmdict_id": "2007530", "variants": [{"word": "おのずと", "kana": "おのずと"}]},
+            {"id": "WG-1337540", "word": "縮まる", "kana": "ちぢまる", "pos": "动词", "jmdict_id": "1337540", "verb_type": "五段动词"},
+            {"id": "WG-1337570", "word": "縮める", "kana": "ちぢめる", "pos": "动词", "jmdict_id": "1337570", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "n2-17",
+          "topic": "常见动词",
+          "words": [
+            {"id": "WG-1346370", "word": "召し上がる", "kana": "めしあがる", "pos": "动词", "jmdict_id": "1346370", "verb_type": "五段动词"},
+            {"id": "WG-1497800", "word": "腐る", "kana": "くさる", "pos": "动词", "jmdict_id": "1497800", "verb_type": "五段动词"},
+            {"id": "WG-1474860", "word": "泊める", "kana": "とめる", "pos": "动词", "jmdict_id": "1474860", "verb_type": "一段动词"},
+            {"id": "WG-1391160", "word": "染める", "kana": "そめる", "pos": "动词", "jmdict_id": "1391160", "verb_type": "一段动词"},
+            {"id": "WG-1468820", "word": "年取る", "kana": "としとる", "pos": "动词", "jmdict_id": "1468820", "verb_type": "五段动词"},
+            {"id": "WG-1359960", "word": "寝かす", "kana": "ねかす", "pos": "动词", "jmdict_id": "1359960", "verb_type": "五段动词"},
+            {"id": "WG-1357030", "word": "譲る", "kana": "ゆずる", "pos": "动词", "jmdict_id": "1357030", "verb_type": "五段动词"},
+            {"id": "WG-1475500", "word": "薄める", "kana": "うすめる", "pos": "动词", "jmdict_id": "1475500", "verb_type": "一段动词"},
+            {"id": "WG-1382990", "word": "積もる", "kana": "つもる", "pos": "动词", "jmdict_id": "1382990", "verb_type": "五段动词"},
+            {"id": "WG-1322490", "word": "煮える", "kana": "にえる", "pos": "动词", "jmdict_id": "1322490", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "n2-18",
+          "topic": "常见动词",
+          "words": [
+            {"id": "WG-1550630", "word": "裏返す", "kana": "うらがえす", "pos": "动词", "jmdict_id": "1550630", "verb_type": "五段动词"},
+            {"id": "WG-1305130", "word": "仕上がる", "kana": "しあがる", "pos": "动词", "jmdict_id": "1305130", "verb_type": "五段动词"},
+            {"id": "WG-1432980", "word": "通り過ぎる", "kana": "とおりすぎる", "pos": "动词", "jmdict_id": "1432980", "verb_type": "一段动词"},
+            {"id": "WG-1213470", "word": "甘やかす", "kana": "あまやかす", "pos": "动词", "jmdict_id": "1213470", "verb_type": "五段动词"},
+            {"id": "WG-1551350", "word": "立ち止まる", "kana": "たちどまる", "pos": "动词", "jmdict_id": "1551350", "verb_type": "五段动词"},
+            {"id": "WG-1560700", "word": "弄る", "kana": "いじる", "pos": "动词", "jmdict_id": "1560700", "verb_type": "五段动词"},
+            {"id": "WG-1337560", "word": "縮む", "kana": "ちぢむ", "pos": "动词", "jmdict_id": "1337560", "verb_type": "五段动词"},
+            {"id": "WG-1284460", "word": "合わす", "kana": "あわす", "pos": "动词", "jmdict_id": "1284460", "verb_type": "五段动词"},
+            {"id": "WG-1599680", "word": "倣う", "kana": "ならう", "pos": "动词", "jmdict_id": "1599680", "verb_type": "五段动词"},
+            {"id": "WG-1545640", "word": "揺らす", "kana": "ゆらす", "pos": "动词", "jmdict_id": "1545640", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-19",
+          "topic": "方位与空间",
+          "words": [
+            {"id": "WG-1004140", "word": "ぐるぐる", "kana": "ぐるぐる", "pos": "副词", "jmdict_id": "1004140"},
+            {"id": "WG-1506930", "word": "平ら", "kana": "たいら", "pos": "形容词", "jmdict_id": "1506930"},
+            {"id": "WG-1391110", "word": "染み", "kana": "しみ", "pos": "名词／代词", "jmdict_id": "1391110"},
+            {"id": "WG-1590145", "word": "影", "kana": "かげ", "pos": "名词／代词", "jmdict_id": "1590145"},
+            {"id": "WG-1413530", "word": "大型", "kana": "おおがた", "pos": "名词／代词", "jmdict_id": "1413530"},
+            {"id": "WG-1322400", "word": "斜め", "kana": "ななめ", "pos": "名词／代词", "jmdict_id": "1322400"},
+            {"id": "WG-1577440", "word": "外側", "kana": "そとがわ", "pos": "名词／代词", "jmdict_id": "1577440"},
+            {"id": "WG-1436050", "word": "底", "kana": "そこ", "pos": "名词／代词", "jmdict_id": "1436050"},
+            {"id": "WG-1550410", "word": "裏側", "kana": "うらがわ", "pos": "名词／代词", "jmdict_id": "1550410"},
+            {"id": "WG-1383680", "word": "跡", "kana": "あと", "pos": "名词／代词", "jmdict_id": "1383680"}
+          ]
+        },
+        {
+          "id": "n2-20",
+          "topic": "时间和先后",
+          "words": [
+            {"id": "WG-1207590", "word": "掛かる", "kana": "かかる", "pos": "动词", "jmdict_id": "1207590", "verb_type": "五段动词"},
+            {"id": "WG-1200740", "word": "改めて", "kana": "あらためて", "pos": "副词", "jmdict_id": "1200740"},
+            {"id": "WG-1289180", "word": "今時", "kana": "いまどき", "pos": "名词／代词", "jmdict_id": "1289180"},
+            {"id": "WG-1602120", "word": "日々", "kana": "ひび", "pos": "名词／代词", "jmdict_id": "1602120"},
+            {"id": "WG-1361510", "word": "新た", "kana": "あらた", "pos": "形容词", "jmdict_id": "1361510"},
+            {"id": "WG-1289160", "word": "今頃", "kana": "いまごろ", "pos": "名词／代词", "jmdict_id": "1289160"},
+            {"id": "WG-1316400", "word": "次ぐ", "kana": "つぐ", "pos": "动词", "jmdict_id": "1316400", "verb_type": "五段动词"},
+            {"id": "WG-1610950", "word": "長引く", "kana": "ながびく", "pos": "动词", "jmdict_id": "1610950", "verb_type": "五段动词"},
+            {"id": "WG-1227340", "word": "久しい", "kana": "ひさしい", "pos": "形容词", "jmdict_id": "1227340"},
+            {"id": "WG-2020520", "word": "常", "kana": "つね", "pos": "名词／代词", "jmdict_id": "2020520"}
+          ]
+        },
+        {
+          "id": "n2-21",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1554940", "word": "力強い", "kana": "ちからづよい", "pos": "形容词", "jmdict_id": "1554940"},
+            {"id": "WG-1600260", "word": "残す", "kana": "のこす", "pos": "动词", "jmdict_id": "1600260", "verb_type": "五段动词"},
+            {"id": "WG-1606680", "word": "沸く", "kana": "わく", "pos": "动词", "jmdict_id": "1606680", "verb_type": "五段动词"},
+            {"id": "WG-1170660", "word": "隠れる", "kana": "かくれる", "pos": "动词", "jmdict_id": "1170660", "verb_type": "一段动词"},
+            {"id": "WG-1511770", "word": "片付く", "kana": "かたづく", "pos": "动词", "jmdict_id": "1511770", "verb_type": "五段动词"},
+            {"id": "WG-1010350", "word": "ばれる", "kana": "ばれる", "pos": "动词", "jmdict_id": "1010350", "verb_type": "一段动词"},
+            {"id": "WG-1245280", "word": "空", "kana": "から", "pos": "名词／代词", "jmdict_id": "1245280"},
+            {"id": "WG-1170650", "word": "隠す", "kana": "かくす", "pos": "动词", "jmdict_id": "1170650", "verb_type": "五段动词"},
+            {"id": "WG-1340610", "word": "出来上がる", "kana": "できあがる", "pos": "动词", "jmdict_id": "1340610", "verb_type": "五段动词"},
+            {"id": "WG-1254670", "word": "結ぶ", "kana": "むすぶ", "pos": "动词", "jmdict_id": "1254670", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-22",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1006810", "word": "そっと", "kana": "そっと", "pos": "副词", "jmdict_id": "1006810"},
+            {"id": "WG-1513250", "word": "保つ", "kana": "たもつ", "pos": "动词", "jmdict_id": "1513250", "verb_type": "五段动词"},
+            {"id": "WG-1319750", "word": "失う", "kana": "うしなう", "pos": "动词", "jmdict_id": "1319750", "verb_type": "五段动词"},
+            {"id": "WG-1197710", "word": "芽", "kana": "め", "pos": "名词／代词", "jmdict_id": "1197710"},
+            {"id": "WG-1245380", "word": "空っぽ", "kana": "からっぽ", "pos": "名词／代词", "jmdict_id": "1245380"},
+            {"id": "WG-1004520", "word": "こっそり", "kana": "こっそり", "pos": "副词", "jmdict_id": "1004520"},
+            {"id": "WG-1345640", "word": "除く", "kana": "のぞく", "pos": "动词", "jmdict_id": "1345640", "verb_type": "五段动词"},
+            {"id": "WG-1433820", "word": "潰す", "kana": "つぶす", "pos": "动词", "jmdict_id": "1433820", "verb_type": "五段动词"},
+            {"id": "WG-1263510", "word": "表れる", "kana": "あらわれる", "pos": "动词", "jmdict_id": "1263510", "verb_type": "一段动词"},
+            {"id": "WG-1263490", "word": "表す", "kana": "あらわす", "pos": "动词", "jmdict_id": "1263490", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-23",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1178960", "word": "汚す", "kana": "よごす", "pos": "动词", "jmdict_id": "1178960", "verb_type": "五段动词"},
+            {"id": "WG-1594180", "word": "仕組み", "kana": "しくみ", "pos": "名词／代词", "jmdict_id": "1594180"},
+            {"id": "WG-1307710", "word": "姿", "kana": "すがた", "pos": "名词／代词", "jmdict_id": "1307710"},
+            {"id": "WG-1471140", "word": "派手", "kana": "はで", "pos": "形容词", "jmdict_id": "1471140"},
+            {"id": "WG-1004940", "word": "ごちゃごちゃ", "kana": "ごちゃごちゃ", "pos": "形容词", "jmdict_id": "1004940", "variants": [{"word": "ごっちゃ", "kana": "ごっちゃ"}]},
+            {"id": "WG-1010280", "word": "ばっちり", "kana": "ばっちり", "pos": "副词", "jmdict_id": "1010280"},
+            {"id": "WG-1516270", "word": "崩れる", "kana": "くずれる", "pos": "动词", "jmdict_id": "1516270", "verb_type": "一段动词"},
+            {"id": "WG-1003100", "word": "がたがた", "kana": "がたがた", "pos": "形容词", "jmdict_id": "1003100"},
+            {"id": "WG-1376140", "word": "整える", "kana": "ととのえる", "pos": "动词", "jmdict_id": "1376140", "verb_type": "一段动词"},
+            {"id": "WG-1598800", "word": "整う", "kana": "ととのう", "pos": "动词", "jmdict_id": "1598800", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-24",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1593830", "word": "様々", "kana": "さまざま", "pos": "形容词", "jmdict_id": "1593830"},
+            {"id": "WG-1396910", "word": "粗い", "kana": "あらい", "pos": "形容词", "jmdict_id": "1396910"},
+            {"id": "WG-1604280", "word": "まれ", "kana": "まれ", "pos": "形容词", "jmdict_id": "1604280"},
+            {"id": "WG-1259250", "word": "みっともない", "kana": "みっともない", "pos": "形容词", "jmdict_id": "1259250"},
+            {"id": "WG-1303430", "word": "散らかる", "kana": "ちらかる", "pos": "动词", "jmdict_id": "1303430", "verb_type": "五段动词"},
+            {"id": "WG-1297250", "word": "作り", "kana": "つくり", "pos": "名词／代词", "jmdict_id": "1297250"},
+            {"id": "WG-1012870", "word": "ややこしい", "kana": "ややこしい", "pos": "形容词", "jmdict_id": "1012870"},
+            {"id": "WG-1281490", "word": "荒れる", "kana": "あれる", "pos": "动词", "jmdict_id": "1281490", "verb_type": "一段动词"},
+            {"id": "WG-1327660", "word": "手頃", "kana": "てごろ", "pos": "形容词", "jmdict_id": "1327660"},
+            {"id": "WG-1343150", "word": "いわゆる", "kana": "いわゆる", "pos": "连体词／接续词", "jmdict_id": "1343150"}
+          ]
+        },
+        {
+          "id": "n2-25",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1006110", "word": "すっかり", "kana": "すっかり", "pos": "副词", "jmdict_id": "1006110"},
+            {"id": "WG-1448780", "word": "当たり", "kana": "あたり", "pos": "名词／代词", "jmdict_id": "1448780"},
+            {"id": "WG-1279310", "word": "更に", "kana": "さらに", "pos": "副词", "jmdict_id": "1279310", "variants": [{"word": "さらに", "kana": "さらに"}]},
+            {"id": "WG-1404750", "word": "足る", "kana": "たる", "pos": "动词", "jmdict_id": "1404750", "verb_type": "五段动词"},
+            {"id": "WG-1006570", "word": "せめて", "kana": "せめて", "pos": "副词", "jmdict_id": "1006570"},
+            {"id": "WG-1437030", "word": "つまみ", "kana": "つまみ", "pos": "名词／代词", "jmdict_id": "1437030"},
+            {"id": "WG-1006690", "word": "そこそこ", "kana": "そこそこ", "pos": "副词", "jmdict_id": "1006690"},
+            {"id": "WG-2834138", "word": "思い切り", "kana": "おもいきり", "pos": "名词／代词", "jmdict_id": "2834138"},
+            {"id": "WG-1500880", "word": "幅", "kana": "はば", "pos": "名词／代词", "jmdict_id": "1500880"},
+            {"id": "WG-1253800", "word": "けた", "kana": "けた", "pos": "名词／代词", "jmdict_id": "1253800"}
+          ]
+        },
+        {
+          "id": "n2-26",
+          "topic": "状态与程度",
+          "words": [
+            {"id": "WG-1005020", "word": "ごろごろ", "kana": "ごろごろ", "pos": "副词", "jmdict_id": "1005020"},
+            {"id": "WG-1599620", "word": "並み", "kana": "なみ", "pos": "名词／代词", "jmdict_id": "1599620"},
+            {"id": "WG-1570120", "word": "やや", "kana": "やや", "pos": "副词", "jmdict_id": "1570120"},
+            {"id": "WG-1606810", "word": "割合", "kana": "わりあい", "pos": "名词／代词", "jmdict_id": "1606810"},
+            {"id": "WG-1349300", "word": "なお", "kana": "なお", "pos": "副词", "jmdict_id": "1349300"},
+            {"id": "WG-1005190", "word": "さっさと", "kana": "さっさと", "pos": "副词", "jmdict_id": "1005190"},
+            {"id": "WG-1603950", "word": "ますます", "kana": "ますます", "pos": "副词", "jmdict_id": "1603950"},
+            {"id": "WG-1003590", "word": "ぎっしり", "kana": "ぎっしり", "pos": "副词", "jmdict_id": "1003590"},
+            {"id": "WG-1605980", "word": "余程", "kana": "よほど", "pos": "副词", "jmdict_id": "1605980"},
+            {"id": "WG-1466970", "word": "いかに", "kana": "いかに", "pos": "副词", "jmdict_id": "1466970"}
+          ]
+        },
+        {
+          "id": "n2-27",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1552390", "word": "流石", "kana": "さすが", "pos": "形容词", "jmdict_id": "1552390", "variants": [{"word": "さすが", "kana": "さすが"}]},
+            {"id": "WG-1604870", "word": "むしろ", "kana": "むしろ", "pos": "副词", "jmdict_id": "1604870"},
+            {"id": "WG-1236650", "word": "恐らく", "kana": "おそらく", "pos": "副词", "jmdict_id": "1236650"},
+            {"id": "WG-1372900", "word": "数える", "kana": "かぞえる", "pos": "动词", "jmdict_id": "1372900", "verb_type": "一段动词"},
+            {"id": "WG-1257250", "word": "嫌う", "kana": "きらう", "pos": "动词", "jmdict_id": "1257250", "verb_type": "五段动词"},
+            {"id": "WG-1589340", "word": "思い出", "kana": "おもいで", "pos": "名词／代词", "jmdict_id": "1589340"},
+            {"id": "WG-1365050", "word": "親しい", "kana": "したしい", "pos": "形容词", "jmdict_id": "1365050"},
+            {"id": "WG-1609660", "word": "決まり", "kana": "きまり", "pos": "名词／代词", "jmdict_id": "1609660"},
+            {"id": "WG-1532870", "word": "鳴く", "kana": "なく", "pos": "动词", "jmdict_id": "1532870", "verb_type": "五段动词"},
+            {"id": "WG-1592350", "word": "悔しい", "kana": "くやしい", "pos": "形容词", "jmdict_id": "1592350"}
+          ]
+        },
+        {
+          "id": "n2-28",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1426370", "word": "昼寝", "kana": "ひるね", "pos": "名词／代词", "jmdict_id": "1426370"},
+            {"id": "WG-1391940", "word": "うらやましい", "kana": "うらやましい", "pos": "形容词", "jmdict_id": "1391940"},
+            {"id": "WG-1277500", "word": "好み", "kana": "このみ", "pos": "名词／代词", "jmdict_id": "1277500"},
+            {"id": "WG-1586700", "word": "怪しい", "kana": "あやしい", "pos": "形容词", "jmdict_id": "1586700"},
+            {"id": "WG-1436730", "word": "あきらめる", "kana": "あきらめる", "pos": "动词", "jmdict_id": "1436730", "verb_type": "一段动词"},
+            {"id": "WG-1566450", "word": "ふざける", "kana": "ふざける", "pos": "动词", "jmdict_id": "1566450", "verb_type": "一段动词"},
+            {"id": "WG-1363740", "word": "まね", "kana": "まね", "pos": "名词／代词", "jmdict_id": "1363740"},
+            {"id": "WG-1589330", "word": "思い付く", "kana": "おもいつく", "pos": "动词", "jmdict_id": "1589330", "verb_type": "五段动词"},
+            {"id": "WG-1278830", "word": "慌てる", "kana": "あわてる", "pos": "动词", "jmdict_id": "1278830", "verb_type": "一段动词"},
+            {"id": "WG-1382280", "word": "惜しい", "kana": "おしい", "pos": "形容词", "jmdict_id": "1382280"}
+          ]
+        },
+        {
+          "id": "n2-29",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1012320", "word": "むかつく", "kana": "むかつく", "pos": "动词", "jmdict_id": "1012320", "verb_type": "五段动词"},
+            {"id": "WG-1535700", "word": "目立つ", "kana": "めだつ", "pos": "动词", "jmdict_id": "1535700", "verb_type": "五段动词"},
+            {"id": "WG-1532310", "word": "明らか", "kana": "あきらか", "pos": "形容词", "jmdict_id": "1532310"},
+            {"id": "WG-1238680", "word": "驚く", "kana": "おどろく", "pos": "动词", "jmdict_id": "1238680", "verb_type": "五段动词"},
+            {"id": "WG-1213440", "word": "甘える", "kana": "あまえる", "pos": "动词", "jmdict_id": "1213440", "verb_type": "一段动词"},
+            {"id": "WG-1190740", "word": "かわいらしい", "kana": "かわいらしい", "pos": "形容词", "jmdict_id": "1190740"},
+            {"id": "WG-1197020", "word": "わがまま", "kana": "わがまま", "pos": "名词／代词", "jmdict_id": "1197020"},
+            {"id": "WG-1527010", "word": "味わう", "kana": "あじわう", "pos": "动词", "jmdict_id": "1527010", "verb_type": "五段动词"},
+            {"id": "WG-1005550", "word": "しつこい", "kana": "しつこい", "pos": "形容词", "jmdict_id": "1005550"},
+            {"id": "WG-1198910", "word": "解ける", "kana": "とける", "pos": "动词", "jmdict_id": "1198910", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "n2-30",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1418260", "word": "探る", "kana": "さぐる", "pos": "动词", "jmdict_id": "1418260", "verb_type": "五段动词"},
+            {"id": "WG-1428830", "word": "眺める", "kana": "ながめる", "pos": "动词", "jmdict_id": "1428830", "verb_type": "一段动词"},
+            {"id": "WG-1606140", "word": "喜び", "kana": "よろこび", "pos": "名词／代词", "jmdict_id": "1606140"},
+            {"id": "WG-1399520", "word": "さわやか", "kana": "さわやか", "pos": "形容词", "jmdict_id": "1399520"},
+            {"id": "WG-1453810", "word": "憧れる", "kana": "あこがれる", "pos": "动词", "jmdict_id": "1453810", "verb_type": "一段动词"},
+            {"id": "WG-1007520", "word": "だるい", "kana": "だるい", "pos": "形容词", "jmdict_id": "1007520"},
+            {"id": "WG-1198890", "word": "解く", "kana": "とく", "pos": "动词", "jmdict_id": "1198890", "verb_type": "五段动词"},
+            {"id": "WG-1361290", "word": "振り返る", "kana": "ふりかえる", "pos": "动词", "jmdict_id": "1361290", "verb_type": "五段动词"},
+            {"id": "WG-1329630", "word": "受け止める", "kana": "うけとめる", "pos": "动词", "jmdict_id": "1329630", "verb_type": "一段动词"},
+            {"id": "WG-1225510", "word": "疑う", "kana": "うたがう", "pos": "动词", "jmdict_id": "1225510", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-31",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1259680", "word": "見守る", "kana": "みまもる", "pos": "动词", "jmdict_id": "1259680", "verb_type": "五段动词"},
+            {"id": "WG-1535350", "word": "目覚める", "kana": "めざめる", "pos": "动词", "jmdict_id": "1535350", "verb_type": "一段动词"},
+            {"id": "WG-1519630", "word": "望む", "kana": "のぞむ", "pos": "动词", "jmdict_id": "1519630", "verb_type": "五段动词"},
+            {"id": "WG-1589200", "word": "恐れる", "kana": "おそれる", "pos": "动词", "jmdict_id": "1589200", "verb_type": "一段动词"},
+            {"id": "WG-1535280", "word": "目安", "kana": "めやす", "pos": "名词／代词", "jmdict_id": "1535280"},
+            {"id": "WG-1236660", "word": "恐れ", "kana": "おそれ", "pos": "名词／代词", "jmdict_id": "1236660"},
+            {"id": "WG-1259130", "word": "見出す", "kana": "みいだす", "pos": "动词", "jmdict_id": "1259130", "verb_type": "五段动词"},
+            {"id": "WG-1259920", "word": "見渡す", "kana": "みわたす", "pos": "动词", "jmdict_id": "1259920", "verb_type": "五段动词"},
+            {"id": "WG-1558760", "word": "恋しい", "kana": "こいしい", "pos": "形容词", "jmdict_id": "1558760"},
+            {"id": "WG-1427870", "word": "張り切る", "kana": "はりきる", "pos": "动词", "jmdict_id": "1427870", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-32",
+          "topic": "感受与判断",
+          "words": [
+            {"id": "WG-1289780", "word": "恨む", "kana": "うらむ", "pos": "动词", "jmdict_id": "1289780", "verb_type": "五段动词"},
+            {"id": "WG-1156890", "word": "慰める", "kana": "なぐさめる", "pos": "动词", "jmdict_id": "1156890", "verb_type": "一段动词"},
+            {"id": "WG-1403440", "word": "憎む", "kana": "にくむ", "pos": "动词", "jmdict_id": "1403440", "verb_type": "五段动词"},
+            {"id": "WG-1259370", "word": "見下ろす", "kana": "みおろす", "pos": "动词", "jmdict_id": "1259370", "verb_type": "五段动词"},
+            {"id": "WG-1004480", "word": "こだわる", "kana": "こだわる", "pos": "动词", "jmdict_id": "1004480", "verb_type": "五段动词"},
+            {"id": "WG-1239070", "word": "凝る", "kana": "こる", "pos": "动词", "jmdict_id": "1239070", "verb_type": "五段动词"},
+            {"id": "WG-1350780", "word": "焦る", "kana": "あせる", "pos": "动词", "jmdict_id": "1350780", "verb_type": "五段动词"},
+            {"id": "WG-1211310", "word": "耐える", "kana": "たえる", "pos": "动词", "jmdict_id": "1211310", "verb_type": "一段动词"},
+            {"id": "WG-1335540", "word": "渋い", "kana": "しぶい", "pos": "形容词", "jmdict_id": "1335540"},
+            {"id": "WG-2827450", "word": "まめ", "kana": "まめ", "pos": "形容词", "jmdict_id": "2827450"}
+          ]
+        },
+        {
+          "id": "n2-33",
+          "topic": "语言与交流",
+          "words": [
+            {"id": "WG-1416190", "word": "但し", "kana": "ただし", "pos": "连体词／接续词", "jmdict_id": "1416190"},
+            {"id": "WG-1168650", "word": "ちなみに", "kana": "ちなみに", "pos": "连体词／接续词", "jmdict_id": "1168650"},
+            {"id": "WG-1324320", "word": "もしくは", "kana": "もしくは", "pos": "连体词／接续词", "jmdict_id": "1324320"},
+            {"id": "WG-1502480", "word": "物語", "kana": "ものがたり", "pos": "名词／代词", "jmdict_id": "1502480"},
+            {"id": "WG-1511950", "word": "編む", "kana": "あむ", "pos": "动词", "jmdict_id": "1511950", "verb_type": "五段动词"},
+            {"id": "WG-1531330", "word": "名", "kana": "な", "pos": "名词／代词", "jmdict_id": "1531330"},
+            {"id": "WG-1597130", "word": "例える", "kana": "たとえる", "pos": "动词", "jmdict_id": "1597130", "verb_type": "一段动词"},
+            {"id": "WG-1172590", "word": "うわさ", "kana": "うわさ", "pos": "名词／代词", "jmdict_id": "1172590"},
+            {"id": "WG-1459690", "word": "謎", "kana": "なぞ", "pos": "名词／代词", "jmdict_id": "1459690"},
+            {"id": "WG-1441900", "word": "伝わる", "kana": "つたわる", "pos": "动词", "jmdict_id": "1441900", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-34",
+          "topic": "语言与交流",
+          "words": [
+            {"id": "WG-1534930", "word": "黙る", "kana": "だまる", "pos": "动词", "jmdict_id": "1534930", "verb_type": "五段动词"},
+            {"id": "WG-1270990", "word": "語る", "kana": "かたる", "pos": "动词", "jmdict_id": "1270990", "verb_type": "五段动词"},
+            {"id": "WG-1562300", "word": "話し掛ける", "kana": "はなしかける", "pos": "动词", "jmdict_id": "1562300", "verb_type": "一段动词"},
+            {"id": "WG-1587030", "word": "言い訳", "kana": "いいわけ", "pos": "名词／代词", "jmdict_id": "1587030"},
+            {"id": "WG-1383160", "word": "責める", "kana": "せめる", "pos": "动词", "jmdict_id": "1383160", "verb_type": "一段动词"},
+            {"id": "WG-1011200", "word": "ぶつぶつ", "kana": "ぶつぶつ", "pos": "副词", "jmdict_id": "1011200"},
+            {"id": "WG-1535930", "word": "問い", "kana": "とい", "pos": "名词／代词", "jmdict_id": "1535930"},
+            {"id": "WG-1536000", "word": "問う", "kana": "とう", "pos": "动词", "jmdict_id": "1536000", "verb_type": "五段动词"},
+            {"id": "WG-1315730", "word": "もてる", "kana": "もてる", "pos": "动词", "jmdict_id": "1315730", "verb_type": "一段动词"},
+            {"id": "WG-1235910", "word": "叫ぶ", "kana": "さけぶ", "pos": "动词", "jmdict_id": "1235910", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-35",
+          "topic": "人物、称谓与人际",
+          "words": [
+            {"id": "WG-1606590", "word": "別れる", "kana": "わかれる", "pos": "动词", "jmdict_id": "1606590", "verb_type": "一段动词"},
+            {"id": "WG-1596960", "word": "戦う", "kana": "たたかう", "pos": "动词", "jmdict_id": "1596960", "verb_type": "五段动词"},
+            {"id": "WG-1420450", "word": "知り合う", "kana": "しりあう", "pos": "动词", "jmdict_id": "1420450", "verb_type": "五段动词"},
+            {"id": "WG-1279130", "word": "攻める", "kana": "せめる", "pos": "动词", "jmdict_id": "1279130", "verb_type": "一段动词"},
+            {"id": "WG-1445770", "word": "倒す", "kana": "たおす", "pos": "动词", "jmdict_id": "1445770", "verb_type": "五段动词"},
+            {"id": "WG-1400620", "word": "争う", "kana": "あらそう", "pos": "动词", "jmdict_id": "1400620", "verb_type": "五段动词"},
+            {"id": "WG-1266350", "word": "呼び出す", "kana": "よびだす", "pos": "动词", "jmdict_id": "1266350", "verb_type": "五段动词"},
+            {"id": "WG-1226990", "word": "逆らう", "kana": "さからう", "pos": "动词", "jmdict_id": "1226990", "verb_type": "五段动词"},
+            {"id": "WG-1397270", "word": "素人", "kana": "しろうと", "pos": "名词／代词", "jmdict_id": "1397270"},
+            {"id": "WG-1224190", "word": "鬼", "kana": "おに", "pos": "名词／代词", "jmdict_id": "1224190"}
+          ]
+        },
+        {
+          "id": "n2-36",
+          "topic": "人物、称谓与人际",
+          "words": [
+            {"id": "WG-1322990", "word": "者", "kana": "もの", "pos": "名词／代词", "jmdict_id": "1322990"},
+            {"id": "WG-1324360", "word": "若手", "kana": "わかて", "pos": "名词／代词", "jmdict_id": "1324360"},
+            {"id": "WG-1324350", "word": "若者", "kana": "わかもの", "pos": "名词／代词", "jmdict_id": "1324350"},
+            {"id": "WG-1317340", "word": "自ら", "kana": "みずから", "pos": "名词／代词", "jmdict_id": "1317340"},
+            {"id": "WG-1606650", "word": "我が家", "kana": "わがや", "pos": "名词／代词", "jmdict_id": "1606650"},
+            {"id": "WG-1584380", "word": "末っ子", "kana": "すえっこ", "pos": "名词／代词", "jmdict_id": "1584380"},
+            {"id": "WG-1398750", "word": "双子", "kana": "ふたご", "pos": "名词／代词", "jmdict_id": "1398750"},
+            {"id": "WG-1532940", "word": "めい", "kana": "めい", "pos": "名词／代词", "jmdict_id": "1532940"},
+            {"id": "WG-1194570", "word": "花嫁", "kana": "はなよめ", "pos": "名词／代词", "jmdict_id": "1194570"},
+            {"id": "WG-1602150", "word": "姫", "kana": "ひめ", "pos": "名词／代词", "jmdict_id": "1602150"}
+          ]
+        },
+        {
+          "id": "n2-37",
+          "topic": "请求与礼貌",
+          "words": [
+            {"id": "WG-1605570", "word": "雇う", "kana": "やとう", "pos": "动词", "jmdict_id": "1605570", "verb_type": "五段动词"},
+            {"id": "WG-1419120", "word": "鍛える", "kana": "きたえる", "pos": "动词", "jmdict_id": "1419120", "verb_type": "一段动词"},
+            {"id": "WG-1574550", "word": "だます", "kana": "だます", "pos": "动词", "jmdict_id": "1574550", "verb_type": "五段动词"},
+            {"id": "WG-1514110", "word": "捕まる", "kana": "つかまる", "pos": "动词", "jmdict_id": "1514110", "verb_type": "五段动词", "variants": [{"word": "つかまる", "kana": "つかまる"}]},
+            {"id": "WG-1195140", "word": "いじめる", "kana": "いじめる", "pos": "动词", "jmdict_id": "1195140", "verb_type": "一段动词"},
+            {"id": "WG-1236940", "word": "教わる", "kana": "おそわる", "pos": "动词", "jmdict_id": "1236940", "verb_type": "五段动词"},
+            {"id": "WG-1335210", "word": "従う", "kana": "したがう", "pos": "动词", "jmdict_id": "1335210", "verb_type": "五段动词"},
+            {"id": "WG-1476050", "word": "縛る", "kana": "しばる", "pos": "动词", "jmdict_id": "1476050", "verb_type": "五段动词"},
+            {"id": "WG-1229060", "word": "救う", "kana": "すくう", "pos": "动词", "jmdict_id": "1229060", "verb_type": "五段动词"},
+            {"id": "WG-1597200", "word": "頼る", "kana": "たよる", "pos": "动词", "jmdict_id": "1597200", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-38",
+          "topic": "日常行为与健康",
+          "words": [
+            {"id": "WG-1267220", "word": "枯れる", "kana": "かれる", "pos": "动词", "jmdict_id": "1267220", "verb_type": "一段动词"},
+            {"id": "WG-1577310", "word": "やけど", "kana": "やけど", "pos": "名词／代词", "jmdict_id": "1577310"},
+            {"id": "WG-1160540", "word": "育つ", "kana": "そだつ", "pos": "动词", "jmdict_id": "1160540", "verb_type": "五段动词"},
+            {"id": "WG-1531940", "word": "命", "kana": "いのち", "pos": "名词／代词", "jmdict_id": "1531940"},
+            {"id": "WG-1432720", "word": "痛める", "kana": "いためる", "pos": "动词", "jmdict_id": "1432720", "verb_type": "一段动词"},
+            {"id": "WG-1602220", "word": "日焼け", "kana": "ひやけ", "pos": "名词／代词", "jmdict_id": "1602220"},
+            {"id": "WG-1378760", "word": "生やす", "kana": "はやす", "pos": "动词", "jmdict_id": "1378760", "verb_type": "五段动词"},
+            {"id": "WG-1370760", "word": "吹く", "kana": "ふく", "pos": "动词", "jmdict_id": "1370760", "verb_type": "五段动词"},
+            {"id": "WG-1152720", "word": "握る", "kana": "にぎる", "pos": "动词", "jmdict_id": "1152720", "verb_type": "五段动词"},
+            {"id": "WG-1401360", "word": "すもう", "kana": "すもう", "pos": "名词／代词", "jmdict_id": "1401360"}
+          ]
+        },
+        {
+          "id": "n2-39",
+          "topic": "日常行为与健康",
+          "words": [
+            {"id": "WG-1181390", "word": "殴る", "kana": "なぐる", "pos": "动词", "jmdict_id": "1181390", "verb_type": "五段动词"},
+            {"id": "WG-1422990", "word": "着せる", "kana": "きせる", "pos": "动词", "jmdict_id": "1422990", "verb_type": "一段动词"},
+            {"id": "WG-1594520", "word": "絞る", "kana": "しぼる", "pos": "动词", "jmdict_id": "1594520", "verb_type": "五段动词"},
+            {"id": "WG-1516530", "word": "放る", "kana": "ほうる", "pos": "动词", "jmdict_id": "1516530", "verb_type": "五段动词"},
+            {"id": "WG-1597780", "word": "捕まえる", "kana": "つかまえる", "pos": "动词", "jmdict_id": "1597780", "verb_type": "一段动词", "variants": [{"word": "つかまえる", "kana": "つかまえる"}]},
+            {"id": "WG-1433650", "word": "つかむ", "kana": "つかむ", "pos": "动词", "jmdict_id": "1433650", "verb_type": "五段动词"},
+            {"id": "WG-1516310", "word": "抱える", "kana": "かかえる", "pos": "动词", "jmdict_id": "1516310", "verb_type": "一段动词"},
+            {"id": "WG-1327410", "word": "手間", "kana": "てま", "pos": "名词／代词", "jmdict_id": "1327410"},
+            {"id": "WG-1403040", "word": "騒ぐ", "kana": "さわぐ", "pos": "动词", "jmdict_id": "1403040", "verb_type": "五段动词"},
+            {"id": "WG-1519340", "word": "暴れる", "kana": "あばれる", "pos": "动词", "jmdict_id": "1519340", "verb_type": "一段动词"}
+          ]
+        },
+        {
+          "id": "n2-40",
+          "topic": "日常行为与健康",
+          "words": [
+            {"id": "WG-1551370", "word": "立ち上がる", "kana": "たちあがる", "pos": "动词", "jmdict_id": "1551370", "verb_type": "五段动词"},
+            {"id": "WG-1472860", "word": "背負う", "kana": "せおう", "pos": "动词", "jmdict_id": "1472860", "verb_type": "五段动词", "variants": [{"word": "しょう", "kana": "しょう"}]},
+            {"id": "WG-1309790", "word": "指差す", "kana": "ゆびさす", "pos": "动词", "jmdict_id": "1309790", "verb_type": "五段动词"},
+            {"id": "WG-1498290", "word": "なでる", "kana": "なでる", "pos": "动词", "jmdict_id": "1498290", "verb_type": "一段动词"},
+            {"id": "WG-1567610", "word": "もむ", "kana": "もむ", "pos": "动词", "jmdict_id": "1567610", "verb_type": "五段动词"},
+            {"id": "WG-1611980", "word": "恵まれる", "kana": "めぐまれる", "pos": "动词", "jmdict_id": "1611980", "verb_type": "一段动词"},
+            {"id": "WG-1463500", "word": "にぎわう", "kana": "にぎわう", "pos": "动词", "jmdict_id": "1463500", "verb_type": "五段动词"},
+            {"id": "WG-1005630", "word": "しゃがむ", "kana": "しゃがむ", "pos": "动词", "jmdict_id": "1005630", "verb_type": "五段动词"},
+            {"id": "WG-1598080", "word": "つまむ", "kana": "つまむ", "pos": "动词", "jmdict_id": "1598080", "verb_type": "五段动词"},
+            {"id": "WG-1418140", "word": "担ぐ", "kana": "かつぐ", "pos": "动词", "jmdict_id": "1418140", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-41",
+          "topic": "日常行为与健康",
+          "words": [
+            {"id": "WG-1267830", "word": "またぐ", "kana": "またぐ", "pos": "动词", "jmdict_id": "1267830", "verb_type": "五段动词"},
+            {"id": "WG-1260260", "word": "賢い", "kana": "かしこい", "pos": "形容词", "jmdict_id": "1260260"},
+            {"id": "WG-1397340", "word": "素直", "kana": "すなお", "pos": "形容词", "jmdict_id": "1397340"},
+            {"id": "WG-1601520", "word": "引き受ける", "kana": "ひきうける", "pos": "动词", "jmdict_id": "1601520", "verb_type": "一段动词"},
+            {"id": "WG-1281450", "word": "荒い", "kana": "あらい", "pos": "形容词", "jmdict_id": "1281450"},
+            {"id": "WG-1582430", "word": "鈍い", "kana": "にぶい", "pos": "形容词", "jmdict_id": "1582430"},
+            {"id": "WG-1010340", "word": "ばりばり", "kana": "ばりばり", "pos": "副词", "jmdict_id": "1010340"},
+            {"id": "WG-1365190", "word": "親指", "kana": "おやゆび", "pos": "名词／代词", "jmdict_id": "1365190"},
+            {"id": "WG-1511690", "word": "片手", "kana": "かたて", "pos": "名词／代词", "jmdict_id": "1511690"},
+            {"id": "WG-1487320", "word": "膝", "kana": "ひざ", "pos": "名词／代词", "jmdict_id": "1487320"}
+          ]
+        },
+        {
+          "id": "n2-42",
+          "topic": "用品、设施与物料",
+          "words": [
+            {"id": "WG-1218880", "word": "器", "kana": "うつわ", "pos": "名词／代词", "jmdict_id": "1218880"},
+            {"id": "WG-1502530", "word": "物差し", "kana": "ものさし", "pos": "名词／代词", "jmdict_id": "1502530"},
+            {"id": "WG-1517510", "word": "泡", "kana": "あわ", "pos": "名词／代词", "jmdict_id": "1517510"},
+            {"id": "WG-1469570", "word": "燃える", "kana": "もえる", "pos": "动词", "jmdict_id": "1469570", "verb_type": "一段动词"},
+            {"id": "WG-1556630", "word": "冷える", "kana": "ひえる", "pos": "动词", "jmdict_id": "1556630", "verb_type": "一段动词"},
+            {"id": "WG-1556750", "word": "冷める", "kana": "さめる", "pos": "动词", "jmdict_id": "1556750", "verb_type": "一段动词"},
+            {"id": "WG-1582900", "word": "燃やす", "kana": "もやす", "pos": "动词", "jmdict_id": "1582900", "verb_type": "五段动词"},
+            {"id": "WG-1546070", "word": "溶ける", "kana": "とける", "pos": "动词", "jmdict_id": "1546070", "verb_type": "一段动词"},
+            {"id": "WG-1546040", "word": "溶かす", "kana": "とかす", "pos": "动词", "jmdict_id": "1546040", "verb_type": "五段动词"},
+            {"id": "WG-1549340", "word": "嵐", "kana": "あらし", "pos": "名词／代词", "jmdict_id": "1549340"}
+          ]
+        },
+        {
+          "id": "n2-43",
+          "topic": "用品、设施与物料",
+          "words": [
+            {"id": "WG-1542720", "word": "夕焼け", "kana": "ゆうやけ", "pos": "名词／代词", "jmdict_id": "1542720"},
+            {"id": "WG-1350730", "word": "焦げる", "kana": "こげる", "pos": "动词", "jmdict_id": "1350730", "verb_type": "一段动词"},
+            {"id": "WG-1266570", "word": "固める", "kana": "かためる", "pos": "动词", "jmdict_id": "1266570", "verb_type": "一段动词"},
+            {"id": "WG-1586470", "word": "熱々", "kana": "あつあつ", "pos": "名词／代词", "jmdict_id": "1586470"},
+            {"id": "WG-1311450", "word": "糸", "kana": "いと", "pos": "名词／代词", "jmdict_id": "1311450"},
+            {"id": "WG-1487970", "word": "ひも", "kana": "ひも", "pos": "名词／代词", "jmdict_id": "1487970"},
+            {"id": "WG-1555710", "word": "輪", "kana": "わ", "pos": "名词／代词", "jmdict_id": "1555710"},
+            {"id": "WG-1481350", "word": "板", "kana": "いた", "pos": "名词／代词", "jmdict_id": "1481350"},
+            {"id": "WG-1009900", "word": "ねた", "kana": "ねた", "pos": "名词／代词", "jmdict_id": "1009900"},
+            {"id": "WG-1217070", "word": "おもちゃ", "kana": "おもちゃ", "pos": "名词／代词", "jmdict_id": "1217070"}
+          ]
+        },
+        {
+          "id": "n2-44",
+          "topic": "事物、场景与概念",
+          "words": [
+            {"id": "WG-1599580", "word": "何々", "kana": "なになに", "pos": "名词／代词", "jmdict_id": "1599580"},
+            {"id": "WG-1348630", "word": "小麦", "kana": "こむぎ", "pos": "名词／代词", "jmdict_id": "1348630"},
+            {"id": "WG-1605410", "word": "焼き鳥", "kana": "やきとり", "pos": "名词／代词", "jmdict_id": "1605410"},
+            {"id": "WG-1277460", "word": "好き嫌い", "kana": "すききらい", "pos": "名词／代词", "jmdict_id": "1277460"},
+            {"id": "WG-1348030", "word": "小遣い", "kana": "こづかい", "pos": "名词／代词", "jmdict_id": "1348030"},
+            {"id": "WG-1601040", "word": "歯磨き", "kana": "はみがき", "pos": "名词／代词", "jmdict_id": "1601040"},
+            {"id": "WG-1537770", "word": "矢印", "kana": "やじるし", "pos": "名词／代词", "jmdict_id": "1537770"},
+            {"id": "WG-1264560", "word": "言葉遣い", "kana": "ことばづかい", "pos": "名词／代词", "jmdict_id": "1264560"},
+            {"id": "WG-1581690", "word": "中指", "kana": "なかゆび", "pos": "名词／代词", "jmdict_id": "1581690"},
+            {"id": "WG-1167820", "word": "稲", "kana": "いね", "pos": "名词／代词", "jmdict_id": "1167820"}
+          ]
+        },
+        {
+          "id": "n2-45",
+          "topic": "事物、场景与概念",
+          "words": [
+            {"id": "WG-1451740", "word": "同い年", "kana": "おないどし", "pos": "名词／代词", "jmdict_id": "1451740"},
+            {"id": "WG-1596680", "word": "空豆", "kana": "そらまめ", "pos": "名词／代词", "jmdict_id": "1596680"},
+            {"id": "WG-1327830", "word": "手書き", "kana": "てがき", "pos": "名词／代词", "jmdict_id": "1327830"},
+            {"id": "WG-1953410", "word": "多め", "kana": "おおめ", "pos": "名词／代词", "jmdict_id": "1953410"},
+            {"id": "WG-1473670", "word": "買い出し", "kana": "かいだし", "pos": "名词／代词", "jmdict_id": "1473670"},
+            {"id": "WG-1433700", "word": "漬け物", "kana": "つけもの", "pos": "名词／代词", "jmdict_id": "1433700"},
+            {"id": "WG-1476080", "word": "麦", "kana": "むぎ", "pos": "名词／代词", "jmdict_id": "1476080"},
+            {"id": "WG-1604850", "word": "虫歯", "kana": "むしば", "pos": "名词／代词", "jmdict_id": "1604850"},
+            {"id": "WG-1186260", "word": "下敷き", "kana": "したじき", "pos": "名词／代词", "jmdict_id": "1186260"},
+            {"id": "WG-1414410", "word": "大騒ぎ", "kana": "おおさわぎ", "pos": "名词／代词", "jmdict_id": "1414410"}
+          ]
+        },
+        {
+          "id": "n2-46",
+          "topic": "事物、场景与概念",
+          "words": [
+            {"id": "WG-1601860", "word": "左利き", "kana": "ひだりきき", "pos": "名词／代词", "jmdict_id": "1601860"},
+            {"id": "WG-1393880", "word": "前髪", "kana": "まえがみ", "pos": "名词／代词", "jmdict_id": "1393880"},
+            {"id": "WG-1584990", "word": "浴衣", "kana": "ゆかた", "pos": "名词／代词", "jmdict_id": "1584990"},
+            {"id": "WG-1185940", "word": "下町", "kana": "したまち", "pos": "名词／代词", "jmdict_id": "1185940"},
+            {"id": "WG-1164910", "word": "一通り", "kana": "ひととおり", "pos": "名词／代词", "jmdict_id": "1164910"},
+            {"id": "WG-1368490", "word": "人前", "kana": "ひとまえ", "pos": "名词／代词", "jmdict_id": "1368490"},
+            {"id": "WG-1182060", "word": "黄身", "kana": "きみ", "pos": "名词／代词", "jmdict_id": "1182060"},
+            {"id": "WG-1591070", "word": "効き目", "kana": "ききめ", "pos": "名词／代词", "jmdict_id": "1591070"},
+            {"id": "WG-1191510", "word": "夏場", "kana": "なつば", "pos": "名词／代词", "jmdict_id": "1191510"},
+            {"id": "WG-1373520", "word": "杉", "kana": "すぎ", "pos": "名词／代词", "jmdict_id": "1373520"}
+          ]
+        },
+        {
+          "id": "n2-47",
+          "topic": "事物、场景与概念",
+          "words": [
+            {"id": "WG-1610750", "word": "爪切り", "kana": "つめきり", "pos": "名词／代词", "jmdict_id": "1610750"},
+            {"id": "WG-1575730", "word": "悪口", "kana": "わるくち", "pos": "名词／代词", "jmdict_id": "1575730"},
+            {"id": "WG-1455670", "word": "独り言", "kana": "ひとりごと", "pos": "名词／代词", "jmdict_id": "1455670"},
+            {"id": "WG-1226970", "word": "逆さ", "kana": "さかさ", "pos": "名词／代词", "jmdict_id": "1226970"},
+            {"id": "WG-1463840", "word": "日陰", "kana": "ひかげ", "pos": "名词／代词", "jmdict_id": "1463840"},
+            {"id": "WG-1370780", "word": "吹雪", "kana": "ふぶき", "pos": "名词／代词", "jmdict_id": "1370780"},
+            {"id": "WG-1418480", "word": "炭", "kana": "すみ", "pos": "名词／代词", "jmdict_id": "1418480"},
+            {"id": "WG-1303440", "word": "散らし", "kana": "ちらし", "pos": "名词／代词", "jmdict_id": "1303440"},
+            {"id": "WG-1602200", "word": "冷や", "kana": "ひや", "pos": "名词／代词", "jmdict_id": "1602200"},
+            {"id": "WG-1521510", "word": "墨", "kana": "すみ", "pos": "名词／代词", "jmdict_id": "1521510"}
+          ]
+        },
+        {
+          "id": "n2-48",
+          "topic": "购物、付款与授受",
+          "words": [
+            {"id": "WG-1291270", "word": "差し上げる", "kana": "さしあげる", "pos": "动词", "jmdict_id": "1291270", "verb_type": "一段动词"},
+            {"id": "WG-1194450", "word": "稼ぐ", "kana": "かせぐ", "pos": "动词", "jmdict_id": "1194450", "verb_type": "五段动词"},
+            {"id": "WG-1588500", "word": "売り上げ", "kana": "うりあげ", "pos": "名词／代词", "jmdict_id": "1588500"},
+            {"id": "WG-1534490", "word": "もうかる", "kana": "もうかる", "pos": "动词", "jmdict_id": "1534490", "verb_type": "五段动词"},
+            {"id": "WG-1552630", "word": "ためる", "kana": "ためる", "pos": "动词", "jmdict_id": "1552630", "verb_type": "一段动词"},
+            {"id": "WG-1326880", "word": "取り入れる", "kana": "とりいれる", "pos": "动词", "jmdict_id": "1326880", "verb_type": "一段动词"},
+            {"id": "WG-1490740", "word": "貧しい", "kana": "まずしい", "pos": "形容词", "jmdict_id": "1490740"},
+            {"id": "WG-1854880", "word": "売り", "kana": "うり", "pos": "名词／代词", "jmdict_id": "1854880"},
+            {"id": "WG-1594480", "word": "支払い", "kana": "しはらい", "pos": "名词／代词", "jmdict_id": "1594480"},
+            {"id": "WG-1416340", "word": "奪う", "kana": "うばう", "pos": "动词", "jmdict_id": "1416340", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-49",
+          "topic": "工作与操作",
+          "words": [
+            {"id": "WG-1357250", "word": "植える", "kana": "うえる", "pos": "动词", "jmdict_id": "1357250", "verb_type": "一段动词"},
+            {"id": "WG-1603510", "word": "干す", "kana": "ほす", "pos": "动词", "jmdict_id": "1603510", "verb_type": "五段动词"},
+            {"id": "WG-1517700", "word": "縫う", "kana": "ぬう", "pos": "动词", "jmdict_id": "1517700", "verb_type": "五段动词"},
+            {"id": "WG-1321820", "word": "写る", "kana": "うつる", "pos": "动词", "jmdict_id": "1321820", "verb_type": "五段动词"},
+            {"id": "WG-1153440", "word": "扱う", "kana": "あつかう", "pos": "动词", "jmdict_id": "1153440", "verb_type": "五段动词"},
+            {"id": "WG-1587070", "word": "生かす", "kana": "いかす", "pos": "动词", "jmdict_id": "1587070", "verb_type": "五段动词"},
+            {"id": "WG-1598360", "word": "手作り", "kana": "てづくり", "pos": "名词／代词", "jmdict_id": "1598360"},
+            {"id": "WG-1246690", "word": "掘る", "kana": "ほる", "pos": "动词", "jmdict_id": "1246690", "verb_type": "五段动词"},
+            {"id": "WG-1433680", "word": "漬ける", "kana": "つける", "pos": "动词", "jmdict_id": "1433680", "verb_type": "一段动词"},
+            {"id": "WG-1526980", "word": "味付け", "kana": "あじつけ", "pos": "名词／代词", "jmdict_id": "1526980"}
+          ]
+        },
+        {
+          "id": "n2-50",
+          "topic": "自然与环境",
+          "words": [
+            {"id": "WG-1278590", "word": "広場", "kana": "ひろば", "pos": "名词／代词", "jmdict_id": "1278590"},
+            {"id": "WG-1602840", "word": "踏切", "kana": "ふみきり", "pos": "名词／代词", "jmdict_id": "1602840"},
+            {"id": "WG-1514840", "word": "墓", "kana": "はか", "pos": "名词／代词", "jmdict_id": "1514840"},
+            {"id": "WG-1160330", "word": "井戸", "kana": "いど", "pos": "名词／代词", "jmdict_id": "1160330"},
+            {"id": "WG-1415520", "word": "滝", "kana": "たき", "pos": "名词／代词", "jmdict_id": "1415520"},
+            {"id": "WG-1428500", "word": "朝日", "kana": "あさひ", "pos": "名词／代词", "jmdict_id": "1428500"},
+            {"id": "WG-1454420", "word": "峠", "kana": "とうげ", "pos": "名词／代词", "jmdict_id": "1454420"},
+            {"id": "WG-1473460", "word": "梅", "kana": "うめ", "pos": "名词／代词", "jmdict_id": "1473460"},
+            {"id": "WG-1349860", "word": "松", "kana": "まつ", "pos": "名词／代词", "jmdict_id": "1349860"},
+            {"id": "WG-1422230", "word": "竹", "kana": "たけ", "pos": "名词／代词", "jmdict_id": "1422230"}
+          ]
+        },
+        {
+          "id": "n2-51",
+          "topic": "自然与环境",
+          "words": [
+            {"id": "WG-1587970", "word": "植木", "kana": "うえき", "pos": "名词／代词", "jmdict_id": "1587970"},
+            {"id": "WG-1328820", "word": "種", "kana": "たね", "pos": "名词／代词", "jmdict_id": "1328820"},
+            {"id": "WG-1311640", "word": "紫", "kana": "むらさき", "pos": "名词／代词", "jmdict_id": "1311640"},
+            {"id": "WG-1532880", "word": "鳴らす", "kana": "ならす", "pos": "动词", "jmdict_id": "1532880", "verb_type": "五段动词"},
+            {"id": "WG-1113060", "word": "ふわふわ", "kana": "ふわふわ", "pos": "副词", "jmdict_id": "1113060"},
+            {"id": "WG-1580620", "word": "真っ白", "kana": "まっしろ", "pos": "形容词", "jmdict_id": "1580620"},
+            {"id": "WG-1008220", "word": "つるつる", "kana": "つるつる", "pos": "副词", "jmdict_id": "1008220"},
+            {"id": "WG-1238610", "word": "響く", "kana": "ひびく", "pos": "动词", "jmdict_id": "1238610", "verb_type": "五段动词"},
+            {"id": "WG-1609070", "word": "甘み", "kana": "あまみ", "pos": "名词／代词", "jmdict_id": "1609070"},
+            {"id": "WG-1601830", "word": "日差し", "kana": "ひざし", "pos": "名词／代词", "jmdict_id": "1601830"}
+          ]
+        },
+        {
+          "id": "n2-52",
+          "topic": "常见动词／方位与空间",
+          "words": [
+            {"id": "WG-1478220", "word": "抜け出す", "kana": "ぬけだす", "pos": "动词", "jmdict_id": "1478220", "verb_type": "五段动词"},
+            {"id": "WG-1472230", "word": "拝む", "kana": "おがむ", "pos": "动词", "jmdict_id": "1472230", "verb_type": "五段动词"},
+            {"id": "WG-1270850", "word": "悟る", "kana": "さとる", "pos": "动词", "jmdict_id": "1270850", "verb_type": "五段动词"},
+            {"id": "WG-1448930", "word": "当てはまる", "kana": "あてはまる", "pos": "动词", "jmdict_id": "1448930", "verb_type": "五段动词"},
+            {"id": "WG-1326610", "word": "取り巻く", "kana": "とりまく", "pos": "动词", "jmdict_id": "1326610", "verb_type": "五段动词"},
+            {"id": "WG-1259910", "word": "見通す", "kana": "みとおす", "pos": "动词", "jmdict_id": "1259910", "verb_type": "五段动词"},
+            {"id": "WG-1550560", "word": "裏表", "kana": "うらおもて", "pos": "名词／代词", "jmdict_id": "1550560"},
+            {"id": "WG-1327560", "word": "手元", "kana": "てもと", "pos": "名词／代词", "jmdict_id": "1327560"},
+            {"id": "WG-1363940", "word": "真上", "kana": "まうえ", "pos": "名词／代词", "jmdict_id": "1363940"},
+            {"id": "WG-2004390", "word": "下", "kana": "もと", "pos": "名词／代词", "jmdict_id": "2004390"}
+          ]
+        },
+        {
+          "id": "n2-53",
+          "topic": "方位与空间／时间和先后",
+          "words": [
+            {"id": "WG-1598730", "word": "所々", "kana": "ところどころ", "pos": "名词／代词", "jmdict_id": "1598730"},
+            {"id": "WG-1562610", "word": "枠", "kana": "わく", "pos": "名词／代词", "jmdict_id": "1562610"},
+            {"id": "WG-1605940", "word": "よそ", "kana": "よそ", "pos": "名词／代词", "jmdict_id": "1605940"},
+            {"id": "WG-1562530", "word": "脇", "kana": "わき", "pos": "名词／代词", "jmdict_id": "1562530"},
+            {"id": "WG-1289150", "word": "今更", "kana": "いまさら", "pos": "副词", "jmdict_id": "1289150"},
+            {"id": "WG-1601820", "word": "久々", "kana": "ひさびさ", "pos": "名词／代词", "jmdict_id": "1601820"},
+            {"id": "WG-1385780", "word": "折", "kana": "おり", "pos": "名词／代词", "jmdict_id": "1385780"},
+            {"id": "WG-1294170", "word": "もはや", "kana": "もはや", "pos": "副词", "jmdict_id": "1294170"},
+            {"id": "WG-1609860", "word": "塩辛い", "kana": "しおからい", "pos": "形容词", "jmdict_id": "1609860"},
+            {"id": "WG-1290150", "word": "根強い", "kana": "ねづよい", "pos": "形容词", "jmdict_id": "1290150"}
+          ]
+        },
+        {
+          "id": "n2-54",
+          "topic": "状态与程度／程度、频率与连接",
+          "words": [
+            {"id": "WG-1552890", "word": "粒", "kana": "つぶ", "pos": "名词／代词", "jmdict_id": "1552890"},
+            {"id": "WG-1214450", "word": "緩やか", "kana": "ゆるやか", "pos": "形容词", "jmdict_id": "1214450"},
+            {"id": "WG-1006790", "word": "そっくり", "kana": "そっくり", "pos": "形容词", "jmdict_id": "1006790"},
+            {"id": "WG-1001640", "word": "おかげ", "kana": "おかげ", "pos": "名词／代词", "jmdict_id": "1001640"},
+            {"id": "WG-1216880", "word": "含む", "kana": "ふくむ", "pos": "动词", "jmdict_id": "1216880", "verb_type": "五段动词"},
+            {"id": "WG-1256520", "word": "兼ねる", "kana": "かねる", "pos": "动词", "jmdict_id": "1256520", "verb_type": "一段动词"},
+            {"id": "WG-1535810", "word": "もっとも", "kana": "もっとも", "pos": "形容词", "jmdict_id": "1535810"},
+            {"id": "WG-1578110", "word": "近々", "kana": "ちかぢか", "pos": "副词", "jmdict_id": "1578110"},
+            {"id": "WG-1487410", "word": "必ずしも", "kana": "かならずしも", "pos": "副词", "jmdict_id": "1487410"},
+            {"id": "WG-1328650", "word": "殊に", "kana": "ことに", "pos": "副词", "jmdict_id": "1328650"}
+          ]
+        },
+        {
+          "id": "n2-55",
+          "topic": "感受与判断／语言与交流",
+          "words": [
+            {"id": "WG-1604430", "word": "見掛ける", "kana": "みかける", "pos": "动词", "jmdict_id": "1604430", "verb_type": "一段动词"},
+            {"id": "WG-1237510", "word": "狂う", "kana": "くるう", "pos": "动词", "jmdict_id": "1237510", "verb_type": "五段动词"},
+            {"id": "WG-1309230", "word": "思い込む", "kana": "おもいこむ", "pos": "动词", "jmdict_id": "1309230", "verb_type": "五段动词"},
+            {"id": "WG-1408670", "word": "打ち出す", "kana": "うちだす", "pos": "动词", "jmdict_id": "1408670", "verb_type": "五段动词"},
+            {"id": "WG-1236630", "word": "おびえる", "kana": "おびえる", "pos": "动词", "jmdict_id": "1236630", "verb_type": "一段动词"},
+            {"id": "WG-1456670", "word": "突き止める", "kana": "つきとめる", "pos": "动词", "jmdict_id": "1456670", "verb_type": "一段动词"},
+            {"id": "WG-1573390", "word": "ためらう", "kana": "ためらう", "pos": "动词", "jmdict_id": "1573390", "verb_type": "五段动词"},
+            {"id": "WG-1598000", "word": "慎む", "kana": "つつしむ", "pos": "动词", "jmdict_id": "1598000", "verb_type": "五段动词"},
+            {"id": "WG-1606710", "word": "わざわざ", "kana": "わざわざ", "pos": "副词", "jmdict_id": "1606710"},
+            {"id": "WG-1568640", "word": "しゃれ", "kana": "しゃれ", "pos": "名词／代词", "jmdict_id": "1568640"}
+          ]
+        },
+        {
+          "id": "n2-56",
+          "topic": "人物、称谓与人际／请求与礼貌",
+          "words": [
+            {"id": "WG-1535300", "word": "目印", "kana": "めじるし", "pos": "名词／代词", "jmdict_id": "1535300"},
+            {"id": "WG-1415960", "word": "濁る", "kana": "にごる", "pos": "动词", "jmdict_id": "1415960", "verb_type": "五段动词"},
+            {"id": "WG-1002370", "word": "おふくろ", "kana": "おふくろ", "pos": "名词／代词", "jmdict_id": "1002370"},
+            {"id": "WG-1397620", "word": "組合", "kana": "くみあい", "pos": "名词／代词", "jmdict_id": "1397620"},
+            {"id": "WG-1600440", "word": "飲み屋", "kana": "のみや", "pos": "名词／代词", "jmdict_id": "1600440"},
+            {"id": "WG-1401420", "word": "窓口", "kana": "まどぐち", "pos": "名词／代词", "jmdict_id": "1401420"},
+            {"id": "WG-1307790", "word": "子育て", "kana": "こそだて", "pos": "名词／代词", "jmdict_id": "1307790"},
+            {"id": "WG-1397720", "word": "訴える", "kana": "うったえる", "pos": "动词", "jmdict_id": "1397720", "verb_type": "一段动词"},
+            {"id": "WG-1266280", "word": "呼び掛ける", "kana": "よびかける", "pos": "动词", "jmdict_id": "1266280", "verb_type": "一段动词"},
+            {"id": "WG-1601030", "word": "はまる", "kana": "はまる", "pos": "动词", "jmdict_id": "1601030", "verb_type": "五段动词"}
+          ]
+        },
+        {
+          "id": "n2-57",
+          "topic": "日常行为与健康／请求与礼貌",
+          "words": [
+            {"id": "WG-1467130", "word": "任す", "kana": "まかす", "pos": "动词", "jmdict_id": "1467130", "verb_type": "五段动词"},
+            {"id": "WG-1288550", "word": "骨", "kana": "ほね", "pos": "名词／代词", "jmdict_id": "1288550"},
+            {"id": "WG-1311750", "word": "脂", "kana": "あぶら", "pos": "名词／代词", "jmdict_id": "1311750"},
+            {"id": "WG-1487380", "word": "肘", "kana": "ひじ", "pos": "名词／代词", "jmdict_id": "1487380"},
+            {"id": "WG-1171680", "word": "羽根", "kana": "はね", "pos": "名词／代词", "jmdict_id": "1171680"},
+            {"id": "WG-1535370", "word": "目玉", "kana": "めだま", "pos": "名词／代词", "jmdict_id": "1535370"},
+            {"id": "WG-1573310", "word": "かかと", "kana": "かかと", "pos": "名词／代词", "jmdict_id": "1573310"},
+            {"id": "WG-1358800", "word": "しっぽ", "kana": "しっぽ", "pos": "名词／代词", "jmdict_id": "1358800"},
+            {"id": "WG-1205740", "word": "殻", "kana": "から", "pos": "名词／代词", "jmdict_id": "1205740"},
+            {"id": "WG-1486330", "word": "まゆ毛", "kana": "まゆげ", "pos": "名词／代词", "jmdict_id": "1486330"}
+          ]
+        },
+        {
+          "id": "n2-58",
+          "topic": "食物、衣物与居住／用品、设施与物料",
+          "words": [
+            {"id": "WG-1328020", "word": "手洗い", "kana": "てあらい", "pos": "名词／代词", "jmdict_id": "1328020"},
+            {"id": "WG-1502690", "word": "物置", "kana": "ものおき", "pos": "名词／代词", "jmdict_id": "1502690"},
+            {"id": "WG-1524860", "word": "枕", "kana": "まくら", "pos": "名词／代词", "jmdict_id": "1524860"},
+            {"id": "WG-1496840", "word": "布", "kana": "ぬの", "pos": "名词／代词", "jmdict_id": "1496840"},
+            {"id": "WG-1562970", "word": "丼", "kana": "どん", "pos": "名词／代词", "jmdict_id": "1562970", "variants": [{"word": "丼", "kana": "どんぶり"}]},
+            {"id": "WG-1370270", "word": "酢", "kana": "す", "pos": "名词／代词", "jmdict_id": "1370270"},
+            {"id": "WG-1370860", "word": "垂れ", "kana": "たれ", "pos": "名词／代词", "jmdict_id": "1370860"},
+            {"id": "WG-1587840", "word": "入れ物", "kana": "いれもの", "pos": "名词／代词", "jmdict_id": "1587840"},
+            {"id": "WG-1240530", "word": "玉", "kana": "たま", "pos": "名词／代词", "jmdict_id": "1240530", "variants": [{"word": "弾", "kana": "たま"}]},
+            {"id": "WG-1590200", "word": "籠", "kana": "かご", "pos": "名词／代词", "jmdict_id": "1590200"}
+          ]
+        },
+        {
+          "id": "n2-59",
+          "topic": "购物、付款与授受／用品、设施与物料",
+          "words": [
+            {"id": "WG-1220240", "word": "旗", "kana": "はた", "pos": "名词／代词", "jmdict_id": "1220240"},
+            {"id": "WG-1487770", "word": "筆", "kana": "ふで", "pos": "名词／代词", "jmdict_id": "1487770"},
+            {"id": "WG-1352030", "word": "鐘", "kana": "かね", "pos": "名词／代词", "jmdict_id": "1352030"},
+            {"id": "WG-1522060", "word": "堀", "kana": "ほり", "pos": "名词／代词", "jmdict_id": "1522060"},
+            {"id": "WG-1411130", "word": "貸し出す", "kana": "かしだす", "pos": "动词", "jmdict_id": "1411130", "verb_type": "五段动词"},
+            {"id": "WG-1305310", "word": "仕入れる", "kana": "しいれる", "pos": "动词", "jmdict_id": "1305310", "verb_type": "一段动词"},
+            {"id": "WG-1606950", "word": "割引", "kana": "わりびき", "pos": "名词／代词", "jmdict_id": "1606950"},
+            {"id": "WG-1207880", "word": "割り当てる", "kana": "わりあてる", "pos": "动词", "jmdict_id": "1207880", "verb_type": "一段动词"},
+            {"id": "WG-1379740", "word": "盛る", "kana": "もる", "pos": "动词", "jmdict_id": "1379740", "verb_type": "五段动词"},
+            {"id": "WG-1328250", "word": "手入れ", "kana": "ていれ", "pos": "名词／代词", "jmdict_id": "1328250"}
+          ]
+        },
+        {
+          "id": "n2-60",
+          "topic": "自然与环境／工作与操作",
+          "words": [
+            {"id": "WG-1366210", "word": "針", "kana": "はり", "pos": "名词／代词", "jmdict_id": "1366210"},
+            {"id": "WG-1588330", "word": "映す", "kana": "うつす", "pos": "动词", "jmdict_id": "1588330", "verb_type": "五段动词"},
+            {"id": "WG-1356900", "word": "蒸す", "kana": "むす", "pos": "动词", "jmdict_id": "1356900", "verb_type": "五段动词"},
+            {"id": "WG-1567410", "word": "こねる", "kana": "こねる", "pos": "动词", "jmdict_id": "1567410", "verb_type": "一段动词"},
+            {"id": "WG-1475160", "word": "白黒", "kana": "しろくろ", "pos": "名词／代词", "jmdict_id": "1475160"},
+            {"id": "WG-1010830", "word": "ぴかぴか", "kana": "ぴかぴか", "pos": "形容词", "jmdict_id": "1010830"},
+            {"id": "WG-1363190", "word": "真っ暗", "kana": "まっくら", "pos": "名词／代词", "jmdict_id": "1363190"},
+            {"id": "WG-1208560", "word": "なめらか", "kana": "なめらか", "pos": "形容词", "jmdict_id": "1208560", "variants": [{"word": "滑らか", "kana": "なめらか"}]},
+            {"id": "WG-1604080", "word": "真っ青", "kana": "まっさお", "pos": "形容词", "jmdict_id": "1604080"},
+            {"id": "WG-1450510", "word": "透き通る", "kana": "すきとおる", "pos": "动词", "jmdict_id": "1450510", "verb_type": "五段动词"}
+          ]
+        }
+      ]
+    }
+  ]
+}

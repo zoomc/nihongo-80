@@ -4,7 +4,7 @@ import json
 import re
 
 
-def build_wago_html(words, catalog):
+def build_wago_html(words, catalog, practice_source):
     required = {"id", "kana", "pitch", "kanji", "zh", "ko"}
     optional = {"distractors", "verb", "forms", "contrasts", "hook", "quiz_sentence", "quiz_note", "quiz_choices"}
     if not words or len(words) % 10 or len(words) > 1500:
@@ -58,9 +58,53 @@ def build_wago_html(words, catalog):
     for start in range(0, len(words), 10):
         if sum("quiz_sentence" in word for word in words[start:start + 10]) != 3:
             raise ValueError(f"Wago group {start // 10 + 1} needs three authored context questions")
+    readings = sorted({word["kana"] for word in words})
+    reading_choices = {kana: closest_readings(kana, readings) for kana in readings}
+    practice = read_practice(practice_source, groups, words)
     return ('<div class="wago" data-wago>'
             '<h1 tabindex="-1">和语高强度速背</h1>'
             '<div data-wago-view role="status">正在打开词组…</div>'
             '<script type="application/json" data-wago-data>'
-            + json.dumps({"words": words, "topics": [group["topic"] for group in groups]},
+            + json.dumps({"words": words, "topics": [group["topic"] for group in groups],
+                          "readings": reading_choices, "practice": practice},
                          ensure_ascii=False).replace("<", r"\u003c") + '</script></div>')
+
+
+def closest_readings(kana, readings):
+    """Use actual readings of similar length and sound as plausible wrong choices."""
+    sizes = range(max(1, len(kana) - 1), len(kana) + 2)
+    pairs = set(zip(kana, kana[1:]))
+
+    def score(candidate):
+        shared = len(pairs.intersection(zip(candidate, candidate[1:])))
+        return (shared * 4 + (candidate[0] == kana[0]) * 2
+                + (candidate[-1] == kana[-1]) - abs(len(kana) - len(candidate)))
+
+    candidates = [candidate for candidate in readings if candidate != kana and len(candidate) in sizes]
+    if len(candidates) < 3:
+        candidates = [candidate for candidate in readings if candidate != kana]
+    return sorted(candidates, key=score, reverse=True)[:3]
+
+
+def read_practice(source, groups, words):
+    lines = [line.split("\t") for line in source.splitlines() if line and not line.startswith("#")]
+    if len(lines) != len(groups):
+        raise ValueError("Every Wago group needs an authored grammar and related-word question")
+    practice = []
+    group_prefix = {"core": "C", "life_work": "L", "n2": "N"}
+    for index, (group, (label, grammar, related)) in enumerate(zip(groups, lines)):
+        stage, number = group["id"].split("-")
+        if label != group_prefix[stage] + number:
+            raise ValueError(f"Unexpected practice group at {label}")
+        questions = []
+        for kind, raw in (("grammar", grammar), ("related", related)):
+            slot, prompt, answer, wrong1, wrong2, note = raw.split("｜")
+            options = [answer, wrong1, wrong2]
+            if (not 1 <= int(slot) <= 10 or not prompt or not note
+                    or len(set(options)) != 3 or not all(options)
+                    or (len(answer) > 1 and answer in prompt)):
+                raise ValueError(f"Invalid {kind} practice question: {label}")
+            questions.append(dict(id=f"{label}:{kind}", word=words[index * 10 + int(slot) - 1]["id"],
+                                  kind=kind, prompt=prompt, choices=options, note=note))
+        practice.append(questions)
+    return practice

@@ -82,15 +82,19 @@ function optionLabel(word, context) {
 }
 
 export function mountWago(root, signal) {
-  const {words, topics} = JSON.parse(root.querySelector('[data-wago-data]').textContent);
+  const {words, topics, readings, practice} = JSON.parse(root.querySelector('[data-wago-data]').textContent);
   const byId = new Map(words.map(word => [word.id, word]));
   const groups = Array.from({length: words.length / GROUP_SIZE}, (_, index) =>
     words.slice(index * GROUP_SIZE, (index + 1) * GROUP_SIZE));
   const view = root.querySelector('[data-wago-view]');
+  const practiceById = new Map((practice || []).flat().map(question => [question.id, question]));
   const missed = new Set();
   try {
     for (const id of JSON.parse(localStorage.getItem(MISSED_KEY) || '[]')) {
-      if (byId.has(id)) missed.add(id);
+      if (byId.has(id) || practiceById.has(id)
+        || (readings && typeof id === 'string' && id.endsWith(':read') && byId.has(id.slice(0, -5)))) {
+        missed.add(id);
+      }
     }
   } catch {}
 
@@ -115,7 +119,7 @@ export function mountWago(root, signal) {
   }
 
   function retryButton(primary = false) {
-    return missed.size ? `<button type="button" class="btn${primary ? ' primary' : ''}" data-wago-action="retry">错词重刷 · ${missed.size} 词</button>` : '';
+    return missed.size ? `<button type="button" class="btn${primary ? ' primary' : ''}" data-wago-action="retry">错题重刷 · ${missed.size} 题</button>` : '';
   }
 
   function renderList(focus = false) {
@@ -137,6 +141,7 @@ export function mountWago(root, signal) {
       <ul class="wago-list">${listItems(groups[group], direction)}</ul>
       <div class="wago-actions">
         <button type="button" class="btn primary" data-wago-action="start">开始本组 10 题闪电测验</button>
+        ${practice ? '<button type="button" class="btn" data-wago-action="practice">专项练习 · 12 题</button>' : ''}
         ${retryButton()}
       </div>
       <p class="wago-meta">东京式音调：数字标出哪一拍后下降，⓪ 是平板型。设备发音随语音而异。
@@ -156,32 +161,67 @@ export function mountWago(root, signal) {
     renderList(true);
   }
 
-  function startRound(retry) {
-    const targets = retry ? [...missed].map(id => byId.get(id)) : groups[group];
-    if (!targets.length) return;
-    const questions = targets.map(word => {
-      const index = words.indexOf(word) % GROUP_SIZE;
-      const options = word.quiz_choices
-        ? word.quiz_choices.map((text, slot) => ({text, id: `form-${slot}`, correct: slot === 0}))
-        : [word, ...word.distractors.map(id => byId.get(id))]
-          .map(option => ({...option, correct: option.id === word.id}));
-      return {
-        word,
-        context: Boolean(word.quiz_sentence),
-        listening: !word.quiz_sentence && (index === 3 || index === 7),
-        options: shuffle(options),
-      };
-    });
-    round = {questions: shuffle(questions), index: 0, correct: 0, retry};
+  function textOptions(choices) {
+    return choices.map((text, slot) => ({text, id: `form-${slot}`, correct: slot === 0}));
+  }
+
+  function flashQuestion(word) {
+    const index = Number(word.id.slice(1)) - 1;
+    const options = word.quiz_choices
+      ? textOptions(word.quiz_choices)
+      : [word, ...word.distractors.map(id => byId.get(id))]
+        .map(option => ({...option, correct: option.id === word.id}));
+    return {
+      id: word.id,
+      word,
+      prompt: word.quiz_sentence,
+      note: word.quiz_note,
+      kind: word.quiz_sentence ? 'context' : [3, 7].includes(index % GROUP_SIZE) ? 'listen' : 'meaning',
+      options,
+    };
+  }
+
+  function readingQuestion(word) {
+    return {id: `${word.id}:read`, word, kind: 'read',
+      options: textOptions([word.kana, ...readings[word.kana]])};
+  }
+
+  function authoredQuestion(question) {
+    return {...question, word: byId.get(question.word), options: textOptions(question.choices)};
+  }
+
+  function retryQuestion(id) {
+    if (byId.has(id)) return flashQuestion(byId.get(id));
+    if (practiceById.has(id)) return authoredQuestion(practiceById.get(id));
+    return readingQuestion(byId.get(id.slice(0, -5)));
+  }
+
+  function startRound(mode) {
+    const questions = mode === 'retry' ? [...missed].map(retryQuestion)
+      : mode === 'practice' ? [...groups[group].map(readingQuestion), ...practice[group].map(authoredQuestion)]
+      : groups[group].map(flashQuestion);
+    if (!questions.length) return;
+    for (const question of questions) question.options = shuffle(question.options);
+    round = {questions: shuffle(questions), index: 0, correct: 0, mode};
     renderQuestion();
   }
 
   function renderQuestion() {
-    const {word, context, listening, options} = round.questions[round.index];
+    const {word, kind, prompt: sentence, options} = round.questions[round.index];
     answered = false;
-    const instruction = context ? '选出最合适的词' : listening ? '听发音，选中韩释义' : '看假名，选中韩释义';
-    const prompt = context
-      ? `<p class="wago-sentence" lang="ja">${escapeHTML(word.quiz_sentence)}</p>`
+    const listening = kind === 'listen';
+    const instruction = {
+      context: '选出最合适的词', listen: '听发音，选中韩释义', meaning: '看假名，选中韩释义',
+      read: '选出这个词的读法', grammar: '选出正确的活用或接续', related: '选出符合语境的表达',
+    }[kind];
+    const title = {retry: '错题重刷', practice: '专项练习', flash: '闪电测验'}[round.mode];
+    const prompt = sentence
+      ? `<p class="wago-sentence"${kind === 'context' ? ' lang="ja"' : ''}>${escapeHTML(sentence)}</p>`
+      : kind === 'read'
+        ? `<div class="wago-prompt">
+            ${word.kanji !== word.kana ? `<strong class="wago-kana" lang="ja">${escapeHTML(word.kanji)}</strong>` : ''}
+            <span lang="ko">${escapeHTML(word.ko)}</span><span class="wago-translation">${escapeHTML(word.zh)}</span>
+          </div>`
       : `<div class="wago-prompt">
           <strong lang="ja" class="wago-kana" data-wago-kana${listening ? ' hidden' : ''}>${escapeHTML(word.kana)}</strong>
           ${audioButton(word, listening ? '听发音' : '发音')}
@@ -190,13 +230,13 @@ export function mountWago(root, signal) {
 
     view.innerHTML = `
       <div class="wago-toolbar">
-        <h2 tabindex="-1">${round.retry ? '错词重刷' : '闪电测验'} · ${round.index + 1} / ${round.questions.length}</h2>
+        <h2 tabindex="-1">${title} · ${round.index + 1} / ${round.questions.length}</h2>
         <button type="button" class="btn" data-wago-action="back">返回词表</button>
       </div>
       <p class="wago-instruction">${instruction}</p>${prompt}
       <div class="wago-options" role="group" aria-label="选项">
         ${options.map(option => `<button type="button" class="btn wago-option" data-wago-action="answer"
-          data-word="${escapeHTML(option.id)}" data-correct="${option.correct}">${optionLabel(option, context)}</button>`).join('')}
+          data-word="${escapeHTML(option.id)}" data-correct="${option.correct}">${optionLabel(option, kind === 'context')}</button>`).join('')}
       </div>
       <div class="wago-feedback" role="status" aria-live="polite"></div>
       <button type="button" class="btn primary wago-next" data-wago-action="next" hidden>下一题</button>`;
@@ -206,7 +246,7 @@ export function mountWago(root, signal) {
   function submitAnswer(button) {
     if (answered) return;
     answered = true;
-    const {word} = round.questions[round.index];
+    const {id, word, kind, note} = round.questions[round.index];
     const correct = button.dataset.correct === 'true';
     for (const option of view.querySelectorAll('.wago-option')) {
       option.setAttribute('aria-disabled', 'true');
@@ -217,15 +257,16 @@ export function mountWago(root, signal) {
     }
     if (correct) {
       round.correct += 1;
-      missed.delete(word.id);
+      missed.delete(id);
       advanceTimer = setTimeout(nextQuestion, 400);
     } else {
-      missed.add(word.id);
+      missed.add(id);
       button.classList.add('is-wrong');
       button.insertAdjacentHTML('beforeend', '<span class="wago-answer-state">选错</span>');
       view.querySelector('.wago-feedback').innerHTML = `
         <strong lang="ja">${escapeHTML(word.kanji)}</strong> <span lang="ja">${escapeHTML(word.kana)}</span>
-        <p>${escapeHTML(word.quiz_note || word.hook || `${word.ko} · ${word.zh}`)}</p>`;
+        ${kind === 'read' ? audioButton(word) : ''}
+        <p>${escapeHTML(note || word.hook || `${word.ko} · ${word.zh}`)}</p>`;
       const next = view.querySelector('.wago-next');
       if (round.index + 1 === round.questions.length) next.textContent = '查看结果';
       next.hidden = false;
@@ -240,10 +281,11 @@ export function mountWago(root, signal) {
       return;
     }
     view.innerHTML = `
-      <h2 tabindex="-1">${round.retry ? '本轮重刷结束' : '本组完成'}</h2>
+      <h2 tabindex="-1">${round.mode === 'retry' ? '本轮重刷结束' : '本组完成'}</h2>
       <p class="wago-result">答对 ${round.correct} / ${round.questions.length} 题</p>
       <div class="wago-actions">
         ${retryButton(true)}
+        ${round.mode === 'flash' && practice ? '<button type="button" class="btn" data-wago-action="practice">专项练习 · 12 题</button>' : ''}
         <button type="button" class="btn${missed.size ? '' : ' primary'}" data-wago-action="next-group">${group + 1 < groups.length ? '下一组 10 词' : '回到第 1 组'}</button>
         <button type="button" class="btn" data-wago-action="back">返回本组词表</button>
       </div>`;
@@ -278,10 +320,13 @@ export function mountWago(root, signal) {
         selectGroup(Number(button.dataset.group));
         break;
       case 'start':
-        startRound(false);
+        startRound('flash');
+        break;
+      case 'practice':
+        startRound('practice');
         break;
       case 'retry':
-        startRound(true);
+        startRound('retry');
         break;
       case 'answer':
         submitAnswer(button);

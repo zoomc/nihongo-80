@@ -813,7 +813,43 @@ def build_situation_html(scene):
             % (esc(scene["goal"]), esc(scene["tip"]))) + "".join(cards)
 
 
-def build_word_forms_html(days):
+def read_page_practice():
+    path = ROOT / "knowledge/seeds/page-practice.tsv"
+    result = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        key, *items = line.split("\t")
+        if key in result:
+            raise ValueError(f"Repeated page practice key: {key}")
+        questions = [item.split("｜") for item in items]
+        if len(questions) < 2 or questions[0][0] != "读法":
+            raise ValueError(f"Missing reading or usage practice: {key}")
+        result[key] = questions
+    return result
+
+
+def page_practice_html(key, questions):
+    import random
+
+    items = []
+    for number, (kind, prompt, answer, wrong1, wrong2, note) in enumerate(questions, 1):
+        options = [answer, wrong1, wrong2]
+        if len(set(options)) != 3 or not all((kind, prompt, *options, note)):
+            raise ValueError(f"Invalid practice question: {key}-{number}")
+        random.Random(f"{key}-{number}").shuffle(options)
+        buttons = "".join(
+            f'<button class="btn opt" type="button" data-extra-answer="{str(choice == answer).lower()}" '
+            f'lang="ja">{esc(choice)}</button>' for choice in options)
+        items.append(
+            f'<div class="extra-question" data-extra-question><p id="extra-{key}-{number}">'
+            f'<strong>{esc(kind)}</strong> · {esc(prompt)}</p>'
+            f'<div class="extra-options" role="group" aria-labelledby="extra-{key}-{number}">{buttons}</div>'
+            f'<p class="fb" data-extra-feedback role="status" hidden><strong></strong>{esc(note)}</p></div>')
+    return '<div class="extra-practice"><h3>专项单选</h3>' + "".join(items) + '</div>'
+
+
+def build_word_forms_html(days, practice):
     if [day["day"] for day in days] != list(range(1, 6)):
         raise ValueError("Word forms needs five ordered lessons")
     links, sections = [], []
@@ -837,7 +873,8 @@ def build_word_forms_html(days):
         sections.append(
             f'<section class="card" id="forms-{n}"><h2>第 {n} 天 · {esc(day["title"])}</h2>'
             f'<p>{esc(day["goal"])}</p>' + "".join(cards)
-            + '<h3>开口自测</h3><p class="small">看韩语说日语，再点开核对。</p>' + checks + '</section>')
+            + '<h3>开口自测</h3><p class="small">看韩语说日语，再点开核对。</p>'
+            + checks + page_practice_html(f"F{n:02}", practice[f"F{n:02}"]) + '</section>')
     sources = (
         '<section class="card"><h2>参考资料</h2><div class="home-resources">'
         '<a href="https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf">JF《いろどり》语法总表</a>'
@@ -846,12 +883,12 @@ def build_word_forms_html(days):
         '<a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002983687">韩日进行与结果状态对照研究</a>'
         '</div></section>')
     return ('<h1 tabindex="-1">常用词活用与近义辨析</h1>'
-            '<p>每天约 20 分钟。先看韩语说出日语，再朗读、核对假名，最后做三道开口自测。</p>'
+            '<p>先看韩语说出日语，再朗读、核对假名，最后做开口自测和专项单选。</p>'
             '<nav class="form-index" aria-label="五天专题目录">' + "".join(links)
             + '</nav>' + "".join(sections) + sources)
 
 
-def build_terms_html(groups):
+def build_terms_html(groups, practice):
     links = []
     sections = []
     for number, group in enumerate(groups, 1):
@@ -861,8 +898,9 @@ def build_terms_html(groups):
             '<div class="situation-item"><dt lang="ja"><strong>%s</strong>'
             '<div class="kana-line">%s</div></dt><dd><div lang="ko">%s</div><div class="small">%s</div></dd></div>'
             % tuple(map(esc, (ja, kana, ko, zh))) for ja, kana, ko, zh in group["items"])
-        sections.append('<section class="card" id="%s"><h2>%s</h2><dl class="term-list">%s</dl></section>'
-                        % (anchor, esc(group["title"]), terms))
+        key = f"T{number:02}"
+        sections.append('<section class="card" id="%s"><h2>%s</h2><dl class="term-list">%s</dl>%s</section>'
+                        % (anchor, esc(group["title"]), terms, page_practice_html(key, practice[key])))
     return ('<h1 tabindex="-1">软件现场词表</h1><nav class="home-resources" aria-label="技术分类">'
             + "".join(links) + '</nav>' + "".join(sections))
 
@@ -883,7 +921,7 @@ def build_questions_html(questions, start=1, explanations=None):
     return "".join(rows)
 
 
-def day_page(d, grammar_html, questions_html, page_meta, listening_html):
+def day_page(d, grammar_html, questions_html, page_meta, supplementary_html):
     learning, practice = [block["type"] for block in d["blocks"]]
     count = "15 句" if d["day"] > 10 else f"{len(d['new_grammar_ids'])} 条"
     return (('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
@@ -895,16 +933,17 @@ def day_page(d, grammar_html, questions_html, page_meta, listening_html):
             '<h1 class="lesson" tabindex="-1">Day <b>%03d</b> · %s</h1>'
             '<section class="card" id="grammar"><h2>%s <span class="count">%s</span></h2>%s</section>'
             '<section class="card" id="questions"><h2>%s <span class="count">%d 题</span></h2>'
-            '<div class="qscore" id="qscore" role="status" tabindex="-1"></div>%s%s'
+            '<div class="qscore" id="qscore" role="status" tabindex="-1"></div>%s'
             '<div class="q-actions"><button class="btn" id="retryWrong" type="button" disabled>错题重练</button>'
             '<button class="btn" id="showAllQuestions" type="button" hidden>返回全部练习</button></div>'
+            '%s'
             '<div class="foot"><button class="btn primary" id="finish" type="button">完成</button>'
             '<span class="status" id="finishStatus" role="status" aria-live="polite"></span></div>'
             '</section></main></div>'
             '<script type="application/json" id="lessonMeta">%s</script>' + APP_SCRIPTS + '</body></html>')
             % (d["day"], esc(d["theme"]), d["day"], d["day"], esc(d["theme"]),
                learning, count, grammar_html,
-               practice, page_meta["total"], questions_html, listening_html,
+               practice, page_meta["total"], questions_html, supplementary_html,
                json.dumps(page_meta, ensure_ascii=False).replace("<", r"\u003c")))
 
 
@@ -995,6 +1034,7 @@ def main(daily_by_day=None):
     from course_30 import questions, read as read_course_data, situations
 
     scenes = situations()
+    page_practice = read_page_practice()
     cur = json.loads((ROOT / "curriculum/curriculum.json").read_text(encoding="utf-8"))
     vocab = {x["id"]: x for x in read("vocabulary.jsonl")}
     grammar = {x["id"]: x for x in read("grammar.jsonl")}
@@ -1089,8 +1129,9 @@ def main(daily_by_day=None):
                         for gid in d["new_grammar_ids"]}
         scene = scenes.get(n)
         content = build_situation_html(scene) if scene else build_grammar_html(d, grammar, reader)
+        practice_key = f"D{n:02}"
         page = day_page(d, content, build_questions_html(lesson_questions, explanations=explanations),
-                        page_meta, "")
+                        page_meta, page_practice_html(practice_key, page_practice[practice_key]))
         (OUT / ("day-%03d.html" % n)).write_text(page, encoding="utf-8")
         lesson_revision.update(page.encode())
         (DATA / ("day-%03d.json" % n)).write_text(json.dumps({
@@ -1230,11 +1271,12 @@ def main(daily_by_day=None):
         '<a href="resources.html">返回官方资源</a>' + library + '</div>'
         '<script src="assets/app.js"></script></html>', encoding="utf-8")
 
-    terms_body = build_terms_html(read_course_data("software_terms.json"))
+    terms_body = build_terms_html(read_course_data("software_terms.json"), page_practice)
     (OUT / "software-terms.html").write_text(app_page("软件现场词表", terms_body), encoding="utf-8")
-    forms_body = build_word_forms_html(read_course_data("word_forms.json"))
+    forms_body = build_word_forms_html(read_course_data("word_forms.json"), page_practice)
     (OUT / "word-forms.html").write_text(app_page("常用词活用与近义辨析", forms_body), encoding="utf-8")
-    wago_body = build_wago_html(wago_words, read_course_data("wago-lexicon.json"))
+    wago_practice = (ROOT / "knowledge/seeds/wago-practice.tsv").read_text(encoding="utf-8")
+    wago_body = build_wago_html(wago_words, read_course_data("wago-lexicon.json"), wago_practice)
     (OUT / "wago.html").write_text(app_page("和语高强度速背", wago_body), encoding="utf-8")
     worker = (ROOT / "scripts/course_sw.js").read_text(encoding="utf-8")
     revision = hashlib.sha256((CSS + JS + study_ui.CSS + study_ui.JS + schedule_js

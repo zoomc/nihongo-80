@@ -59,6 +59,28 @@
     if (day) NHCourse.open(day);
     home(root, signal);
     window.mountLesson(root, day, window.__PAGE__ || {}, signal);
+    root.addEventListener('click', event => {
+      const choice = event.target.closest('button[data-extra-answer]');
+      if (!choice || choice.getAttribute('aria-disabled') === 'true') return;
+      const question = choice.closest('[data-extra-question]');
+      const feedback = question.querySelector('[data-extra-feedback]');
+      const correct = choice.dataset.extraAnswer === 'true';
+      const answer = question.querySelector('[data-extra-answer="true"]');
+      for (const option of question.querySelectorAll('button[data-extra-answer]')) {
+        option.setAttribute('aria-disabled', 'true');
+        if (option.dataset.extraAnswer === 'true') option.classList.add('correct');
+      }
+      if (!correct) choice.classList.add('wrong');
+      feedback.querySelector('strong').textContent = correct ? '答对了。' : '正确选项是 ';
+      if (!correct) {
+        const solution = document.createElement('span');
+        solution.lang = 'ja';
+        solution.textContent = answer.textContent;
+        feedback.querySelector('strong').append(solution, '。');
+      }
+      feedback.classList.add(correct ? 'ok' : 'bad');
+      feedback.hidden = false;
+    }, {signal});
     const wago = root.querySelector('[data-wago]');
     if (wago) {
       wagoScript ||= import('/assets/wago.js').catch(error => { wagoScript = null; throw error; });

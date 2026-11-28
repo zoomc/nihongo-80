@@ -88,6 +88,12 @@ body:has([data-wago]) .account-panel{display:none}
 .wago-meta{margin:14px 0 0}
 .wago-actions{align-items:stretch;margin-top:14px}
 .wago-actions .primary{flex:1 1 230px;font-weight:700}
+.extra-practice{margin-top:24px;border-top:1px solid var(--line)}
+.extra-question{margin:14px 0 18px}
+.extra-question p{margin:7px 0}
+.extra-options{display:grid;gap:6px}
+.extra-options .opt{width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.extra-options .opt[aria-disabled="true"]{cursor:default}
 .wago-instruction{margin:12px 0 2px;color:var(--muted);font-size:14px}
 .wago-prompt,.wago-sentence{margin:0 0 18px;min-height:50px}
 .wago-kana{font-size:clamp(30px,8vw,44px);line-height:1.12}

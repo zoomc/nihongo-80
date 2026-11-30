@@ -305,9 +305,13 @@ function showAll(btn){
 var QUESTIONS=$$('.q'), RESULTS={}, RATINGS={}, RETRY=null, STARTED=Date.now();
 var TRANSCRIPT=$('#listenTranscript'), SEEN_TRANSCRIPT=false;
 if(TRANSCRIPT)TRANSCRIPT.addEventListener('toggle',function(){if(TRANSCRIPT.open)SEEN_TRANSCRIPT=true});
-function saveLocal(){try{localStorage.setItem(STORE+'state.'+DAY,JSON.stringify({
- results:RESULTS,ratings:RATINGS,retry:RETRY}))}catch(e){}}
+function saveLocal(){
+ var state={results:RESULTS,ratings:RATINGS,retry:RETRY};
+ try{localStorage.setItem(STORE+'state.'+DAY,JSON.stringify(state))}catch(e){}
+ window.NHLearning?.lesson(DAY,state);
+}
 function restore(){
+ RESULTS={};RATINGS={};RETRY=null;
  try{
   var saved=JSON.parse(localStorage.getItem(STORE+'state.'+DAY)||'null');
   if(saved){
@@ -425,14 +429,20 @@ mountFab();
 restore();
 function updateReviewLink(){
  var link=$('#dueReviewLink');
- if(!link||!window.NHReview)return;
+ if(!window.NHReview)return;
  try{
   NHReview.lesson(DAY,RESULTS);
+  if(!link)return;
   var count=NHReview.due().length;
   link.textContent=count?'到期复习（'+count+'）':'到期复习';
- }catch(e){link.textContent='浏览器无法保存复习排期'}
+ }catch(e){if(link)link.textContent='浏览器无法保存复习排期'}
 }
 updateReviewLink();
+on(window,'nh80-learning-change',function(event){
+ if(event.detail.type==='remote'&&event.detail.keys.some(function(key){return key.startsWith('lesson:'+DAY+':')})){
+  restore();updateReviewLink();
+ }
+});
 var f=$('#finish');
 function finishLinks(){
  var status=$('#finishStatus');
@@ -842,11 +852,13 @@ def page_practice_html(key, questions):
             f'<button class="btn opt" type="button" data-extra-answer="{str(choice == answer).lower()}" '
             f'lang="ja">{esc(choice)}</button>' for choice in options)
         items.append(
-            f'<div class="extra-question" data-extra-question><p id="extra-{key}-{number}">'
+            f'<div class="extra-question" data-extra-question="{key}:{number}"><p id="extra-{key}-{number}">'
             f'<strong>{esc(kind)}</strong> · {esc(prompt)}</p>'
             f'<div class="extra-options" role="group" aria-labelledby="extra-{key}-{number}">{buttons}</div>'
             f'<p class="fb" data-extra-feedback role="status" hidden><strong></strong>{esc(note)}</p></div>')
-    return '<div class="extra-practice"><h3>专项单选</h3>' + "".join(items) + '</div>'
+    return ('<div class="extra-practice"><div class="extra-practice-head"><h3>专项单选</h3>'
+            '<button type="button" class="btn" data-extra-reset hidden>重练本节</button></div>'
+            + "".join(items) + '</div>')
 
 
 def build_word_forms_html(days, practice):
@@ -977,20 +989,20 @@ APP_NAV = (
     '<div id="appStatus" class="app-status" role="status"></div>'
     '<details class="account-panel"><summary>多端同步</summary>'
     '<p id="accountStatus" role="status">正在检查同步状态…</p>'
-    '<p class="account-hint">同一个账号在手机和电脑上自动同步完成日与续课位置。'
+    '<p class="account-hint">在手机和电脑用同一把同步密钥，作答、错题、复习和续学位置会自动同步。'
     '新设备打开一次同步链接就绑定，之后不用再设置。</p>'
+    '<button class="btn" type="button" id="accountCopyKey" hidden>复制同步密钥</button>'
     '<button class="btn" type="button" id="accountCopyLink" hidden>复制同步链接</button>'
-    '<details class="account-manual"><summary>手动登录 / 换账号</summary>'
-    '<form id="accountLogin"><label for="loginCode">登录码</label>'
+    '<form id="accountLogin"><label for="loginCode">同步密钥</label>'
     '<input id="loginCode" name="loginCode" type="password" required minlength="64" maxlength="64" autocomplete="off">'
-    '<button class="btn" type="submit">登录</button></form>'
-    '<button class="btn" type="button" id="accountCreate">创建同步账号</button>'
-    '<textarea id="accountCopy" rows="3" readonly hidden aria-label="新登录码"></textarea>'
+    '<button class="btn" type="submit">绑定设备</button></form>'
+    '<button class="btn" type="button" id="accountCreate">生成同步密钥</button>'
+    '<textarea id="accountCopy" rows="3" readonly hidden aria-label="同步密钥或链接"></textarea>'
     '<button class="btn" type="button" id="accountLogout" hidden>退出登录</button>'
-    '</details></details>'
+    '</details>'
 )
 APP_SCRIPTS = ''.join('<script defer src="/assets/%s.js"></script>' % name for name in
-                      ('course_progress', 'review_schedule', 'app', 'course_sync', 'course_version', 'course_app'))
+                      ('course_progress', 'learning_sync', 'review_schedule', 'app', 'course_sync', 'course_version', 'course_app'))
 
 
 def app_page(title, body):
@@ -1065,7 +1077,7 @@ def main(daily_by_day=None):
     app_css = (ROOT / "scripts/course_app.css").read_text(encoding="utf-8")
     (OUT / "assets/app.css").write_text(CSS + study_ui.CSS + app_css, encoding="utf-8")
     app_sources = {}
-    for name in ("course_app", "course_progress", "course_sync", "course_version", "wago"):
+    for name in ("course_app", "course_progress", "learning_sync", "course_sync", "course_version", "wago"):
         source = (ROOT / ("scripts/" + name + ".js")).read_text(encoding="utf-8")
         app_sources[name] = source
         (OUT / ("assets/" + name + ".js")).write_text(source, encoding="utf-8")
@@ -1181,13 +1193,9 @@ def main(daily_by_day=None):
               '<a href="resources.html">官方学习资源</a><a href="n2.html">JLPT 样题</a><a href="listening.html">真人听力</a>'
               '<a href="library.html">听读资料</a></nav></section>')
     home = ('<h1 tabindex="-1">Nihongo 30</h1><p class="small">10 天韩日语法速查 · 20 天生活与软件现场 · 300 个骨架句</p>'
-            + links + '<details class="progress-transfer"><summary>安装与迁移进度</summary>'
+            + links + '<details class="progress-transfer"><summary>安装到主屏幕</summary>'
             '<p>iPhone 在 Safari 分享菜单中选择「添加到主屏幕」，开启「作为网页 App 打开」。'
-            '如安装后进度未带过来，可把原设备这里的进度码复制到新应用再导入。</p>'
-            '<form id="progressImport"><label for="courseCode">进度码</label>'
-            '<input id="courseCode" name="code" type="text" spellcheck="false" autocapitalize="off" autocomplete="off">'
-            '<button class="btn" type="submit">导入</button></form>'
-            '<p id="progressStatus" role="status"></p></details>')
+            '安装后，在新应用中用同一把同步密钥绑定即可。</p></details>')
     (OUT / "index.html").write_text(app_page("Nihongo 30", home), encoding="utf-8")
 
     rdata = resource_sources()

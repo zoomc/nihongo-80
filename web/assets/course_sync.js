@@ -25,6 +25,7 @@
   let changed = false;
   let switching = false;
   let authFailedAt = 0;
+  let syncTimer;
   let linkCode = takeLinkCode() || read(pendingKey) || '';
   if (linkCode) write(pendingKey, linkCode);
 
@@ -33,6 +34,7 @@
   const logout = document.getElementById('accountLogout');
   const create = document.getElementById('accountCreate');
   const copy = document.getElementById('accountCopy');
+  const copyKey = document.getElementById('accountCopyKey');
   const copyLink = document.getElementById('accountCopyLink');
 
   async function call(action, body) {
@@ -52,6 +54,7 @@
     if (logout) logout.hidden = !session;
     if (create) create.hidden = session || Boolean(owner);
     if (form) form.hidden = session;
+    if (copyKey) copyKey.hidden = !(session && code);
     if (copyLink) copyLink.hidden = !(session && code);
   }
 
@@ -92,6 +95,7 @@
           const merged = upload ? await call('state30', {...state, account:owner}) : remote;
           if (merged.account !== owner) throw Error('different_account');
           NHCourse.applyCloud(merged);
+          await window.NHLearning.exchange(call, owner);
           display('已绑定 · 进度已同步');
           return;
         } catch (error) {
@@ -131,7 +135,7 @@
       if (form) form.reset();
       display('已绑定 · 正在同步…');
     } catch (error) {
-      const messages = {'401':'登录码无效。', '429':'创建次数已达上限，请明天再试。',
+      const messages = {'401':'同步密钥无效。', '429':'创建次数已达上限，请明天再试。',
         different_account:'此浏览器的学习记录属于另一个同步账号。请用原同步链接，或在独立浏览器中绑定。'};
       display(messages[error.message] || '暂时无法登录，请重试。');
     } finally {
@@ -176,17 +180,19 @@
   });
   if (create) create.onclick = () => login([...crypto.getRandomValues(new Uint8Array(32))]
     .map(byte => byte.toString(16).padStart(2, '0')).join(''), true);
-  if (copyLink) copyLink.onclick = async () => {
+  async function copyCredential(asLink) {
     if (!code) return;
-    const url = location.origin + '/#s=' + code;
+    const value = asLink ? location.origin + '/#s=' + code : code;
     try {
-      await navigator.clipboard.writeText(url);
-      display('已复制同步链接 · 在另一台设备打开一次即可');
+      await navigator.clipboard.writeText(value);
+      display(asLink ? '已复制同步链接 · 在另一台设备打开一次即可' : '已复制同步密钥');
     } catch {
-      if (copy) { copy.hidden = false; copy.value = url; copy.select(); }
-      display('请手动复制下面这段链接');
+      if (copy) { copy.hidden = false; copy.value = value; copy.select(); }
+      display(asLink ? '请手动复制下面的链接' : '请手动复制下面的密钥');
     }
-  };
+  }
+  if (copyLink) copyLink.onclick = () => copyCredential(true);
+  if (copyKey) copyKey.onclick = () => copyCredential(false);
   if (logout) logout.onclick = async () => {
     if (switching) return;
     switching = true;
@@ -207,10 +213,15 @@
   display(owner && !code ? '已退出 · 进度只保存在此设备' : '进度保存在此设备');
   window.NHSync = {start};
   window.addEventListener('hashchange', start);
-  window.addEventListener('nh80-course-change', () => {
+  function queueSync() {
     if (!session) return;
     changed = true;
-    sync();
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(sync, 600);
+  }
+  window.addEventListener('nh80-course-change', queueSync);
+  window.addEventListener('nh80-learning-change', event => {
+    if (event.detail.type === 'local') queueSync();
   });
   window.addEventListener('online', start);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });

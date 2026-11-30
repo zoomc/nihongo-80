@@ -1,6 +1,6 @@
 const C = 'nh80-v21-__REVISION__';
 const shell = ['/index.html', '/assets/app.css', '/assets/course_progress.js',
-  '/assets/review_schedule.js', '/assets/app.js', '/assets/study.js',
+  '/assets/learning_sync.js', '/assets/review_schedule.js', '/assets/app.js', '/assets/study.js',
   '/assets/course_sync.js', '/assets/course_version.js', '/assets/course_app.js', '/assets/wago.js', '/wago.html'];
 
 self.addEventListener('install', event => {

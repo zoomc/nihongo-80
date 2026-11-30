@@ -51,44 +51,71 @@ main>h1:focus{outline:none}
 .form-check summary{cursor:pointer;min-height:28px}
 .form-check p{margin:.4rem 0 0}
 
-body:has([data-wago]) .account-panel{display:none}
-.wago{max-width:580px;margin:0 auto}
-.wago h1{font-size:clamp(25px,6vw,32px);line-height:1.25;margin:4px 0 14px}
-.wago h2{margin:0}
+.wago{--wago-ja:#244c57;--wago-note:#456657;max-width:660px;margin:0 auto}
+.wago h1{font-size:clamp(27px,6vw,36px);line-height:1.22;margin:6px 0 16px;text-wrap:balance}
+.wago h2{margin:0;line-height:1.3}
 .wago button{min-height:44px}
-.wago-toolbar,.wago-groups,.wago-prompt,.wago-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.wago-toolbar{justify-content:space-between;margin-bottom:10px}
-.wago-groups button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.wago-directory{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:22px}
+.wago-directory summary{cursor:pointer;min-height:46px;padding:10px 14px;font-weight:700}
+.wago-directory summary span,.wago-directory h3 span{float:right;color:var(--muted);font-size:13px;font-weight:500}
+.wago-directory-nav{display:flex;flex-wrap:wrap;gap:4px 14px;padding:5px 14px 0;font-size:14px}
+.wago-directory-nav a{display:inline-flex;align-items:center;min-height:44px}
+.wago-directory section{padding:0 14px 12px;scroll-margin-top:12px}
+.wago-directory h3{font-size:16px;margin:16px 0 6px}
+.wago-directory ol{padding:0;margin:0;list-style:none;border-top:1px solid var(--line)}
+.wago-directory li{border-bottom:1px solid var(--line)}
+.wago-directory button{width:100%;display:grid;grid-template-columns:29px minmax(0,1fr) auto;align-items:center;gap:7px;text-align:left;
+  padding:7px 4px;color:var(--ink);background:none;border:0;font:inherit;cursor:pointer}
+.wago-directory button[aria-current]{font-weight:700;color:var(--accent)}
+.wago-directory button small,.wago-directory-number{color:var(--muted);font-variant-numeric:tabular-nums}
+.wago-directory-name{overflow-wrap:anywhere}
+.wago-group-intro{margin:0 0 10px}
+.wago-stage{color:var(--accent);font-size:14px;font-weight:700;margin:0 0 5px}
+.wago-topic-line{color:var(--muted);margin:5px 0 12px;font-size:15px}
+.wago-toolbar,.wago-prompt,.wago-actions,.wago-pager{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.wago-toolbar,.wago-pager{justify-content:space-between}
+.wago-toolbar>span{color:var(--muted);font-size:14px}
+.wago-toolbar{margin-bottom:10px}
 .wago-list{padding:0;margin:10px 0;list-style:none;border-block:1px solid var(--line)}
 .wago-list>li+li{border-top:1px solid var(--line)}
-.wago-kana-group{font-size:24px;font-weight:700;padding:6px 8px 0}
+.wago-kana-group{font-size:24px;font-weight:700;padding:8px 10px 0;color:var(--wago-ja)}
 .wago-kana-group~.wago-word{padding-inline-start:12px}
-.wago-groups label{display:flex;align-items:center;gap:8px;width:100%}
-.wago-groups label span{flex:none}
-.wago-groups select{min-width:0;flex:1;min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;
-  color:var(--ink);background:var(--surface);font:inherit}
 .wago-row{display:flex;align-items:center;gap:8px;min-height:48px}
-.wago-flip{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;flex:1;min-width:0;padding:4px 8px;text-align:start;border:0;
-  background:none;color:var(--ink);font:inherit;font-weight:700;font-size:24px;cursor:pointer}
-.wago-flip:has([lang=ko]){font-size:18px}
+.wago-flip{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;flex:1;min-width:0;padding:8px 10px;text-align:start;border:0;
+  background:none;color:var(--ink);font:inherit;font-weight:700;font-size:22px;cursor:pointer;overflow-wrap:anywhere}
+.wago-flip::after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);
+  transform:rotate(45deg);margin-inline-start:auto;align-self:center}
+.wago-flip[aria-expanded=true]::after{transform:rotate(225deg)}
+.wago-flip:has([lang=ko]){font-size:17px}
 .wago-pitch,.wago-meta,.wago-option-secondary{color:var(--muted);font-size:14px}
-.wago-translation{color:var(--muted);font-size:14px;font-weight:400}
+.wago-translation{color:var(--muted);font-size:15px;font-weight:500}
 .wago-audio{flex:none;margin-inline-end:4px;padding-inline:12px}
-.wago-gloss{padding:2px 8px 12px;line-height:1.55}
-.wago-word-heading,.wago-meaning{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
-.wago-word-heading>strong{font-size:22px}
+.wago-gloss{margin:0 4px 8px;padding:9px 11px 13px;line-height:1.6;border-radius:8px;background:var(--surface)}
+.wago-word-heading,.wago-meaning{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px}
+.wago-writing{font-size:clamp(24px,6vw,29px);color:var(--wago-ja)}
+.wago-reading{font-size:17px;color:var(--ink);font-weight:550}
+.wago-verb{font-size:13px;color:var(--muted)}
 .wago-word-heading .wago-audio{margin-inline-start:auto}
+.wago-meaning{margin-top:4px;font-weight:650}
 .wago-forms{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:10px;font-size:14px;text-align:start}
-.wago-forms th,.wago-forms td{width:33.33%;padding:5px 5px 5px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;text-align:start}
+.wago-forms th,.wago-forms td{width:33.33%;padding:7px 5px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;text-align:start}
+.wago-forms th{font-size:13px;color:var(--muted)}
 .wago-forms td[lang=ko]{word-break:keep-all}
-.wago-forms td[lang=ja]{font-weight:650}
+.wago-forms td[lang=ja]{font-weight:650;color:var(--wago-ja)}
 .wago-contrast{margin-top:10px;font-size:14px}
+.wago-contrast>strong,.wago-note{color:var(--wago-note)}
 .wago-contrast ul{padding-inline-start:18px;margin:4px 0 0}
+.wago-contrast li+li{margin-top:4px}
 .wago-gloss p,.wago-feedback p{margin:5px 0 0}
-.wago-meta{margin:14px 0 0}
+.wago-note{font-size:15px}
+.wago-meta{margin:16px 0 0}
 .wago-actions{align-items:stretch;margin-top:14px}
 .wago-actions .primary{flex:1 1 230px;font-weight:700}
+.wago-pager{margin-top:14px}
+.wago-quiz-progress{width:100%;height:6px;accent-color:var(--accent);display:block}
+@media(prefers-color-scheme:dark){.wago{--wago-ja:#a4ccd4;--wago-note:#abc5ad}}
 .extra-practice{margin-top:24px;border-top:1px solid var(--line)}
+.extra-practice-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .extra-question{margin:14px 0 18px}
 .extra-question p{margin:7px 0}
 .extra-options{display:grid;gap:6px}

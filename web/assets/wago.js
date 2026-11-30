@@ -1,8 +1,6 @@
-const GROUP_SIZE = 10;
-const MISSED_KEY = 'nh80.wago.missed.v1';
-const DIRECTION_KEY = 'nh80.wago.direction';
-const GROUP_KEY = 'nh80.wago.group';
-const TIERS = [['核心破冰', 0, 30], ['生活工作', 30, 90], ['N2 突破', 90, 150]];
+const GROUP_SIZE = 30;
+const TOPIC_SIZE = 10;
+const TIERS = [['核心破冰', 0, 10], ['生活工作', 10, 30], ['N2 突破', 30, 50]];
 const HTML_ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHTML = value => value.replace(/[&<>"']/g, char => HTML_ENTITIES[char]);
 
@@ -48,12 +46,12 @@ function listRow(word, direction, shared) {
       ${cue}
     </button>${direction === 'kana' ? audioButton(word) : ''}</div>
     <div class="wago-gloss" id="${id}" hidden>
-      <div class="wago-word-heading"><strong lang="ja">${escapeHTML(word.kanji)}</strong>
-        ${word.kanji !== word.kana ? `<span lang="ja">${escapeHTML(word.kana)}</span>` : ''}${pitch}
-        ${word.verb ? `<span class="wago-translation">${escapeHTML(word.verb)}</span>` : ''}
+      <div class="wago-word-heading"><strong class="wago-writing" lang="ja">${escapeHTML(word.kanji)}</strong>
+        ${word.kanji !== word.kana ? `<span class="wago-reading" lang="ja">${escapeHTML(word.kana)}</span>` : ''}${pitch}
+        ${word.verb ? `<span class="wago-verb">${escapeHTML(word.verb)}</span>` : ''}
         ${direction === 'meaning' ? audioButton(word) : ''}</div>
       ${direction === 'kana' ? `<div class="wago-meaning">${meaning}</div>` : ''}
-      ${word.hook ? `<p>${escapeHTML(word.hook)}</p>` : ''}
+      ${word.hook ? `<p class="wago-note">${escapeHTML(word.hook)}</p>` : ''}
       ${formsTable(word.forms)}${contrastsList(word.contrasts)}
     </div></div>`;
 }
@@ -84,125 +82,127 @@ function optionLabel(word, context) {
 export function mountWago(root, signal) {
   const {words, topics, readings, practice} = JSON.parse(root.querySelector('[data-wago-data]').textContent);
   const byId = new Map(words.map(word => [word.id, word]));
-  const groups = Array.from({length: words.length / GROUP_SIZE}, (_, index) =>
-    words.slice(index * GROUP_SIZE, (index + 1) * GROUP_SIZE));
+  const groups = Array.from({length: words.length / GROUP_SIZE}, (_, i) => words.slice(i * GROUP_SIZE, (i + 1) * GROUP_SIZE));
+  const themes = groups.map((_, i) => topics.slice(i * 3, i * 3 + 3));
+  const practiceById = new Map(practice.flat().map(question => [question.id, question]));
+  const storage = window.NHLearning;
   const view = root.querySelector('[data-wago-view]');
-  const practiceById = new Map((practice || []).flat().map(question => [question.id, question]));
-  const missed = new Set();
-  try {
-    for (const id of JSON.parse(localStorage.getItem(MISSED_KEY) || '[]')) {
-      if (byId.has(id) || practiceById.has(id)
-        || (readings && typeof id === 'string' && id.endsWith(':read') && byId.has(id.slice(0, -5)))) {
-        missed.add(id);
-      }
-    }
-  } catch {}
-
-  let group = 0;
-  let direction = 'meaning';
-  try {
-    const saved = Number(localStorage.getItem(GROUP_KEY));
-    if (Number.isInteger(saved) && groups[saved]) group = saved;
-    if (localStorage.getItem(DIRECTION_KEY) === 'kana') direction = 'kana';
-  } catch {}
+  const storedGroup = () => groups[storage.get('wago:group')] ? storage.get('wago:group') : 0;
+  const savedRound = () => storage.get('wago:round:' + group);
+  const done = i => Number(storage.get('wago:done:' + i)) || 0;
+  const missed = () => storage.entries('wago:miss:').filter(([id, wrong]) => wrong === true && question(id)).map(([id]) => id);
+  let group = storedGroup();
+  let direction = storage.get('wago:direction') === 'kana' ? 'kana' : 'meaning';
+  let interacted = false;
   let round = null;
   let advanceTimer;
   let answered = false;
 
   function focusHeading() {
     window.scrollTo(0, 0);
-    view.querySelector('h2').focus({preventScroll: true});
+    view.querySelector('h2')?.focus({preventScroll: true});
   }
 
-  function saveMissed() {
-    try { localStorage.setItem(MISSED_KEY, JSON.stringify([...missed])); } catch {}
+  function directory() {
+    return `<details class="wago-directory" data-wago-directory><summary>1500 词目录 <span>50 组</span></summary>
+      <nav class="wago-directory-nav" aria-label="目录阶段跳转">
+        ${TIERS.map(([name, first]) => `<a href="#wago-stage-${first}">${name}</a>`).join('')}
+      </nav>
+      ${TIERS.map(([name, first, end]) => `<section id="wago-stage-${first}"><h3>${name}<span>${(end - first) * GROUP_SIZE} 词</span></h3>
+        <ol start="${first + 1}">${themes.slice(first, end).map((names, offset) => {
+          const index = first + offset;
+          return `<li><button type="button" data-wago-action="group" data-group="${index}" ${index === group ? 'aria-current="true"' : ''}>
+            <span class="wago-directory-number">${String(index + 1).padStart(2, '0')}</span>
+            <span class="wago-directory-name">${names.map(escapeHTML).join(' · ')}</span>
+            ${done(index) ? '<small>已练</small>' : ''}</button></li>`;
+        }).join('')}</ol></section>`).join('')}</details>`;
   }
 
-  function retryButton(primary = false) {
-    return missed.size ? `<button type="button" class="btn${primary ? ' primary' : ''}" data-wago-action="retry">错题重刷 · ${missed.size} 题</button>` : '';
+  function retryButton() {
+    const count = missed().length;
+    return count ? `<button type="button" class="btn" data-wago-action="retry">错题重练 · ${count} 题</button>` : '';
   }
 
   function renderList(focus = false) {
     round = null;
     clearTimeout(advanceTimer);
-    const [tier, start, end] = TIERS.find(([, first, last]) => group >= first && group < last);
-    view.innerHTML = `
-      <div class="wago-toolbar">
-        <h2 tabindex="-1">10 词速刷</h2>
-        <button type="button" class="btn" data-wago-action="direction">${direction === 'meaning' ? '切到假名提示' : '切到韩中提示'}</button>
-      </div>
-      <div class="wago-groups">
-        <label><span>${tier}</span> <select data-wago-group aria-label="选择词组">
-          ${topics.slice(start, end).map((topic, index) => `<option value="${start + index}"${start + index === group ? ' selected' : ''}>第 ${index + 1} 组 · ${escapeHTML(topic)}</option>`).join('')}
-        </select></label>
-        ${TIERS.filter(([, first]) => first < groups.length && first !== start).map(([name, first]) =>
-          `<button type="button" class="btn" data-wago-action="group" data-group="${first}">${name}</button>`).join('')}
+    const [tier] = TIERS.find(([, first, end]) => group >= first && group < end);
+    const saved = savedRound();
+    const pending = saved?.ids && saved.index < saved.ids.length;
+    view.innerHTML = `${directory()}
+      <div class="wago-group-intro">
+        <p class="wago-stage">${tier} · 第 ${group + 1} / ${groups.length} 组</p>
+        <h2 tabindex="-1">${escapeHTML(themes[group][0])}</h2>
+        <p class="wago-topic-line">${themes[group].slice(1).map(escapeHTML).join(' · ')}</p>
+        <div class="wago-toolbar">
+          <span>第 ${group * GROUP_SIZE + 1}–${(group + 1) * GROUP_SIZE} 词</span>
+          <button type="button" class="btn" data-wago-action="direction">${direction === 'meaning' ? '切到假名提示' : '切到韩中提示'}</button>
+        </div>
       </div>
       <ul class="wago-list">${listItems(groups[group], direction)}</ul>
       <div class="wago-actions">
-        <button type="button" class="btn primary" data-wago-action="start">开始本组 10 题闪电测验</button>
-        ${practice ? '<button type="button" class="btn" data-wago-action="practice">专项练习 · 12 题</button>' : ''}
+        <button type="button" class="btn primary" data-wago-action="start">${pending ? `继续练习 · ${saved.index + 1} / ${saved.ids.length}` : '开始练习 · 36 题'}</button>
         ${retryButton()}
       </div>
-      <p class="wago-meta">东京式音调：数字标出哪一拍后下降，⓪ 是平板型。设备发音随语音而异。
-        <a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/">查 OJAD 音调与录音</a></p>`;
+      <nav class="wago-pager" aria-label="相邻词组">
+        <button type="button" class="btn" data-wago-action="group" data-group="${group - 1}" ${group === 0 ? 'disabled' : ''}>上一组</button>
+        <button type="button" class="btn" data-wago-action="group" data-group="${group + 1}" ${group === groups.length - 1 ? 'disabled' : ''}>下一组</button>
+      </nav>
+      <p class="wago-meta">数字标出东京式音调在哪一拍后下降，⓪ 为平板型。
+        <a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/">查音调与录音</a></p>`;
     if (focus) focusHeading();
   }
 
-  function setExpanded(button, expanded) {
-    button.setAttribute('aria-expanded', String(expanded));
-    button.closest('.wago-word').querySelector('.wago-gloss').hidden = !expanded;
-  }
-
   function selectGroup(index) {
-    if (!groups[index] || index === group) return;
+    if (!groups[index]) return;
+    if (/^#wago-stage-/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
     group = index;
-    try { localStorage.setItem(GROUP_KEY, String(group)); } catch {}
+    storage.put('wago:group', group);
     renderList(true);
   }
 
   function textOptions(choices) {
-    return choices.map((text, slot) => ({text, id: `form-${slot}`, correct: slot === 0}));
+    return choices.map((text, i) => ({text, id: `form-${i}`, correct: i === 0}));
   }
 
-  function flashQuestion(word) {
-    const index = Number(word.id.slice(1)) - 1;
-    const options = word.quiz_choices
-      ? textOptions(word.quiz_choices)
-      : [word, ...word.distractors.map(id => byId.get(id))]
-        .map(option => ({...option, correct: option.id === word.id}));
+  function question(id) {
+    const authored = practiceById.get(id);
+    if (authored) return {...authored, word: byId.get(authored.word), options: textOptions(authored.choices)};
+    const reading = id.endsWith(':read');
+    const word = byId.get(reading ? id.slice(0, -5) : id);
+    if (!word) return null;
+    if (reading) return {id, word, kind: 'read', options: textOptions([word.kana, ...readings[word.kana]])};
+    const index = (Number(word.id.slice(1)) - 1) % TOPIC_SIZE;
     return {
-      id: word.id,
-      word,
-      prompt: word.quiz_sentence,
-      note: word.quiz_note,
-      kind: word.quiz_sentence ? 'context' : [3, 7].includes(index % GROUP_SIZE) ? 'listen' : 'meaning',
-      options,
+      id, word, prompt: word.quiz_sentence, note: word.quiz_note,
+      kind: word.quiz_sentence ? 'context' : [3, 7].includes(index) ? 'listen' : 'meaning',
+      options: word.quiz_choices ? textOptions(word.quiz_choices) : [word, ...word.distractors.map(key => byId.get(key))]
+        .map(option => ({...option, correct: option.id === word.id})),
     };
   }
 
-  function readingQuestion(word) {
-    return {id: `${word.id}:read`, word, kind: 'read',
-      options: textOptions([word.kana, ...readings[word.kana]])};
+  function saveRound(index = round.index) {
+    if (round.retry) return;
+    storage.put('wago:round:' + group, {
+      ids: round.questions.map(q => q.id), index, correct: round.correct, wrong: round.wrong,
+    });
   }
 
-  function authoredQuestion(question) {
-    return {...question, word: byId.get(question.word), options: textOptions(question.choices)};
-  }
-
-  function retryQuestion(id) {
-    if (byId.has(id)) return flashQuestion(byId.get(id));
-    if (practiceById.has(id)) return authoredQuestion(practiceById.get(id));
-    return readingQuestion(byId.get(id.slice(0, -5)));
-  }
-
-  function startRound(mode) {
-    const questions = mode === 'retry' ? [...missed].map(retryQuestion)
-      : mode === 'practice' ? [...groups[group].map(readingQuestion), ...practice[group].map(authoredQuestion)]
-      : groups[group].map(flashQuestion);
-    if (!questions.length) return;
-    for (const question of questions) question.options = shuffle(question.options);
-    round = {questions: shuffle(questions), index: 0, correct: 0, mode};
+  function start(retry = false) {
+    const saved = retry ? null : savedRound();
+    const wordQuestions = groups[group].map((word, index) => (index + done(group)) % 2 ? word.id : word.id + ':read');
+    const groupQuestions = practice.slice(group * 3, group * 3 + 3).flat().map(q => q.id);
+    let ids = retry ? missed() : shuffle([...wordQuestions, ...groupQuestions]);
+    const resume = Array.isArray(saved?.ids) && saved.ids.length === ids.length &&
+      Number.isInteger(saved.index) && saved.index >= 0 && saved.index < ids.length &&
+      saved.ids.every(id => typeof id === 'string' && question(id));
+    if (resume) ids = saved.ids;
+    if (!ids.length) return;
+    const questions = ids.map(question);
+    for (const q of questions) q.options = shuffle(q.options);
+    round = {questions, retry, index: resume ? saved.index : 0,
+      correct: resume ? saved.correct : 0, wrong: resume ? saved.wrong : null};
+    saveRound();
     renderQuestion();
   }
 
@@ -214,40 +214,41 @@ export function mountWago(root, signal) {
       context: '选出最合适的词', listen: '听发音，选中韩释义', meaning: '看假名，选中韩释义',
       read: '选出这个词的读法', grammar: '选出正确的活用或接续', related: '选出符合语境的表达',
     }[kind];
-    const title = {retry: '错题重刷', practice: '专项练习', flash: '闪电测验'}[round.mode];
     const prompt = sentence
-      ? `<p class="wago-sentence"${kind === 'context' ? ' lang="ja"' : ''}>${escapeHTML(sentence)}</p>`
+      ? `<p class="wago-sentence" ${kind === 'context' ? 'lang="ja"' : ''}>${escapeHTML(sentence)}</p>`
       : kind === 'read'
         ? `<div class="wago-prompt">
             ${word.kanji !== word.kana ? `<strong class="wago-kana" lang="ja">${escapeHTML(word.kanji)}</strong>` : ''}
             <span lang="ko">${escapeHTML(word.ko)}</span><span class="wago-translation">${escapeHTML(word.zh)}</span>
           </div>`
-      : `<div class="wago-prompt">
-          <strong lang="ja" class="wago-kana" data-wago-kana${listening ? ' hidden' : ''}>${escapeHTML(word.kana)}</strong>
+        : `<div class="wago-prompt">
+          <strong lang="ja" class="wago-kana" data-wago-kana ${listening ? 'hidden' : ''}>${escapeHTML(word.kana)}</strong>
           ${audioButton(word, listening ? '听发音' : '发音')}
           ${listening ? '<button type="button" class="btn" data-wago-action="show-kana">显示假名</button>' : ''}
         </div>`;
 
-    view.innerHTML = `
-      <div class="wago-toolbar">
-        <h2 tabindex="-1">${title} · ${round.index + 1} / ${round.questions.length}</h2>
-        <button type="button" class="btn" data-wago-action="back">返回词表</button>
-      </div>
-      <p class="wago-instruction">${instruction}</p>${prompt}
-      <div class="wago-options" role="group" aria-label="选项">
-        ${options.map(option => `<button type="button" class="btn wago-option" data-wago-action="answer"
-          data-word="${escapeHTML(option.id)}" data-correct="${option.correct}">${optionLabel(option, kind === 'context')}</button>`).join('')}
-      </div>
-      <div class="wago-feedback" role="status" aria-live="polite"></div>
-      <button type="button" class="btn primary wago-next" data-wago-action="next" hidden>下一题</button>`;
+    view.innerHTML = `<div class="wago-toolbar">
+      <h2 tabindex="-1">${round.retry ? '错题重练' : '本组练习'} · ${round.index + 1} / ${round.questions.length}</h2>
+      <button type="button" class="btn" data-wago-action="back">返回词表</button>
+    </div>
+    <progress class="wago-quiz-progress" max="${round.questions.length}" value="${round.index}" aria-label="本轮答题进度"></progress>
+    <p class="wago-instruction">${instruction}</p>${prompt}
+    <div class="wago-options" role="group" aria-label="选项">
+      ${options.map(option => `<button type="button" class="btn wago-option" data-wago-action="answer"
+        data-word="${escapeHTML(option.id)}" data-correct="${option.correct}">${optionLabel(option, kind === 'context')}</button>`).join('')}
+    </div>
+    <div class="wago-feedback" role="status" aria-live="polite"></div>
+    <button type="button" class="btn primary wago-next" data-wago-action="next" hidden>下一题</button>`;
+    if (round.wrong) {
+      const previous = [...view.querySelectorAll('.wago-option')].find(button => button.dataset.word === round.wrong);
+      if (previous) showAnswer(previous, false);
+    }
     focusHeading();
   }
 
-  function submitAnswer(button) {
-    if (answered) return;
+  function showAnswer(button, correct) {
     answered = true;
-    const {id, word, kind, note} = round.questions[round.index];
-    const correct = button.dataset.correct === 'true';
+    const {word, kind, note} = round.questions[round.index];
     for (const option of view.querySelectorAll('.wago-option')) {
       option.setAttribute('aria-disabled', 'true');
       if (option.dataset.correct === 'true') {
@@ -255,92 +256,98 @@ export function mountWago(root, signal) {
         option.insertAdjacentHTML('beforeend', '<span class="wago-answer-state">正确</span>');
       }
     }
-    if (correct) {
-      round.correct += 1;
-      missed.delete(id);
-      advanceTimer = setTimeout(nextQuestion, 400);
-    } else {
-      missed.add(id);
-      button.classList.add('is-wrong');
-      button.insertAdjacentHTML('beforeend', '<span class="wago-answer-state">选错</span>');
-      view.querySelector('.wago-feedback').innerHTML = `
-        <strong lang="ja">${escapeHTML(word.kanji)}</strong> <span lang="ja">${escapeHTML(word.kana)}</span>
-        ${kind === 'read' ? audioButton(word) : ''}
-        <p>${escapeHTML(note || word.hook || `${word.ko} · ${word.zh}`)}</p>`;
-      const next = view.querySelector('.wago-next');
-      if (round.index + 1 === round.questions.length) next.textContent = '查看结果';
-      next.hidden = false;
-    }
-    saveMissed();
+    if (correct) return;
+    button.classList.add('is-wrong');
+    button.insertAdjacentHTML('beforeend', '<span class="wago-answer-state">选错</span>');
+    view.querySelector('.wago-feedback').innerHTML = `
+      <strong lang="ja">${escapeHTML(word.kanji)}</strong> <span lang="ja">${escapeHTML(word.kana)}</span>
+      ${kind === 'read' ? audioButton(word) : ''}
+      <p>${escapeHTML(note || word.hook || `${word.ko} · ${word.zh}`)}</p>`;
+    const next = view.querySelector('.wago-next');
+    if (round.index + 1 === round.questions.length) next.textContent = '查看结果';
+    next.hidden = false;
   }
 
-  function nextQuestion() {
-    round.index += 1;
+  function submit(button) {
+    if (answered) return;
+    const {id} = round.questions[round.index];
+    const correct = button.dataset.correct === 'true';
+    storage.put('wago:miss:' + id, !correct);
+    showAnswer(button, correct);
+    if (correct) {
+      round.correct++;
+      if (round.index + 1 < round.questions.length) saveRound(round.index + 1);
+      else finishPractice();
+      advanceTimer = setTimeout(next, 400);
+    } else {
+      round.wrong = button.dataset.word;
+      saveRound();
+    }
+  }
+
+  function finishPractice() {
+    if (round.retry || round.finished) return;
+    round.finished = true;
+    storage.put('wago:done:' + group, done(group) + 1);
+    storage.put('wago:round:' + group, null);
+  }
+
+  function next() {
+    round.index++;
+    round.wrong = null;
     if (round.index < round.questions.length) {
+      saveRound();
       renderQuestion();
       return;
     }
-    view.innerHTML = `
-      <h2 tabindex="-1">${round.mode === 'retry' ? '本轮重刷结束' : '本组完成'}</h2>
+    finishPractice();
+    view.innerHTML = `<h2 tabindex="-1">${round.retry ? '错题重练结束' : '本组练习完成'}</h2>
       <p class="wago-result">答对 ${round.correct} / ${round.questions.length} 题</p>
       <div class="wago-actions">
-        ${retryButton(true)}
-        ${round.mode === 'flash' && practice ? '<button type="button" class="btn" data-wago-action="practice">专项练习 · 12 题</button>' : ''}
-        <button type="button" class="btn${missed.size ? '' : ' primary'}" data-wago-action="next-group">${group + 1 < groups.length ? '下一组 10 词' : '回到第 1 组'}</button>
-        <button type="button" class="btn" data-wago-action="back">返回本组词表</button>
+        ${group + 1 < groups.length ? `<button type="button" class="btn primary" data-wago-action="group" data-group="${group + 1}">下一组</button>` : ''}
+        ${retryButton()}
+        <button type="button" class="btn" data-wago-action="back">返回词表</button>
       </div>`;
     focusHeading();
   }
 
   view.removeAttribute('role');
   renderList();
-  view.addEventListener('change', event => {
-    if (event.target.matches('[data-wago-group]')) selectGroup(Number(event.target.value));
+  window.addEventListener('nh80-learning-change', event => {
+    if (event.detail.type !== 'remote' || interacted || round || !event.detail.keys.some(key => key.startsWith('wago:'))) return;
+    group = storedGroup();
+    direction = storage.get('wago:direction') === 'kana' ? 'kana' : 'meaning';
+    renderList();
   }, {signal});
   view.addEventListener('click', event => {
+    if (event.target.closest('[data-wago-directory] summary')) interacted = true;
     const button = event.target.closest('[data-wago-action]');
     if (!button) return;
+    interacted = true;
     switch (button.dataset.wagoAction) {
-      case 'flip':
-        setExpanded(button, button.getAttribute('aria-expanded') !== 'true');
+      case 'flip': {
+        const wasOpen = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!wasOpen));
+        button.closest('.wago-word').querySelector('.wago-gloss').hidden = wasOpen;
         break;
-      case 'direction': {
+      }
+      case 'direction':
         direction = direction === 'meaning' ? 'kana' : 'meaning';
-        try { localStorage.setItem(DIRECTION_KEY, direction); } catch {}
+        storage.put('wago:direction', direction);
         renderList();
         view.querySelector('[data-wago-action="direction"]').focus();
         break;
-      }
       case 'show-kana':
         view.querySelector('[data-wago-kana]').hidden = false;
         button.hidden = true;
         view.querySelector('.wago-audio').focus({preventScroll: true});
         break;
-      case 'group':
-        selectGroup(Number(button.dataset.group));
-        break;
-      case 'start':
-        startRound('flash');
-        break;
-      case 'practice':
-        startRound('practice');
-        break;
-      case 'retry':
-        startRound('retry');
-        break;
-      case 'answer':
-        submitAnswer(button);
-        break;
-      case 'next':
-        nextQuestion();
-        break;
-      case 'next-group':
-        if (groups.length === 1) renderList(true);
-        else selectGroup((group + 1) % groups.length);
-        break;
-      case 'back':
-        renderList(true);
-        break;
+      case 'group': selectGroup(Number(button.dataset.group)); break;
+      case 'start': start(); break;
+      case 'retry': start(true); break;
+      case 'answer': submit(button); break;
+      case 'next': next(); break;
+      case 'back': renderList(true); break;
     }
   }, {signal});
   signal.addEventListener('abort', () => clearTimeout(advanceTimer), {once: true});

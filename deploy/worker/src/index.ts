@@ -723,6 +723,68 @@ function sessionResponse(account: string, code: string, maxAge = 31536000): Resp
   return response;
 }
 
+const LEARNING_ITEM = /^(?:wago:(?:group|direction|(?:done|round):(?:[0-9]|[1-4][0-9])|miss:(?:W[0-9]{3,4}(?::read)?|[CLN][0-9]{2}:(?:grammar|related)))|lesson:(?:[1-9]|[12][0-9]|30):(?:q:C30-[0-9]{3}-[GS][0-9]{2,4}|retry|ratings)|review:[VGK][0-9]{4}|rating:[VGK][0-9]{4}|replay:[A-Za-z0-9_-]{1,80}|extra:(?:D(?:0[1-9]|[12][0-9]|30)|F0[1-5]|T(?:0[1-9]|1[01])):[1-3])$/;
+
+function validLearningValue(key: string, value: unknown): boolean {
+  if (key === "wago:group") return typeof value === "number" && strictInt(value, 0, 49) !== null;
+  if (key === "wago:direction") return value === "meaning" || value === "kana";
+  if (key.startsWith("wago:miss:")) return typeof value === "boolean";
+  if (key.startsWith("wago:done:")) return typeof value === "number" && strictInt(value, 1, 100000) !== null;
+  if (key.startsWith("extra:")) return value === null || (typeof value === "string" && value.length <= 1000);
+  if (value === null) return key.startsWith("wago:round:") || key.endsWith(":retry");
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const fields = value as Record<string, unknown>;
+  if (key.startsWith("wago:round:")) {
+    return Array.isArray(fields.ids) && fields.ids.length === 36 &&
+      fields.ids.every(id => typeof id === "string" && /^[A-Z][A-Za-z0-9:]{2,14}$/.test(id)) &&
+      strictInt(fields.index, 0, 35) !== null && strictInt(fields.correct, 0, 36) !== null;
+  }
+  if (key.startsWith("review:")) return strictInt(fields.due, 0, 100000) !== null;
+  return true;
+}
+
+async function handleLearningState(request: Request, url: URL, db: D1Database, account: string): Promise<Response> {
+  const fail = (reason: string, status: number) => jsonResponse({ok: false, reason}, status, null);
+  if (!account) return fail("not_logged_in", 401);
+  if (!await db.prepare("SELECT 1 FROM course_accounts WHERE id=?").bind(account).first()) {
+    return fail("not_logged_in", 401);
+  }
+  if (request.method === "GET") {
+    const since = asInt(url.searchParams.get("since"), 0, 0, Number.MAX_SAFE_INTEGER);
+    if (since === null) return fail("bad_cursor", 400);
+    const rows = await db.prepare("SELECT item,stamp,value,revision FROM course_learning WHERE account=? AND revision>? ORDER BY revision")
+      .bind(account, since).all<{item: string; stamp: string; value: string; revision: number}>();
+    return jsonResponse({account, revision: rows.results.at(-1)?.revision ?? since,
+      items: rows.results.map(row => ({key: row.item, stamp: row.stamp, value: JSON.parse(row.value)}))}, 200, null);
+  }
+  if (request.method !== "POST") return fail("method_not_allowed", 405);
+  if (!request.headers.get("content-type")?.startsWith("application/json")) return fail("bad_json", 400);
+  const body = await readJson(request, MAX_BODY_BYTES);
+  if (typeof body === "string") return fail(body, body === "body_too_large" ? 413 : 400);
+  if (body.account !== account) return fail("different_account", 409);
+  if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 32) return fail("bad_items", 400);
+  const keys = new Set<string>();
+  const encoder = new TextEncoder();
+  for (const item of body.items) {
+    if (!item || typeof item.key !== "string" || !LEARNING_ITEM.test(item.key) || keys.has(item.key) ||
+        typeof item.stamp !== "string" || !/^[0-9]{13}-[0-9a-f]{16}$/.test(item.stamp) ||
+        Number(item.stamp.slice(0, 13)) > Date.now() + 300000 || !validLearningValue(item.key, item.value) ||
+        encoder.encode(JSON.stringify(item.value)).length > 12000) {
+      return fail("bad_item", 400);
+    }
+    keys.add(item.key);
+  }
+  await db.batch([
+    db.prepare("UPDATE course_accounts SET learning_revision=learning_revision+1 WHERE id=?").bind(account),
+    db.prepare(`INSERT INTO course_learning(account,item,stamp,value,revision)
+      SELECT a.id, json_extract(j.value,'$.key'), json_extract(j.value,'$.stamp'), j.value -> '$.value', a.learning_revision
+      FROM course_accounts a CROSS JOIN json_each(?1) j WHERE a.id=?2
+      ON CONFLICT(account,item) DO UPDATE SET stamp=excluded.stamp,value=excluded.value,revision=excluded.revision
+      WHERE excluded.stamp>course_learning.stamp`).bind(JSON.stringify(body.items), account)
+  ]);
+  return jsonResponse({account}, 200, null);
+}
+
 async function handleCourseAccount(request: Request, env: Env, url: URL): Promise<Response> {
   const fail = (reason: string, status: number) => jsonResponse({ ok: false, reason }, status, null);
   const origin = request.headers.get("origin");
@@ -735,6 +797,7 @@ async function handleCourseAccount(request: Request, env: Env, url: URL): Promis
   const account = credential ? await sha256Hex("nh80-account:" + credential) : "";
   const action = url.pathname.split("/").pop();
   try {
+    if (action === "learning") return await handleLearningState(request, url, db, account);
     if (request.method === "POST" && action === "logout") return sessionResponse("", "", 0);
     if (request.method === "POST" && action === "login") {
       if (!request.headers.get("content-type")?.startsWith("application/json")) return fail("bad_json", 400);

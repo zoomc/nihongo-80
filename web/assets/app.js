@@ -138,9 +138,13 @@ function showAll(btn){
 var QUESTIONS=$$('.q'), RESULTS={}, RATINGS={}, RETRY=null, STARTED=Date.now();
 var TRANSCRIPT=$('#listenTranscript'), SEEN_TRANSCRIPT=false;
 if(TRANSCRIPT)TRANSCRIPT.addEventListener('toggle',function(){if(TRANSCRIPT.open)SEEN_TRANSCRIPT=true});
-function saveLocal(){try{localStorage.setItem(STORE+'state.'+DAY,JSON.stringify({
- results:RESULTS,ratings:RATINGS,retry:RETRY}))}catch(e){}}
+function saveLocal(){
+ var state={results:RESULTS,ratings:RATINGS,retry:RETRY};
+ try{localStorage.setItem(STORE+'state.'+DAY,JSON.stringify(state))}catch(e){}
+ window.NHLearning?.lesson(DAY,state);
+}
 function restore(){
+ RESULTS={};RATINGS={};RETRY=null;
  try{
   var saved=JSON.parse(localStorage.getItem(STORE+'state.'+DAY)||'null');
   if(saved){
@@ -258,14 +262,20 @@ mountFab();
 restore();
 function updateReviewLink(){
  var link=$('#dueReviewLink');
- if(!link||!window.NHReview)return;
+ if(!window.NHReview)return;
  try{
   NHReview.lesson(DAY,RESULTS);
+  if(!link)return;
   var count=NHReview.due().length;
   link.textContent=count?'到期复习（'+count+'）':'到期复习';
- }catch(e){link.textContent='浏览器无法保存复习排期'}
+ }catch(e){if(link)link.textContent='浏览器无法保存复习排期'}
 }
 updateReviewLink();
+on(window,'nh80-learning-change',function(event){
+ if(event.detail.type==='remote'&&event.detail.keys.some(function(key){return key.startsWith('lesson:'+DAY+':')})){
+  restore();updateReviewLink();
+ }
+});
 var f=$('#finish');
 function finishLinks(){
  var status=$('#finishStatus');

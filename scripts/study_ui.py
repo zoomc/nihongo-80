@@ -50,7 +50,16 @@ function mergeRows(base,rows){
   if(row){row.last_correct=x.correct?1:0;if(!x.correct)row.wrong_count=(Number(row.wrong_count)||0)+1;if(!row.knowledge_ids.length)row.knowledge_ids=x.knowledge_ids||[]}
  }});return v;
 }
-function currentStudy(){return mergeRows(study,pending())}
+function currentStudy(){
+ var snapshot=mergeRows(study,[]);
+ for(var [kind,field] of [['rating:','ratings'],['replay:','questions']]){
+  var key=kind==='rating:'?'kid':'qid';
+  var rows=new Map(snapshot[field].map(function(row){return [row[key],row]}));
+  for(var [id,row] of (window.NHLearning?.entries(kind)||[]))rows.set(id,row);
+  snapshot[field]=Array.from(rows.values());
+ }
+ return mergeRows(snapshot,pending());
+}
 function persistStudy(value){localStorage.setItem(SNAP,JSON.stringify(value));study=value}
 function tell(message,isError){document.querySelectorAll('#studyStatus').forEach(function(el){el.textContent=message;el.classList.toggle('study-error',!!isError)})}
 function queue(x){var key=PREFIX+uid();try{localStorage.setItem(key,JSON.stringify(x))}catch(e){tell('本机存储已满，记录未能保存，请清理空间后重试。',true);return false}schedule();return true}
@@ -65,7 +74,20 @@ function attempt(q,answer,correct,details){details=details||{};var day=Number(q.
  var item={kind:'attempt',day:day,session:session,correct:typeof correct==='boolean'?correct:null,knowledge_ids:Array.isArray(q.knowledge_ids)?q.knowledge_ids:[],result:{qid:qid,answer:String(answer),hinted:details.hinted===true,revealed_before_submit:details.revealed_before_submit===true,seconds:Number.isFinite(details.seconds)?Math.max(0,Math.min(86400,Math.round(details.seconds))):null}};
  if(!queue(item))return false;paintBadges();if(!$('#wrongDeck'))renderPersonal();tell('练习已保存在本机。');return true}
 async function flush(){if(busy)return;var all=pending();if(!all.length)return;busy=true;
- try{persistStudy(mergeRows(study,all));all.forEach(function(x){localStorage.removeItem(x.key)});paintBadges();renderPersonal();}
+ try{
+ var merged=currentStudy();
+ persistStudy(merged);
+ for(var entry of all){
+  var item=entry.value;
+  if(item.kind==='rating'){
+   var rating=merged.ratings.find(function(row){return row.kid===item.review.kid});
+   if(rating)window.NHLearning?.put('rating:'+rating.kid,rating);
+  }else if(item.kind==='attempt'){
+   var question=merged.questions.find(function(row){return row.qid===item.result.qid&&row.day===item.day});
+   if(question)window.NHLearning?.put('replay:'+question.qid,question);
+  }
+ }
+ all.forEach(function(x){localStorage.removeItem(x.key)});paintBadges();renderPersonal();}
  finally{busy=false}}
 function exportPending(){var rows=pending().map(function(x){return x.value});var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,exported_at:new Date().toISOString(),pending:rows},null,2)],{type:'application/json'}));a.download='nihongo-pending.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
 function ratingButtons(kid){return '<div class="study-rates">'+[['again','忘了'],['hard','不熟'],['good','记得']].map(function(a){return '<button type="button" data-study-rate="'+a[0]+'" data-kid="'+esc(kid)+'">'+a[1]+'</button>'}).join('')+'</div>'}
@@ -93,7 +115,7 @@ function renderScheduled(message){
   }
   if(!queue.length){
    root.innerHTML=heading+status+'<p>今天没有到期卡。每日练习的首次作答会自动安排下一次复习。</p>'
-    +'<p class="small">排期保存在当前浏览器。</p>';return;
+    +'<p class="small">绑定后，复习排期会在设备间自动同步。</p>';return;
   }
   var next=queue[0], card=index.get(next.kid);
   var variants=card.review_questions;
@@ -103,7 +125,7 @@ function renderScheduled(message){
   var j=Math.floor(Math.random()*(i+1));
   [options[i],options[j]]=[options[j],options[i]];
  }
-  root.innerHTML=heading+status+'<p class="small">答题结果用于更新当前浏览器的复习排期。</p>'
+  root.innerHTML=heading+status+'<p class="small">答题结果会更新复习排期。</p>'
    +'<div class="study-deck"><p class="recall-prompt">'+esc(question.prompt)+'</p>'
    +'<div class="study-choices">'+options.map(function(option,i){
      return '<button type="button" class="study-choice" data-recall-choice="'+i+'">'+esc(option)+'</button>';
@@ -138,7 +160,7 @@ function renderScheduled(message){
 function renderPersonal(){
  var root=$('#personalReview');if(!root)return;
  var snapshot=currentStudy(), local=read(LOCAL,{});
- var ratings=Object.assign(Object.fromEntries(snapshot.ratings.map(function(r){return [r.kid,r.rating]})),local,
+ var ratings=Object.assign({},local,Object.fromEntries(snapshot.ratings.map(function(r){return [r.kid,r.rating]})),
   window.NHReview?NHReview.ratings():{});
  var wrong=snapshot.questions.concat(window.NHReview?NHReview.wrongQuestions():[]);
  var ids=new Set(personalFilter==='wrong'?wrong.flatMap(function(q){return q.knowledge_ids||[]}):
@@ -182,6 +204,13 @@ function init(){deck($('#practiceDeck'),window.__PRACTICE__||((window.__UNIT__||
 window.NHStudy={rate:rate,attempt:attempt,refresh:refresh,flush:flush};
 window.mountStudy=init;
 window.addEventListener('online',flush);
+window.addEventListener('nh80-learning-change',function(event){
+ if(event.detail.type!=='remote')return;
+ if(event.detail.keys.some(function(key){return key.startsWith('review:')||key.startsWith('lesson:')})){
+  if(!$('#nextRecall:not([hidden])'))renderScheduled();
+ }
+ if(!$('#wrongDeck .study-deck'))renderPersonal();
+});
 if(!document.querySelector('.app-nav')){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 }

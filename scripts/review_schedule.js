@@ -5,7 +5,7 @@
   const KEY = 'nh80.review.v1';
   const LESSON = 'nh80.c30.state.';
   const INTERVALS = [1, 3, 7, 14, 30, 60];
-  const QUESTION = /^D(?:13|15|16)-(\d{3})-([VG]\d{4})-[a-z]+$/;
+  const QUESTION = /^(?:C30-(\d{3})-(G\d{4})|D(?:13|15|16)-(\d{3})-([VG]\d{4})-[a-z]+)$/;
 
   function today(date = new Date()) {
     return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
@@ -21,7 +21,7 @@
 
   function parseAnswer(qid, day) {
     const match = QUESTION.exec(qid);
-    return match && Number(match[1]) === day ? match[2] : null;
+    return match && Number(match[1] || match[3]) === day ? match[2] || match[4] : null;
   }
 
   function addLesson(cards, day, results, date, historical) {
@@ -50,19 +50,26 @@
   function lesson(day, results) {
     const cards = read(KEY);
     if (addLesson(cards, day, results, today(), false)) {
-      localStorage.setItem(KEY, JSON.stringify(cards));
+      saveCards(cards);
     }
   }
 
   function recover() {
     const cards = read(KEY);
-    if (cards._history) return;
+    if (cards._history30) return;
     const date = today();
     for (let day = 1; day <= 30; day++) {
       addLesson(cards, day, read(LESSON + day).results, date, true);
     }
-    cards._history = true;
+    cards._history30 = true;
+    saveCards(cards);
+  }
+
+  function saveCards(cards) {
     localStorage.setItem(KEY, JSON.stringify(cards));
+    for (const [kid, card] of Object.entries(cards)) {
+      if (!kid.startsWith('_')) window.NHLearning?.put('review:' + kid, card);
+    }
   }
 
   function due(date = today()) {
@@ -85,7 +92,7 @@
       interval = INTERVALS[step];
     }
     cards[kid] = { due: date + interval, step, missed: rating === 'again', reviewed: date, rating };
-    localStorage.setItem(KEY, JSON.stringify(cards));
+    saveCards(cards);
     return interval;
   }
 

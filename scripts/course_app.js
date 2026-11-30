@@ -30,18 +30,7 @@
       const day = next || last || 30;
       group.open = day >= Number(group.dataset.start) && day <= Number(group.dataset.end);
     });
-    const form = root.querySelector('#progressImport');
-    form.elements.code.value = NHCourse.code();
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const status = root.querySelector('#progressStatus');
-      if (!NHCourse.merge(form.elements.code.value)) {
-        status.textContent = '进度码格式有误，请从原设备重新复制。';
-        return;
-      }
-      mount();
-      root.querySelector('#progressStatus').textContent = '已合并本机进度。';
-    }, {signal});
+
   }
 
   function mount() {
@@ -59,27 +48,57 @@
     if (day) NHCourse.open(day);
     home(root, signal);
     window.mountLesson(root, day, window.__PAGE__ || {}, signal);
+    function showExtraAnswer(question, choice) {
+      const feedback = question.querySelector('[data-extra-feedback]');
+      const answer = question.querySelector('[data-extra-answer="true"]');
+      const correct = choice === answer;
+      for (const option of question.querySelectorAll('button[data-extra-answer]')) {
+        if (choice) option.setAttribute('aria-disabled', 'true');
+        else option.removeAttribute('aria-disabled');
+        option.classList.toggle('wrong', Boolean(choice) && option === choice && !correct);
+        option.classList.toggle('correct', Boolean(choice) && option === answer);
+      }
+      feedback.querySelector('strong').textContent = correct ? '答对了。' : '正确选项是 ' + answer.textContent + '。';
+      feedback.classList.toggle('ok', correct);
+      feedback.classList.toggle('bad', !correct);
+      feedback.hidden = !choice;
+    }
+    function restoreExtra() {
+      for (const question of root.querySelectorAll('[data-extra-question]')) {
+        const saved = window.NHLearning.get('extra:' + question.dataset.extraQuestion);
+        const choice = [...question.querySelectorAll('[data-extra-answer]')].find(option => option.textContent === saved);
+        showExtraAnswer(question, choice);
+      }
+      for (const section of root.querySelectorAll('.extra-practice')) {
+        const reset = section.querySelector('[data-extra-reset]');
+        if (reset) reset.hidden = !section.querySelector('[data-extra-feedback]:not([hidden])');
+      }
+    }
+    restoreExtra();
+    window.addEventListener('nh80-learning-change', event => {
+      if (event.detail.type !== 'remote') return;
+      if (event.detail.keys.some(key => key.startsWith('extra:'))) restoreExtra();
+    }, {signal});
     root.addEventListener('click', event => {
+      const reset = event.target.closest('[data-extra-reset]');
+      if (reset) {
+        const section = reset.closest('.extra-practice');
+        for (const question of section.querySelectorAll('[data-extra-question]')) {
+          const key = 'extra:' + question.dataset.extraQuestion;
+          if (window.NHLearning.get(key)) window.NHLearning.put(key, null);
+          showExtraAnswer(question, null);
+        }
+        reset.hidden = true;
+        section.querySelector('[data-extra-answer]').focus();
+        return;
+      }
       const choice = event.target.closest('button[data-extra-answer]');
       if (!choice || choice.getAttribute('aria-disabled') === 'true') return;
       const question = choice.closest('[data-extra-question]');
-      const feedback = question.querySelector('[data-extra-feedback]');
-      const correct = choice.dataset.extraAnswer === 'true';
-      const answer = question.querySelector('[data-extra-answer="true"]');
-      for (const option of question.querySelectorAll('button[data-extra-answer]')) {
-        option.setAttribute('aria-disabled', 'true');
-        if (option.dataset.extraAnswer === 'true') option.classList.add('correct');
-      }
-      if (!correct) choice.classList.add('wrong');
-      feedback.querySelector('strong').textContent = correct ? '答对了。' : '正确选项是 ';
-      if (!correct) {
-        const solution = document.createElement('span');
-        solution.lang = 'ja';
-        solution.textContent = answer.textContent;
-        feedback.querySelector('strong').append(solution, '。');
-      }
-      feedback.classList.add(correct ? 'ok' : 'bad');
-      feedback.hidden = false;
+      window.NHLearning.put('extra:' + question.dataset.extraQuestion, choice.textContent);
+      showExtraAnswer(question, choice);
+      const resetButton = question.closest('.extra-practice')?.querySelector('[data-extra-reset]');
+      if (resetButton) resetButton.hidden = false;
     }, {signal});
     const wago = root.querySelector('[data-wago]');
     if (wago) {

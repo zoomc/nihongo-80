@@ -1,6 +1,15 @@
 const GROUP_SIZE = 30;
 const TOPIC_SIZE = 10;
-const TIERS = [['核心破冰', 0, 10], ['生活工作', 10, 30], ['N2 突破', 30, 50]];
+const groupRange = (first, end) => Array.from({length: end - first}, (_, i) => first + i);
+// Keep the original storage indices when changing the study order.
+const TIERS = [
+  ['高频会话', [50, 51]],
+  ['核心破冰', groupRange(0, 10)],
+  ['生活工作', [...groupRange(10, 12), ...groupRange(13, 30)]],
+  ['软件与交接', [12]],
+  ['N2 突破', groupRange(30, 50)],
+];
+const STUDY_ORDER = TIERS.flatMap(([, indices]) => indices);
 const HTML_ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHTML = value => value.replace(/[&<>"']/g, char => HTML_ENTITIES[char]);
 
@@ -112,7 +121,7 @@ export function mountWago(root, signal) {
   const practiceById = new Map(practice.flat().map(question => [question.id, question]));
   const storage = window.NHLearning;
   const view = root.querySelector('[data-wago-view]');
-  const storedGroup = () => groups[storage.get('wago:group')] ? storage.get('wago:group') : 0;
+  const storedGroup = () => groups[storage.get('wago:group')] ? storage.get('wago:group') : STUDY_ORDER[0];
   const savedRound = () => storage.get('wago:round:' + group);
   const done = i => Number(storage.get('wago:done:' + i)) || 0;
   const missed = () => storage.entries('wago:miss:').filter(([id, wrong]) => wrong === true && question(id)).map(([id]) => id);
@@ -129,15 +138,15 @@ export function mountWago(root, signal) {
   }
 
   function directory() {
-    return `<details class="wago-directory" data-wago-directory><summary>1500 词目录 <span>50 组</span></summary>
+    return `<details class="wago-directory" data-wago-directory><summary>${words.length} 词目录 <span>${groups.length} 组</span></summary>
       <nav class="wago-directory-nav" aria-label="目录阶段跳转">
-        ${TIERS.map(([name, first]) => `<a href="#wago-stage-${first}">${name}</a>`).join('')}
+        ${TIERS.map(([name, [first]]) => `<a href="#wago-stage-${first}">${name}</a>`).join('')}
       </nav>
-      ${TIERS.map(([name, first, end]) => `<section id="wago-stage-${first}"><h3>${name}<span>${(end - first) * GROUP_SIZE} 词</span></h3>
-        <ol start="${first + 1}">${themes.slice(first, end).map((names, offset) => {
-          const index = first + offset;
+      ${TIERS.map(([name, indices]) => `<section id="wago-stage-${indices[0]}"><h3>${name}<span>${indices.length * GROUP_SIZE} 词</span></h3>
+        <ol start="${STUDY_ORDER.indexOf(indices[0]) + 1}">${indices.map(index => {
+          const names = themes[index];
           return `<li><button type="button" data-wago-action="group" data-group="${index}" ${index === group ? 'aria-current="true"' : ''}>
-            <span class="wago-directory-number">${String(index + 1).padStart(2, '0')}</span>
+            <span class="wago-directory-number">${String(STUDY_ORDER.indexOf(index) + 1).padStart(2, '0')}</span>
             <span class="wago-directory-name">${names.map(escapeHTML).join(' · ')}</span>
             ${done(index) ? '<small>已练</small>' : ''}</button></li>`;
         }).join('')}</ol></section>`).join('')}</details>`;
@@ -151,16 +160,17 @@ export function mountWago(root, signal) {
   function renderList(focus = false) {
     round = null;
     clearTimeout(advanceTimer);
-    const [tier] = TIERS.find(([, first, end]) => group >= first && group < end);
+    const [tier] = TIERS.find(([, indices]) => indices.includes(group));
+    const position = STUDY_ORDER.indexOf(group);
     const saved = savedRound();
     const pending = saved?.ids && saved.index < saved.ids.length;
     view.innerHTML = `${directory()}
       <div class="wago-group-intro">
-        <p class="wago-stage">${tier} · 第 ${group + 1} / ${groups.length} 组</p>
+        <p class="wago-stage">${tier} · 第 ${position + 1} / ${groups.length} 组</p>
         <h2 tabindex="-1">${escapeHTML(themes[group][0])}</h2>
         <p class="wago-topic-line">${themes[group].slice(1).map(escapeHTML).join(' · ')}</p>
         <div class="wago-toolbar">
-          <span>第 ${group * GROUP_SIZE + 1}–${(group + 1) * GROUP_SIZE} 词</span>
+          <span>第 ${position * GROUP_SIZE + 1}–${(position + 1) * GROUP_SIZE} 词</span>
           <button type="button" class="btn" data-wago-action="direction">${direction === 'meaning' ? '切到假名提示' : '切到韩中提示'}</button>
         </div>
       </div>
@@ -170,8 +180,8 @@ export function mountWago(root, signal) {
         ${retryButton()}
       </div>
       <nav class="wago-pager" aria-label="相邻词组">
-        <button type="button" class="btn" data-wago-action="group" data-group="${group - 1}" ${group === 0 ? 'disabled' : ''}>上一组</button>
-        <button type="button" class="btn" data-wago-action="group" data-group="${group + 1}" ${group === groups.length - 1 ? 'disabled' : ''}>下一组</button>
+        <button type="button" class="btn" data-wago-action="group" data-group="${STUDY_ORDER[position - 1] ?? -1}" ${position === 0 ? 'disabled' : ''}>上一组</button>
+        <button type="button" class="btn" data-wago-action="group" data-group="${STUDY_ORDER[position + 1] ?? -1}" ${position === groups.length - 1 ? 'disabled' : ''}>下一组</button>
       </nav>
       <p class="wago-meta">数字标出东京式音调在哪一拍后下降，⓪ 为平板型，并列数字表示读法有不同音调。
         <a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/">查音调与录音</a></p>`;
@@ -229,7 +239,8 @@ export function mountWago(root, signal) {
     const saved = retry ? null : savedRound();
     const expected = roundIds();
     let ids = retry ? missed() : shuffle(expected);
-    const resume = Array.isArray(saved?.ids) && [36, 66, expected.length].includes(saved.ids.length) &&
+    const resume = Array.isArray(saved?.ids) &&
+      (saved.ids.length === 36 || (saved.ids.length >= 66 && saved.ids.length <= expected.length)) &&
       new Set(saved.ids).size === saved.ids.length &&
       Number.isInteger(saved.index) && saved.index >= 0 && saved.index < saved.ids.length &&
       saved.ids.every(id => typeof id === 'string' && expected.includes(id));
@@ -338,10 +349,11 @@ export function mountWago(root, signal) {
       return;
     }
     finishPractice();
+    const nextGroup = STUDY_ORDER[STUDY_ORDER.indexOf(group) + 1];
     view.innerHTML = `<h2 tabindex="-1">${round.retry ? '错题重练结束' : '本组练习完成'}</h2>
       <p class="wago-result">答对 ${round.correct} / ${round.questions.length} 题</p>
       <div class="wago-actions">
-        ${group + 1 < groups.length ? `<button type="button" class="btn primary" data-wago-action="group" data-group="${group + 1}">下一组</button>` : ''}
+        ${nextGroup !== undefined ? `<button type="button" class="btn primary" data-wago-action="group" data-group="${nextGroup}">下一组</button>` : ''}
         ${retryButton()}
         <button type="button" class="btn" data-wago-action="back">返回词表</button>
       </div>`;

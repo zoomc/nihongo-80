@@ -99,8 +99,8 @@ def enrich_cards(words, homophone_source, relation_source, usage_source):
 def build_wago_html(words, catalog, practice_source, homophone_source, relation_source, usage_source):
     required = {"id", "kana", "pitch", "kanji", "zh", "ko"}
     optional = {"distractors", "verb", "forms", "contrasts", "hook", "quiz_sentence", "quiz_note", "quiz_choices"}
-    if not words or len(words) % 10 or len(words) > 1500:
-        raise ValueError("Wago needs complete groups of ten, up to 1500 words")
+    if not words or len(words) % 30:
+        raise ValueError("Wago needs complete study groups of thirty words")
     groups = [group for stage in catalog["stages"] for group in stage["groups"]][:len(words) // 10]
     source = [(word["word"], word["kana"], word.get("verb_type")) for group in groups for word in group["words"]]
     published = [(word["kanji"], word["kana"], word.get("verb")) for word in words]
@@ -184,7 +184,7 @@ def read_practice(source, groups, words):
     if len(lines) != len(groups):
         raise ValueError("Every Wago group needs an authored grammar and related-word question")
     practice = []
-    group_prefix = {"core": "C", "life_work": "L", "n2": "N"}
+    group_prefix = {"core": "C", "life_work": "L", "n2": "N", "spoken": "S"}
     for index, (group, (label, grammar, related)) in enumerate(zip(groups, lines)):
         stage, number = group["id"].split("-")
         if label != group_prefix[stage] + number:

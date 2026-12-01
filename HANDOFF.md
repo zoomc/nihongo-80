@@ -4,7 +4,7 @@ Day 001–010 是韩日语法速查，Day 011–030 每天 15 个生活、商务
 
 在 `deploy` 目录先对预览库运行 `npx wrangler d1 migrations apply DB --env preview --remote`，再对生产库运行 `npx wrangler d1 migrations apply DB --remote`。使用项目虚拟环境运行 `python3 scripts/nh80.py build` 和课程校验，再按预览、生产顺序发布。通过 `python3 scripts/progress_read.py --legacy --latest` 查看旧课程自报。
 
-和语页包含 3 阶段、50 组，每组 30 词。每轮有 66 道基础练习，按组加同音情境题。多端同步沿用原账号密钥；发布扩展同步前，先分别确认并应用预览和生产数据库的 `0009_learning_sync.sql`。新增的私有进度接口为 `/api/account/learning`，网页的读写仍使用原有账号 Cookie，增量同步与主课完成日状态独立。
+和语页包含 52 组，每组 30 词。前两组为高频会话，软件与交接排在生活工作档末尾，之后进入 N2 突破。原有 50 组的同步索引及题号沿用。每轮有 66 道基础练习，按组加同音情境题。多端同步沿用原账号密钥，通过 `/api/account/learning` 使用原有账号 Cookie，增量同步与主课完成日状态独立。
 
 ## 历史记录
 

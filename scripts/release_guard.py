@@ -43,7 +43,7 @@ def check():
         rows=list(map(json.loads,(ROOT/'knowledge/seeds'/(name+'.jsonl')).read_text().splitlines()))
         if name=='vocabulary' and any(not x.get('ko_hint') and x.get('jlpt') != 'N2' for x in rows):
             raise ValueError('incomplete Korean hints')
-    from course_30 import DAYS, situations
+    from course_30 import DAYS, scene_quiz, situations
     scenarios = situations()
     from daily_questions import compact
     from quiz_v5 import fnv
@@ -56,10 +56,10 @@ def check():
                             + (d.get('listening_material') or {}).get('questions', []) + daily)
         if any('answer' in q or 'rationale' in q for q in public_questions) or any('practice' in g for g in d['grammar']):
             raise ValueError('public reference answer: ' + p.name)
-        expected = {g['id']: 1 for g in d['grammar']}
+        expected = {g['id']: 3 for g in d['grammar']}
         if Counter(k for q in daily for k in q['knowledge_ids']) != expected:
             raise ValueError('daily question quotas: ' + p.name)
-        if day in scenarios and (d['sentences'] != scenarios[day]['items'] or len(daily) != len(scenarios[day]['quiz'])):
+        if day in scenarios and (d['sentences'] != scenarios[day]['items'] or len(daily) != len(scene_quiz(scenarios[day]))):
             raise ValueError('invalid situation lesson: ' + p.name)
         if len({q['qid'] for q in daily}) != len(daily) or len(public_daily) > 65:
             raise ValueError('invalid question count or duplicate ID: ' + p.name)

@@ -12,8 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def page(day):
-    return (ROOT / ("web/day-%03d.html" % day)).read_text(encoding="utf-8")
+def page(day, view="day"):
+    return (ROOT / f"web/{view}-{day:03d}.html").read_text(encoding="utf-8")
 
 
 def data(day):
@@ -33,8 +33,12 @@ class TestSimplifiedPage(unittest.TestCase):
 
     def test_only_two_blocks_and_one_finish_button(self):
         h = page(7)
-        self.assertEqual(re.findall(r'<section class="card" id="([^"]+)"', h),
-                         ["grammar", "questions"])
+        self.assertIn('id="grammar"', h)
+        self.assertIn('href="/practice-007.html"', h)
+        self.assertNotIn('id="questions"', h)
+        self.assertNotIn('id="finish"', h)
+        h = page(7, "practice")
+        self.assertNotIn('id="grammar"', h)
         self.assertEqual(h.count('id="finish"'), 1)
         self.assertEqual(h.count('<button class="btn primary" id="finish"'), 1)
         self.assertIn("完成</button>", h)
@@ -44,7 +48,7 @@ class TestSimplifiedPage(unittest.TestCase):
         """遮盖只由右下角悬浮按钮控制，作用于整个大区，不做单项开关。"""
         h = page(7)
         self.assertNotIn('class="mask-switch"', h)
-        grammar = h[h.index('id="grammar"'):h.index('id="questions"')]
+        grammar = h[h.index('id="grammar"'):h.index('</section>')]
         self.assertIn('data-role="ja"', grammar)
         self.assertIn('data-role="zh"', grammar)
         js = (ROOT / "web/assets/app.js").read_text(encoding="utf-8")
@@ -68,7 +72,7 @@ class TestMergedQuestions(unittest.TestCase):
             covered = {k for q in qs for k in (q.get("knowledge_ids") or [])}
             need = set(d["new_grammar_ids"])
             self.assertFalse(need - covered, "Day %d 未覆盖：%s" % (d["day"], sorted(need - covered)[:5]))
-            self.assertLessEqual(len(qs), 15)
+            self.assertLessEqual(len(qs), 65)
             self.assertEqual(len({q["qid"] for q in qs}), len(qs))
             for q in qs:
                 self.assertNotIn("answer", q)
@@ -81,16 +85,16 @@ class TestMergedQuestions(unittest.TestCase):
         for day in (1, 7, 10):
             c = Counter(k for q in data(day)["questions"] for k in (q.get("knowledge_ids") or []))
             d = data(day)
-            expected = {g["id"]: 1 for g in d["grammar"]}
+            expected = {g["id"]: 3 for g in d["grammar"]}
             self.assertEqual(c, expected, "Day %d 每个考点题数" % day)
 
-    def test_questions_are_one_flat_block_in_html(self):
-        h = page(7)
+    def test_questions_have_a_separate_one_at_a_time_view(self):
+        h = page(7, "practice")
         self.assertEqual(h.count('id="questions"'), 1)
         self.assertNotIn("data-view-panel", h)
-        self.assertNotIn("上一题", h)
-        self.assertNotIn("下一题", h)
-        self.assertGreaterEqual(h.count('class="q"'), 6)
+        self.assertIn("上一题", h)
+        self.assertIn("下一题", h)
+        self.assertGreaterEqual(h.count('class="q" hidden'), 6)
         self.assertEqual(h.count('class="q"'), len(data(7)["questions"]))
         self.assertNotIn('"answer"', h, "页面里不能出现明文答案")
 

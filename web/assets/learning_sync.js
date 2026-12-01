@@ -6,8 +6,8 @@
   const eventName = 'nh80-learning-change';
   const device = Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, '0')).join('');
   const cardId = /^[VGK]\d{4}$/;
-  const questionId = /^C30-\d{3}-[GS]\d{2,4}$/;
-  const missedId = /^(?:W\d{3,4}(?::read)?|[CLN]\d{2}:(?:grammar|related))$/;
+  const questionId = /^C30-\d{3}-(?:G\d{4}(?:-[12])?|S\d{2})$/;
+  const missedId = /^(?:W\d{3,4}(?::(?:read|same))?|[CLN]\d{2}:(?:grammar|related))$/;
   const cache = new Map();
   let revision = 0;
   let seeded = false;

@@ -108,13 +108,15 @@ class TestWeb(unittest.TestCase):
                 self.assertNotIn(kw, h, "%s 仍含仪表盘元素 %s" % (p.name, kw))
 
     def test_two_content_blocks_and_local_masking(self):
-        """页面只有语法与语法练习两块 + 完成按钮。"""
+        """学习页保留遮盖，练习页单独承载习题和完成按钮。"""
         h = (ROOT / "web/day-001.html").read_text(encoding="utf-8")
-        for sec in ("grammar", "questions"):
-            self.assertIn('id="%s"' % sec, h)
-        for sec in ("review", "vocab"):
+        practice = (ROOT / "web/practice-001.html").read_text(encoding="utf-8")
+        self.assertIn('id="grammar"', h)
+        for sec in ("review", "vocab", "questions", "finish"):
             self.assertNotIn('id="%s"' % sec, h)
-        self.assertIn('id="finish"', h)
+        self.assertIn('href="/practice-001.html"', h)
+        self.assertIn('id="questions"', practice)
+        self.assertIn('id="finish"', practice)
         self.assertNotIn('class="mask-switch"', h)
         self.assertIn("scope-fab", (ROOT / "web/assets/app.js").read_text(encoding="utf-8"))
         self.assertIn('data-role="ja"', h)

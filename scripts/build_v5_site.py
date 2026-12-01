@@ -303,6 +303,16 @@ function showAll(btn){
  PEEK=state;
 }
 var QUESTIONS=$$('.q'), RESULTS={}, RATINGS={}, RETRY=null, STARTED=Date.now();
+var questionIndex=null;
+function activeQuestions(){
+ return RETRY?QUESTIONS.filter(function(q){return RETRY.ids.includes(q.dataset.qid)}):QUESTIONS;
+}
+function moveQuestion(delta){
+ questionIndex=Math.max(0,Math.min(activeQuestions().length,questionIndex+delta));
+ renderQuestions();
+ var q=activeQuestions()[questionIndex];
+ (q?$('.prompt',q):$('#qscore'))?.focus({preventScroll:true});
+}
 var TRANSCRIPT=$('#listenTranscript'), SEEN_TRANSCRIPT=false;
 if(TRANSCRIPT)TRANSCRIPT.addEventListener('toggle',function(){if(TRANSCRIPT.open)SEEN_TRANSCRIPT=true});
 function saveLocal(){
@@ -351,21 +361,31 @@ function renderQuestion(q,r){
  fb.textContent=r?(r.correct?'答对了。':'答错了，正确项已标绿。'+(q.dataset.explanation?' '+q.dataset.explanation:'')):'';
 }
 function renderQuestions(){
- var results=activeResults(), visible=0;
- QUESTIONS.forEach(function(q){
-  q.hidden=!!RETRY&&!RETRY.ids.includes(q.dataset.qid);
-  if(q.hidden)return;
-  $('.q-number',q).textContent=++visible+'. ';
-  renderQuestion(q,results[q.dataset.qid]);
- });
- var listening=$('#lessonListening');if(listening)listening.hidden=!!RETRY&&!$('.q:not([hidden])',listening);
+ if(!QUESTIONS.length)return;
+ var results=activeResults(), visible=activeQuestions();
+ if(questionIndex===null||questionIndex>visible.length){
+  questionIndex=visible.findIndex(function(q){return !results[q.dataset.qid]});
+  if(questionIndex===-1)questionIndex=visible.length;
+ }
+ var current=visible[questionIndex];
+ QUESTIONS.forEach(function(q){q.hidden=q!==current});
+ if(current){
+  $('.q-number',current).textContent=(questionIndex+1)+' / '+visible.length+' · ';
+  renderQuestion(current,results[current.dataset.qid]);
+ }
+ $('#questionSteps').hidden=!current;
+ $('#practiceSummary').hidden=!!current;
+ $('#prevQuestion').disabled=questionIndex===0;
+ $('#nextQuestion').disabled=!current||!results[current.dataset.qid];
+ $('#nextQuestion').textContent=questionIndex===visible.length-1?'查看结果':'下一题';
  updateScore();
 }
 function updateScore(){
  var el=$('#qscore'), button=$('#retryWrong');
  if(!el||!button)return;
  var wrong=wrongIds().length, done=Object.keys(activeResults()).length;
- var total=RETRY?RETRY.ids.length:QUESTIONS.length;
+ var total=activeQuestions().length;
+ $('#practiceProgress').max=total;$('#practiceProgress').value=done;
  el.textContent=(RETRY?'错题重练 · ':'')+'已答 '+done+' / '+total+'　答对 '+(done-wrong)
   +(RETRY&&done===total&&!wrong?' · 本轮错题已全部答对':'');
  button.disabled=!wrong||(!!RETRY&&done<total);
@@ -374,7 +394,7 @@ function updateScore(){
 }
 function startRetry(){
  var ids=wrongIds();if(!ids.length)return;
- RETRY={ids:ids,results:{}};
+ RETRY={ids:ids,results:{}};questionIndex=0;
  STARTED=Date.now();
  QUESTIONS.forEach(function(q){
   if(!ids.includes(q.dataset.qid))return;
@@ -387,9 +407,14 @@ function startRetry(){
  saveLocal();renderQuestions();$('#qscore').focus();
 }
 var retryButton=$('#retryWrong'), allQuestionsButton=$('#showAllQuestions');
-if(retryButton)retryButton.addEventListener('click',startRetry);
+if(retryButton){
+ retryButton.addEventListener('click',startRetry);
+ $('#prevQuestion').addEventListener('click',function(){moveQuestion(-1)});
+ $('#nextQuestion').addEventListener('click',function(){moveQuestion(1)});
+ $('#backToQuestion').addEventListener('click',function(){moveQuestion(-1)});
+}
 if(allQuestionsButton)allQuestionsButton.addEventListener('click',function(){
- RETRY=null;saveLocal();renderQuestions();$('#qscore').focus();
+ RETRY=null;questionIndex=null;saveLocal();renderQuestions();$('#qscore').focus();
 });
 on(root,'change',function(e){
  var input=e.target, lab=input.closest('.q .opt');
@@ -399,7 +424,7 @@ on(root,'change',function(e){
  var result={qid:id,answer:answer,correct:fnv(answer)===q.dataset.h,
   hinted:id.startsWith('L-')&&(SEEN_TRANSCRIPT||!!TRANSCRIPT?.open),revealed:false,seconds:Math.min(86400,Math.round((Date.now()-STARTED)/1000))};
  activeResults()[id]=result;
- renderQuestion(q,result);saveLocal();updateScore();
+ saveLocal();renderQuestions();
  if(!RETRY)updateReviewLink();
 });
 function speak(text,btn){
@@ -440,7 +465,7 @@ function updateReviewLink(){
 updateReviewLink();
 on(window,'nh80-learning-change',function(event){
  if(event.detail.type==='remote'&&event.detail.keys.some(function(key){return key.startsWith('lesson:'+DAY+':')})){
-  restore();updateReviewLink();
+  questionIndex=null;restore();updateReviewLink();
  }
 });
 var f=$('#finish');
@@ -777,9 +802,16 @@ def build_vocab_html(day, vocab, kanji, reader):
 
 
 def build_grammar_html(day, grammar, reader):
-    out = ['<p class="small">先读韩语，试着说出日语。点右下角「遮日语」可以盖住答案。</p>']
-    for gid in day["new_grammar_ids"]:
+    out = ['<p class="small">先看韩语提示，试着说出日语。右下角可遮住日语。</p>']
+    points = sorted(day["new_grammar_ids"], key=lambda gid: grammar[gid]["jlpt"] == "N2")
+    previous = None
+    for gid in points:
         g = grammar[gid]
+        advanced = g["jlpt"] == "N2"
+        if advanced != previous:
+            label = "N2 进阶" if advanced else "基础与常用表达"
+            out.append(f'<h3 class="lesson-subheading">{label}</h3>')
+            previous = advanced
         pattern = g["pattern"]
         exs = "".join(example_html(e, [], reader.hangul(e["ja"]), korean_first=True)
                       for e in (g.get("examples") or [])[:3])
@@ -811,13 +843,16 @@ def build_grammar_html(day, grammar, reader):
 # ---------------------------------------------------------------------------
 def build_situation_html(scene):
     cards = []
-    for ja, kana, ko, zh in scene["items"]:
+    for index, ((ja, kana, ko, zh), note) in enumerate(zip(scene["items"], scene["notes"], strict=True)):
+        if index % 5 == 0:
+            cards.append(f'<h3 class="lesson-subheading">{esc(scene["groups"][index // 5])}</h3>')
         cards.append(
-            '<article class="situation-item"><div class="situation-ja" lang="ja" data-role="ja">'
-            '<div class="kana-line">%s</div><div class="situation-line">%s</div></div>'
-            '%s<div class="situation-ko" lang="ko" data-role="zh">%s</div>'
-            '<div class="small" data-role="zh">%s</div></article>'
-            % (esc(kana), esc(ja), speak_button(ja), esc(ko), esc(zh)))
+            '<article class="situation-item"><div class="situation-ko" lang="ko" data-role="zh">%s</div>'
+            '<div class="situation-ja" lang="ja" data-role="ja">'
+            '<div class="situation-line">%s</div><div class="kana-line">%s</div></div>'
+            '%s<div class="small" data-role="zh">%s</div>'
+            '<details class="usage-note" data-role="note"><summary>表达补充</summary><p>%s</p></details></article>'
+            % (esc(ko), esc(ja), esc(kana), speak_button(ja), esc(zh), esc(note)))
     return ('<p>%s</p><p class="small">%s</p>'
             '<p class="small">听读日语，再遮住日语，用韩语提示复述。最后换成自己的时间、地点或任务说一遍。</p>'
             % (esc(scene["goal"]), esc(scene["tip"]))) + "".join(cards)
@@ -852,16 +887,29 @@ def page_practice_html(key, questions):
             f'<button class="btn opt" type="button" data-extra-answer="{str(choice == answer).lower()}" '
             f'lang="ja">{esc(choice)}</button>' for choice in options)
         items.append(
-            f'<div class="extra-question" data-extra-question="{key}:{number}"><p id="extra-{key}-{number}">'
+            f'<div class="extra-question" hidden data-extra-question="{key}:{number}"><p tabindex="-1" id="extra-{key}-{number}">'
             f'<strong>{esc(kind)}</strong> · {esc(prompt)}</p>'
             f'<div class="extra-options" role="group" aria-labelledby="extra-{key}-{number}">{buttons}</div>'
             f'<p class="fb" data-extra-feedback role="status" hidden><strong></strong>{esc(note)}</p></div>')
-    return ('<div class="extra-practice"><div class="extra-practice-head"><h3>专项单选</h3>'
-            '<button type="button" class="btn" data-extra-reset hidden>重练本节</button></div>'
-            + "".join(items) + '</div>')
+    return ('<div class="extra-practice">'
+            '<p class="practice-position" data-extra-position aria-live="polite"></p>'
+            + "".join(items) +
+            '<div class="practice-step"><button type="button" class="btn" data-extra-prev>上一题</button>'
+            '<button type="button" class="btn primary" data-extra-next>下一题</button>'
+            '<button type="button" class="btn" data-extra-reset hidden>重练本节</button></div></div>')
 
 
-def build_word_forms_html(days, practice):
+def practice_link(path, count):
+    return (f'<a class="btn primary practice-entry" href="{path}">开始练习'
+            f'<span>{count} 题</span></a>')
+
+
+def practice_heading(title, back, section="练习"):
+    return (f'<p class="back-link"><a href="{back}">返回学习</a></p>'
+            f'<h1 tabindex="-1">{esc(title)}<span>{esc(section)}</span></h1>')
+
+
+def build_word_forms_html(days, practice, practice_pages):
     if [day["day"] for day in days] != list(range(1, 6)):
         raise ValueError("Word forms needs five ordered lessons")
     links, sections = [], []
@@ -882,11 +930,16 @@ def build_word_forms_html(days, practice):
         checks = "".join('<details class="form-check"><summary><span lang="ko">%s</span></summary>'
                          '<p lang="ja">%s</p><p class="small">%s</p></details>'
                          % (esc(prompt), esc(answer), esc(note)) for prompt, answer, note in day["checks"])
+        key = f"F{n:02}"
+        path = f"practice-{key.lower()}.html"
+        practice_pages[path] = app_page(day["title"], '<div class="practice-shell">'
+            + practice_heading(day["title"], f"/word-forms.html#forms-{n}")
+            + page_practice_html(key, practice[key])
+            + '<details class="oral-practice"><summary>开口自测</summary>' + checks + '</details></div>')
         sections.append(
             f'<section class="card" id="forms-{n}"><h2>第 {n} 天 · {esc(day["title"])}</h2>'
             f'<p>{esc(day["goal"])}</p>' + "".join(cards)
-            + '<h3>开口自测</h3><p class="small">看韩语说日语，再点开核对。</p>'
-            + checks + page_practice_html(f"F{n:02}", practice[f"F{n:02}"]) + '</section>')
+            + practice_link(f"/{path}", len(practice[key])) + '</section>')
     sources = (
         '<section class="card"><h2>参考资料</h2><div class="home-resources">'
         '<a href="https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf">JF《いろどり》语法总表</a>'
@@ -895,12 +948,12 @@ def build_word_forms_html(days, practice):
         '<a href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002983687">韩日进行与结果状态对照研究</a>'
         '</div></section>')
     return ('<h1 tabindex="-1">常用词活用与近义辨析</h1>'
-            '<p>先看韩语说出日语，再朗读、核对假名，最后做开口自测和专项单选。</p>'
+            '<p>先根据韩语回想日语，再核对活用和用法。</p>'
             '<nav class="form-index" aria-label="五天专题目录">' + "".join(links)
             + '</nav>' + "".join(sections) + sources)
 
 
-def build_terms_html(groups, practice):
+def build_terms_html(groups, practice, practice_pages):
     links = []
     sections = []
     for number, group in enumerate(groups, 1):
@@ -911,8 +964,12 @@ def build_terms_html(groups, practice):
             '<div class="kana-line">%s</div></dt><dd><div lang="ko">%s</div><div class="small">%s</div></dd></div>'
             % tuple(map(esc, (ja, kana, ko, zh))) for ja, kana, ko, zh in group["items"])
         key = f"T{number:02}"
+        path = f"practice-{key.lower()}.html"
+        practice_pages[path] = app_page(group["title"], '<div class="practice-shell">'
+            + practice_heading(group["title"], f"/software-terms.html#{anchor}")
+            + page_practice_html(key, practice[key]) + '</div>')
         sections.append('<section class="card" id="%s"><h2>%s</h2><dl class="term-list">%s</dl>%s</section>'
-                        % (anchor, esc(group["title"]), terms, page_practice_html(key, practice[key])))
+                        % (anchor, esc(group["title"]), terms, practice_link(f"/{path}", len(practice[key]))))
     return ('<h1 tabindex="-1">软件现场词表</h1><nav class="home-resources" aria-label="技术分类">'
             + "".join(links) + '</nav>' + "".join(sections))
 
@@ -926,37 +983,51 @@ def build_questions_html(questions, start=1, explanations=None):
         opts = "".join(
             '<label class="opt" data-oh="%s"><input type="radio" name="q%d"><span>%s</span></label>'
             % (esc(q["oh"][j]), i, esc(o)) for j, o in enumerate(q["options"]))
-        rows.append('<div class="q" data-qid="%s" data-h="%s" data-explanation="%s">%s<div class="prompt" id="prompt-%d"><span class="q-number">%d. </span>%s</div>'
+        rows.append('<div class="q" hidden data-qid="%s" data-h="%s" data-explanation="%s">%s<div class="prompt" tabindex="-1" id="prompt-%d"><span class="q-number">%d. </span>%s</div>'
                     '<div class="opts" role="group" aria-labelledby="prompt-%d">%s</div>'
                     '<div class="fb" role="status" hidden></div></div>'
                     % (esc(q["qid"]), esc(q["h"]), esc(explanation), passage, i, i, esc(q["prompt"]), i, opts))
     return "".join(rows)
 
 
-def day_page(d, grammar_html, questions_html, page_meta, supplementary_html):
-    learning, practice = [block["type"] for block in d["blocks"]]
-    count = "15 句" if d["day"] > 10 else f"{len(d['new_grammar_ids'])} 条"
-    return (('<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-            '<meta name="color-scheme" content="light dark">'
-            '<title>Day %03d · %s | Nihongo 30</title>'
-            '<link rel="stylesheet" href="assets/app.css">' + APP_HEAD + '</head>'
-            '<body data-day="%03d">' + APP_NAV + '<div class="wrap"><main>'
-            '<h1 class="lesson" tabindex="-1">Day <b>%03d</b> · %s</h1>'
-            '<section class="card" id="grammar"><h2>%s <span class="count">%s</span></h2>%s</section>'
-            '<section class="card" id="questions"><h2>%s <span class="count">%d 题</span></h2>'
-            '<div class="qscore" id="qscore" role="status" tabindex="-1"></div>%s'
-            '<div class="q-actions"><button class="btn" id="retryWrong" type="button" disabled>错题重练</button>'
-            '<button class="btn" id="showAllQuestions" type="button" hidden>返回全部练习</button></div>'
-            '%s'
-            '<div class="foot"><button class="btn primary" id="finish" type="button">完成</button>'
-            '<span class="status" id="finishStatus" role="status" aria-live="polite"></span></div>'
-            '</section></main></div>'
-            '<script type="application/json" id="lessonMeta">%s</script>' + APP_SCRIPTS + '</body></html>')
-            % (d["day"], esc(d["theme"]), d["day"], d["day"], esc(d["theme"]),
-               learning, count, grammar_html,
-               practice, page_meta["total"], questions_html, supplementary_html,
-               json.dumps(page_meta, ensure_ascii=False).replace("<", r"\u003c")))
+def day_page(day, body, section, meta=None):
+    n, title = day["day"], day["theme"]
+    lesson_meta = ('<script type="application/json" id="lessonMeta">%s</script>'
+                   % json.dumps(meta, ensure_ascii=False).replace("<", r"\u003c")) if meta else ""
+    return app_page(f"Day {n:03d} · {title} | Nihongo 30",
+                    '<div class="daily-%s %s">%s</div>' % (section, f"track-{1 + (n - 1) // 10}", body),
+                    day=n, tail=lesson_meta)
+
+
+def day_learning(day, content, count):
+    n, title = day["day"], esc(day["theme"])
+    target = "句" if n > 10 else "条"
+    return day_page(day,
+        f'<p class="back-link"><a href="/">课程目录</a> / {esc(day["phase"])}</p>'
+        f'<h1 tabindex="-1" class="lesson"><b>Day {n:02d}</b> {title}</h1>'
+        f'<section class="card lesson-content" id="grammar"><h2>{day["blocks"][0]["type"]}'
+        f'<span class="count">{15 if n > 10 else len(day["new_grammar_ids"])} {target}</span></h2>{content}</section>'
+        + practice_link(f"/practice-{n:03d}.html", count), "learn")
+
+
+def day_practice(day, questions_html, page_meta, supplementary_html):
+    n = day["day"]
+    return day_page(day, '<div class="practice-shell">'
+        + practice_heading(day["theme"], f"/day-{n:03d}.html", f"Day {n:02d} · 练习")
+        + '<section class="card" id="questions">'
+          '<div class="practice-meter"><div class="qscore" id="qscore" role="status" tabindex="-1"></div>'
+          '<progress id="practiceProgress" aria-label="练习进度"></progress></div>'
+        + questions_html
+        + '<div class="practice-step" id="questionSteps">'
+          '<button class="btn" id="prevQuestion" type="button">上一题</button>'
+          '<button class="btn primary" id="nextQuestion" type="button">下一题</button></div>'
+          '<div id="practiceSummary" hidden><button class="btn" id="backToQuestion" type="button">回看上一题</button>'
+          '<div class="q-actions"><button class="btn" id="retryWrong" type="button" disabled>错题重练</button>'
+          '<button class="btn" id="showAllQuestions" type="button" hidden>返回全部练习</button></div>'
+          '<div class="foot"><button class="btn primary" id="finish" type="button">完成</button>'
+          '<span class="status" id="finishStatus" role="status" aria-live="polite"></span></div></div></section>'
+          '<details class="oral-practice"><summary>读法与用法补充题</summary>' + supplementary_html + '</details></div>',
+        "practice", page_meta)
 
 
 # ---------------------------------------------------------------------------
@@ -976,8 +1047,8 @@ def study_page(title, body, day=0, unit=None):
 
 
 APP_HEAD = (
-    '<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">'
-    '<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">'
+    '<meta name="theme-color" content="#f3f2e9" media="(prefers-color-scheme: light)">'
+    '<meta name="theme-color" content="#141b19" media="(prefers-color-scheme: dark)">'
     '<meta name="nh80-version" content="__APP_RELEASE__">'
     '<link rel="manifest" href="/app.webmanifest"><link rel="icon" href="/assets/icon-192.png">'
     '<link rel="apple-touch-icon" href="/assets/icon-180.png">'
@@ -985,7 +1056,7 @@ APP_HEAD = (
 )
 APP_NAV = (
     '<nav class="app-nav" aria-label="应用导航">'
-    '<a data-tab="course" href="/">课程</a><a data-tab="review" href="/review.html">语法复习</a><a data-tab="terms" href="/software-terms.html">软件词表</a></nav>'
+    '<a data-tab="course" href="/">课程</a><a data-tab="wago" href="/wago.html">和语</a><a data-tab="review" href="/review.html">语法复习</a><a data-tab="terms" href="/software-terms.html">软件词表</a></nav>'
     '<div id="appStatus" class="app-status" role="status"></div>'
     '<details class="account-panel"><summary>多端同步</summary>'
     '<p id="accountStatus" role="status">正在检查同步状态…</p>'
@@ -1005,13 +1076,13 @@ APP_SCRIPTS = ''.join('<script defer src="/assets/%s.js"></script>' % name for n
                       ('course_progress', 'learning_sync', 'review_schedule', 'app', 'course_sync', 'course_version', 'course_app'))
 
 
-def app_page(title, body):
+def app_page(title, body, *, day=0, tail=""):
     return ('<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
             '<meta name="color-scheme" content="light dark">'
             '<title>' + esc(title) + '</title><link rel="stylesheet" href="/assets/app.css">'
-            + APP_HEAD + '</head><body data-day="0">' + APP_NAV + '<div class="wrap"><main>'
-            + body + '</main></div>' + APP_SCRIPTS + '</body></html>')
+            + APP_HEAD + f'</head><body data-day="{day}">' + APP_NAV + '<div class="wrap"><main>'
+            + body + '</main></div>' + tail + APP_SCRIPTS + '</body></html>')
 
 
 FLASH_BODY = """
@@ -1090,7 +1161,7 @@ def main(daily_by_day=None):
     manifest = {
         "id": "/", "name": "Nihongo 30", "short_name": "Nihongo",
         "lang": "zh-CN", "start_url": "/", "scope": "/", "display": "standalone",
-        "background_color": "#fbfaf7", "theme_color": "#fbfaf7",
+        "background_color": "#f3f2e9", "theme_color": "#f3f2e9",
         "icons": [{"src": "/assets/icon-%d.png" % size, "sizes": "%dx%d" % (size, size),
                    "type": "image/png"} for size in (192, 512)],
     }
@@ -1119,9 +1190,18 @@ def main(daily_by_day=None):
     (DATA / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False), encoding="utf-8")
     review_body = (
         '<h1 tabindex="-1">语法复习集</h1>'
-        '<section class="card" id="scheduledReview"><h2>到期复习</h2><p class="small">正在加载语法卡…</p></section>'
+        '<section class="card" id="reviewOverview"><h2>到期复习</h2>'
+        '<p id="dueReviewCount" role="status"></p>'
+        '<a class="btn primary" href="/review-practice.html">开始到期复习</a></section>'
         '<section class="card"><h2>回看错题与自评</h2><div id="personalReview"></div></section>')
-    (OUT / "review.html").write_text(app_page("语法复习集 · Nihongo 30", review_body), encoding="utf-8")
+    review_practice = {
+        "review-practice.html": '<div class="practice-shell">' + practice_heading("到期复习", "/review.html")
+            + '<section class="card" id="scheduledReview"><p role="status">正在加载语法卡…</p></section></div>',
+        "review-mistakes.html": '<div class="practice-shell">' + practice_heading("近期错题", "/review.html")
+            + '<section class="card" id="wrongDeck"><p role="status">正在加载错题…</p></section></div>',
+    }
+    for name, body in {"review.html": review_body, **review_practice}.items():
+        (OUT / name).write_text(app_page("语法复习集 · Nihongo 30", body), encoding="utf-8")
     for old in (OUT / "flashcards.html", OUT / "optional-vocab.html", *OUT.glob("unit-???.html")):
         old.unlink(missing_ok=True)
     (DATA / "flashcards.json").unlink(missing_ok=True)
@@ -1142,10 +1222,12 @@ def main(daily_by_day=None):
         scene = scenes.get(n)
         content = build_situation_html(scene) if scene else build_grammar_html(d, grammar, reader)
         practice_key = f"D{n:02}"
-        page = day_page(d, content, build_questions_html(lesson_questions, explanations=explanations),
-                        page_meta, page_practice_html(practice_key, page_practice[practice_key]))
-        (OUT / ("day-%03d.html" % n)).write_text(page, encoding="utf-8")
-        lesson_revision.update(page.encode())
+        page = day_learning(d, content, page_meta["total"])
+        practice_page = day_practice(d, build_questions_html(lesson_questions, explanations=explanations),
+                                     page_meta, page_practice_html(practice_key, page_practice[practice_key]))
+        (OUT / f"day-{n:03d}.html").write_text(page, encoding="utf-8")
+        (OUT / f"practice-{n:03d}.html").write_text(practice_page, encoding="utf-8")
+        lesson_revision.update((page + practice_page).encode())
         (DATA / ("day-%03d.json" % n)).write_text(json.dumps({
             "day": n, "phase": d["phase"], "theme": d["theme"], "can_do": d["can_do"],
             "minutes": d["minutes"], "blocks": d["blocks"], "listening": bool(d.get("listening")),
@@ -1170,19 +1252,21 @@ def main(daily_by_day=None):
     n2_body = ('<p><a href="/">课程目录</a></p>'
                '<h2 id="official">日本语能力试验</h2>'
                '<p><a href="https://www.jlpt.jp/samples/forlearners.html">官方样题与练习册</a></p>')
-    (OUT / "n2.html").write_text(study_page("N2 冲刺", n2_body), encoding="utf-8")
+    (OUT / "n2.html").write_text(app_page("JLPT 样题", '<h1 tabindex="-1">JLPT 样题</h1>' + n2_body), encoding="utf-8")
 
-    links = ('<nav class="home-start" aria-label="学习入口">'
+    start_link = ('<nav class="home-start" aria-label="学习入口">'
              '<a id="resume" class="btn primary" href="day-001.html">开始 Day 001</a>'
              '<a id="previousLesson" class="btn" href="#" hidden>回看上次课程</a></nav>'
              '<p id="courseDone" hidden>30 天课程已学完。</p>')
+    links = '<div class="course-tracks">'
     for label, start, end in (("10 天语法速查", 1, 10), ("生活与社交", 11, 20), ("商务与软件现场", 21, 30)):
         lessons = "".join('<li><a href="day-%03d.html">Day %02d · %s</a></li>'
                           % (d["day"], d["day"], esc(d["theme"])) for d in cur["days"][start - 1:end])
         links += ('<section class="card home-stage"><div class="home-weeks">'
-                  '<details data-start="%d" data-end="%d"><summary>%s</summary>'
+                  '<details data-start="%d" data-end="%d" open><summary>%s</summary>'
                   '<ul class="home-lessons">%s</ul></details></div></section>'
                   % (start, end, label, lessons))
+    links += "</div>"
     wago_words = read_course_data("wago.json")
     links += ('<section class="card"><h2>专题与复习</h2><nav class="module-links" aria-label="专题与复习">'
               f'<a href="wago.html">和语高强度速背 <small>{len(wago_words)} 词</small></a>'
@@ -1192,8 +1276,10 @@ def main(daily_by_day=None):
     links += ('<section class="card"><h2>学习资源</h2><nav class="home-resources" aria-label="学习资源">'
               '<a href="resources.html">官方学习资源</a><a href="n2.html">JLPT 样题</a><a href="listening.html">真人听力</a>'
               '<a href="library.html">听读资料</a></nav></section>')
-    home = ('<h1 tabindex="-1">Nihongo 30</h1><p class="small">10 天韩日语法速查 · 20 天生活与软件现场 · 300 个骨架句</p>'
-            + links + '<details class="progress-transfer"><summary>安装到主屏幕</summary>'
+    home = ('<header class="course-cover"><div><h1 tabindex="-1">日语三十课</h1>'
+            '<p>从韩语出发，练到日本生活、社交与软件现场。</p>'
+            + start_link + '</div><span class="course-cover-mark" lang="ja" aria-hidden="true">日<br>本<br>語</span></header>'
+            '<h2 class="course-directory-title">课程目录</h2>' + links + '<details class="progress-transfer"><summary>安装到主屏幕</summary>'
             '<p>iPhone 在 Safari 分享菜单中选择「添加到主屏幕」，开启「作为网页 App 打开」。'
             '安装后，在新应用中用同一把同步密钥绑定即可。</p></details>')
     (OUT / "index.html").write_text(app_page("Nihongo 30", home), encoding="utf-8")
@@ -1227,12 +1313,7 @@ def main(daily_by_day=None):
                         % (esc(x["url"]), esc(x["title"]),
                            esc((x.get("risk") or x.get("license") or "许可待核实")[:160]))
                         for x in rejected) + '</ul></details>')
-    (OUT / "listening.html").write_text(
-        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>真人听力 · Nihongo 30</title><link rel="stylesheet" href="assets/app.css"></head>'
-        '<body><div class="wrap" style="max-width:760px">' + lhtml + '</div></body></html>',
-        encoding="utf-8")
+    (OUT / "listening.html").write_text(app_page("真人听力", lhtml), encoding="utf-8")
 
     rhtml = ('<h1>N3 学习资源</h1>' + honesty +
              '<p><a href="review.html">错题与个人复习集</a> · '
@@ -1249,12 +1330,7 @@ def main(daily_by_day=None):
                '韩语词典字段来自韩国国立国语院 한국어기초사전（CC BY-SA 2.0 KR）；'
                '汉字韩语字音补充来自 KANJIDIC2（CC BY-SA 4.0）与 Unicode Unihan。'
                '原创文本合成音频：Kokoro-82M（Apache-2.0）+ UniDic 3.1.0。</p>')
-    (OUT / "resources.html").write_text(
-        '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        '<title>N3 学习资源</title><link rel="stylesheet" href="assets/app.css"></head>'
-        '<body><div class="wrap" style="max-width:760px"><a href="/">返回课程</a>'
-        + rhtml + '</div></body></html>', encoding="utf-8")
+    (OUT / "resources.html").write_text(app_page("官方学习资源", rhtml), encoding="utf-8")
 
     library = '<h1>原创听读资料</h1><p class="small">按级别选一篇。先理解大意，再看译文。</p>'
     for level in ("N5", "N4", "N3", "N2"):
@@ -1272,25 +1348,24 @@ def main(daily_by_day=None):
                         % (esc(m["id"]), esc(m["title"]), audio_html, esc(m["text_ja"]),
                            esc(m["audio_text"]),
                            esc(m.get("text_zh") or "请先独立理解，再交会话答疑。")))
-    (OUT / "library.html").write_text(
-        '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" '
-        'content="width=device-width,initial-scale=1"><title>原创听读资料</title>'
-        '<link rel="stylesheet" href="assets/app.css"><div class="wrap" style="max-width:760px">'
-        '<a href="resources.html">返回官方资源</a>' + library + '</div>'
-        '<script src="assets/app.js"></script></html>', encoding="utf-8")
+    (OUT / "library.html").write_text(app_page("原创听读资料", library), encoding="utf-8")
 
-    terms_body = build_terms_html(read_course_data("software_terms.json"), page_practice)
+    practice_pages = {}
+    terms_body = build_terms_html(read_course_data("software_terms.json"), page_practice, practice_pages)
     (OUT / "software-terms.html").write_text(app_page("软件现场词表", terms_body), encoding="utf-8")
-    forms_body = build_word_forms_html(read_course_data("word_forms.json"), page_practice)
+    forms_body = build_word_forms_html(read_course_data("word_forms.json"), page_practice, practice_pages)
     (OUT / "word-forms.html").write_text(app_page("常用词活用与近义辨析", forms_body), encoding="utf-8")
-    wago_practice = (ROOT / "knowledge/seeds/wago-practice.tsv").read_text(encoding="utf-8")
-    wago_body = build_wago_html(wago_words, read_course_data("wago-lexicon.json"), wago_practice)
+    wago_sources = [(SEED / name).read_text(encoding="utf-8")
+                    for name in ("wago-practice.tsv", "wago-homophones.tsv", "wago-related.tsv", "wago-usage.tsv")]
+    wago_body = build_wago_html(wago_words, read_course_data("wago-lexicon.json"), *wago_sources)
     (OUT / "wago.html").write_text(app_page("和语高强度速背", wago_body), encoding="utf-8")
+    for path, page in practice_pages.items():
+        (OUT / path).write_text(page, encoding="utf-8")
     worker = (ROOT / "scripts/course_sw.js").read_text(encoding="utf-8")
     revision = hashlib.sha256((CSS + JS + study_ui.CSS + study_ui.JS + schedule_js
                                + app_css + "".join(app_sources.values()) + home + APP_HEAD + APP_NAV
-                               + review_body + terms_body + forms_body + wago_body + worker + lesson_revision.hexdigest()).encode()).hexdigest()[:12]
-    for page in [OUT / name for name in ("index.html", "review.html", "software-terms.html", "word-forms.html", "wago.html")] + list(OUT.glob("day-*.html")):
+                               + lhtml + rhtml + library + n2_body + "".join(practice_pages.values()) + review_body + "".join(review_practice.values()) + terms_body + forms_body + wago_body + worker + lesson_revision.hexdigest()).encode()).hexdigest()[:12]
+    for page in [OUT / name for name in ("index.html", "review.html", *review_practice, "software-terms.html", "word-forms.html", "wago.html", "resources.html", "listening.html", "library.html", "n2.html")] + list(OUT.glob("day-*.html")) + list(OUT.glob("practice-*.html")):
         page.write_text(page.read_text(encoding="utf-8").replace("__APP_RELEASE__", revision), encoding="utf-8")
     (OUT / "sw.js").write_text(worker.replace("__REVISION__", revision), encoding="utf-8")
     (OUT / "version.json").write_text(json.dumps({"version": revision}), encoding="utf-8")

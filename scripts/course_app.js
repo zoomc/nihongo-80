@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const route = /^\/(?:index\.html|day-(?:00[1-9]|0[12]\d|030)\.html|review\.html|software-terms\.html|word-forms\.html|wago\.html)?$/;
+  const route = /^\/(?:index\.html|(?:day|practice)-(?:00[1-9]|0[12]\d|030)\.html|practice-(?:f0[1-5]|t(?:0[1-9]|1[01]))\.html|(?:resources|listening|library|n2)\.html|review(?:-practice|-mistakes)?\.html|software-terms\.html|word-forms\.html|wago\.html)?$/;
   const main = () => document.querySelector('main');
   let active;
   let request;
@@ -28,7 +28,7 @@
     }
     root.querySelectorAll('.home-weeks details').forEach(group => {
       const day = next || last || 30;
-      group.open = day >= Number(group.dataset.start) && day <= Number(group.dataset.end);
+      group.open = window.matchMedia("(min-width: 900px)").matches || (day >= Number(group.dataset.start) && day <= Number(group.dataset.end));
     });
 
   }
@@ -40,13 +40,17 @@
     const root = main();
     const day = Number(document.body.dataset.day) || 0;
     const path = location.pathname;
-    const current = path === '/review.html' ? 'review' : path === '/software-terms.html' ? 'terms' : 'course';
+    const current = path.startsWith('/review') ? 'review' : path === '/wago.html' ? 'wago'
+      : path === '/software-terms.html' || path.startsWith('/practice-t') ? 'terms' : 'course';
     document.querySelectorAll('.app-nav [data-tab]').forEach(link => {
       if (link.dataset.tab === current) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
     if (day) NHCourse.open(day);
     home(root, signal);
+    // Keep the paired learning/practice view available after the lesson is opened online.
+    const companion = root.querySelector('.daily-learn .practice-entry, .daily-practice .back-link a');
+    if (companion && navigator.serviceWorker?.controller && navigator.onLine) fetch(companion.href, {signal}).catch(() => {});
     window.mountLesson(root, day, window.__PAGE__ || {}, signal);
     function showExtraAnswer(question, choice) {
       const feedback = question.querySelector('[data-extra-feedback]');
@@ -74,12 +78,43 @@
         if (reset) reset.hidden = !section.querySelector('[data-extra-feedback]:not([hidden])');
       }
     }
+    function showExtraStep(section, index, focus = false) {
+      const questions = [...section.querySelectorAll('[data-extra-question]')];
+      section.dataset.position = index;
+      const question = questions[index];
+      questions.forEach(q => { q.hidden = q !== question; });
+      section.querySelector('[data-extra-position]').textContent = question
+        ? `第 ${index + 1} / ${questions.length} 题` : '本组练习完成';
+      section.querySelector('[data-extra-prev]').disabled = index === 0;
+      const next = section.querySelector('[data-extra-next]');
+      next.hidden = !question;
+      next.disabled = !question || question.querySelector('[data-extra-feedback]').hidden;
+      next.textContent = index === questions.length - 1 ? '查看结果' : '下一题';
+      if (focus) question?.querySelector('p').focus({preventScroll: true});
+    }
+    function restoreExtraSteps() {
+      for (const section of root.querySelectorAll('.extra-practice')) {
+        const questions = [...section.querySelectorAll('[data-extra-question]')];
+        const first = questions.findIndex(q => q.querySelector('[data-extra-feedback]').hidden);
+        showExtraStep(section, first < 0 ? questions.length : first);
+      }
+    }
     restoreExtra();
+    restoreExtraSteps();
     window.addEventListener('nh80-learning-change', event => {
       if (event.detail.type !== 'remote') return;
-      if (event.detail.keys.some(key => key.startsWith('extra:'))) restoreExtra();
+      if (event.detail.keys.some(key => key.startsWith('extra:'))) {
+        restoreExtra();
+        restoreExtraSteps();
+      }
     }, {signal});
     root.addEventListener('click', event => {
+      const step = event.target.closest('[data-extra-prev], [data-extra-next]');
+      if (step) {
+        const section = step.closest('.extra-practice');
+        showExtraStep(section, Number(section.dataset.position) + (step.hasAttribute('data-extra-prev') ? -1 : 1), true);
+        return;
+      }
       const reset = event.target.closest('[data-extra-reset]');
       if (reset) {
         const section = reset.closest('.extra-practice');
@@ -89,7 +124,7 @@
           showExtraAnswer(question, null);
         }
         reset.hidden = true;
-        section.querySelector('[data-extra-answer]').focus();
+        showExtraStep(section, 0, true);
         return;
       }
       const choice = event.target.closest('button[data-extra-answer]');
@@ -99,6 +134,8 @@
       showExtraAnswer(question, choice);
       const resetButton = question.closest('.extra-practice')?.querySelector('[data-extra-reset]');
       if (resetButton) resetButton.hidden = false;
+      const section = question.closest('.extra-practice');
+      showExtraStep(section, Number(section.dataset.position));
     }, {signal});
     const wago = root.querySelector('[data-wago]');
     if (wago) {
@@ -114,8 +151,8 @@
       studyScript.then(() => {
         if (!signal.aborted) window.mountStudy();
       }).catch(() => {
-        const review = root.querySelector('#scheduledReview');
-        if (!signal.aborted) review.querySelector('p').textContent = '暂时无法加载复习，请联网后重新打开。';
+        const review = root.querySelector('#scheduledReview p, #wrongDeck p, #dueReviewCount');
+        if (!signal.aborted && review) review.textContent = '暂时无法加载复习，请联网后重新打开。';
       });
     }
   }

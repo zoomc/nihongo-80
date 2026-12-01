@@ -960,7 +960,7 @@ def cmd_validate(args):
         errs.append("语法条目不存在或重复")
     for day in days:
         n = day["day"]
-        expected = len(scenes[n]["quiz"]) if n in scenes else len(day["new_grammar_ids"])
+        expected = len(course.scene_quiz(scenes[n])) if n in scenes else 3 * len(day["new_grammar_ids"])
         if not expected or len(set(day["question_ids"])) != expected:
             errs.append(f"Day {n} 练习题量不正确")
         if sum(block["min"] for block in day["blocks"]) != day["minutes"]:

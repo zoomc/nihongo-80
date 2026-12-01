@@ -281,3 +281,110 @@ main>h1:focus{outline:none}
 .wago-feedback:not(:empty){margin:14px 0 9px}
 .wago-next{width:100%}
 .wago-result{font-size:20px;font-weight:700}
+
+/* Shared study layout */
+:root {
+  --bg:#f3f2e9; --surface:#fffefa; --ink:#182d2a; --muted:#4c605c; --line:#d5ddd2;
+  --accent:#205847; --quiet:#e5eee5; --ja:#254c69; --ko:#705018; --note-bg:#f0ebe0;
+  --cover:#163d35; --cover-ink:#fff9e7; --cover-mark:#94b9a4;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --bg:#141b19; --surface:#1e2925; --ink:#e9f0e8; --muted:#b4c5bd; --line:#384a42;
+    --accent:#a5d8ba; --quiet:#283e34; --ja:#b5d0ef; --ko:#f6cf8b; --note-bg:#34312a;
+    --cover:#264a3e; --cover-ink:#fff9e7; --cover-mark:#9ec6af;
+  }
+}
+html{accent-color:var(--accent);scroll-padding-top:18px}
+::selection{color:var(--ink);background:var(--quiet)}
+.app-nav,.account-panel,.app-nav~.wrap{max-width:1120px;padding-inline:max(18px,env(safe-area-inset-left),env(safe-area-inset-right))}
+.app-nav{gap:.3rem;padding-top:calc(12px + env(safe-area-inset-top))}
+.app-nav a{white-space:nowrap;padding-inline:.75rem}
+.account-panel summary{padding-block:.25rem;min-height:34px}
+.app-nav~.wrap{padding-top:1rem;padding-bottom:calc(3.25rem + env(safe-area-inset-bottom))}
+.app-nav~.wrap main{min-width:0}
+main>h1,.daily-learn h1,.wago h1{font-size:2rem;line-height:1.25;margin:.25rem 0 1.25rem;color:var(--ink)}
+h1.lesson b{display:block;margin-bottom:.4rem;color:var(--accent);font-size:1rem;letter-spacing:.02em}
+.back-link{margin:.25rem 0 .8rem;color:var(--muted);font-size:.92rem}
+.back-link a{text-underline-offset:.2em}
+.btn,.opt{min-height:44px}
+.btn:hover:not(:disabled),.opt:hover{border-color:var(--accent)}
+.course-cover{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;
+  padding:clamp(24px,5vw,64px);background:var(--cover);color:var(--cover-ink);border-radius:16px}
+.course-cover h1{margin:0;font-size:2.85rem;line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+.course-cover p{color:var(--cover-ink);margin:.85rem 0 1.35rem;max-width:29em}
+.course-cover-mark{font:600 3.1rem/.9 "Hiragino Mincho ProN","Yu Mincho",serif;color:var(--cover-mark);padding:.4rem 0 .4rem 1rem;border-inline-start:1px solid currentColor}
+.course-cover .home-start{margin:0;gap:10px;flex-wrap:wrap}
+.course-cover .home-start .btn.primary,.course-cover .home-start .btn{color:#163d35;background:#fff9e7;border-color:#fff9e7}
+.course-cover .home-start .btn:not(.primary){background:transparent;color:var(--cover-ink)}
+.course-cover a:focus-visible{outline-color:var(--cover-ink)}
+.course-directory-title{margin:1.65rem 0 .55rem;font-size:1.3rem}
+.course-tracks{display:grid;gap:12px;margin-bottom:1.4rem}
+.course-tracks section.card{margin:0;padding:12px 14px;border-top:3px solid var(--accent)}
+.course-tracks section:nth-child(2){border-top-color:var(--ko)}
+.course-tracks section:nth-child(3){border-top-color:var(--ja)}
+.course-tracks summary{font-weight:750;min-height:44px;cursor:pointer;padding-block:.45rem}
+.home-lessons{display:block}
+.home-lessons a{border:0;border-radius:0;border-top:1px solid var(--line);color:var(--ink);padding-inline:0}
+.home-lessons a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.22em}
+.daily-learn{max-width:850px;margin-inline:auto;--track:var(--accent)}
+.track-2{--track:var(--ko)}.track-3{--track:var(--ja)}
+.daily-learn h1.lesson b{color:var(--track)}
+section.lesson-content{padding:clamp(14px,3vw,30px)}
+.lesson-content>h2{font-size:1.22rem;margin-bottom:.85rem}
+.lesson-content>p:not(.small){font-weight:650}
+.lesson-content>p,.grammar-note,.usage-note p{max-width:65ch}
+.lesson-content .gcard{padding-block:1.25rem}
+.lesson-content .grammar-transfer,.situation-ko{color:var(--ko);font-weight:700}
+.lesson-content .pattern,.situation-line{color:var(--ja);font-size:1.36rem;line-height:1.52}
+.lesson-content .grammar-trap,.usage-note{background:var(--quiet);padding:.55rem .8rem;border-radius:8px;color:var(--accent)}
+.usage-note{margin:.65rem 0 0}
+.usage-note summary,.oral-practice summary{cursor:pointer;min-height:35px;align-content:center;font-weight:650}
+.usage-note p{margin:.25rem 0 .45rem;color:var(--ink);font-size:.925rem}
+.situation-ko{margin:0 0 .3rem}
+.situation-item .small,.lesson-content .grammar-note{font-size:.92rem}
+.practice-entry{width:min(100%,26rem);display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-weight:700;margin-block:1.1rem}
+.practice-entry span{font-variant-numeric:tabular-nums;font-weight:500}
+.daily-learn>.practice-entry{margin-bottom:2.5rem}
+.practice-shell{max-width:730px;margin-inline:auto}
+.practice-shell h1{line-height:1.3;font-size:1.75rem;margin:.4rem 0 1.4rem}
+.practice-shell h1 span{display:block;color:var(--muted);font-size:.96rem;margin-top:.4rem;font-weight:500}
+.practice-shell #questions{padding:clamp(15px,4vw,32px)}
+.practice-meter{padding-bottom:1rem}
+.practice-meter progress{width:100%;height:.55rem;display:block;border:0}
+.practice-position,.practice-meter .qscore{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.95rem}
+.practice-shell .q{border:0;padding-top:0}
+.practice-shell .prompt,.practice-shell [data-extra-question]>p:first-child{font-size:1.12rem;font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere}
+.practice-shell .opts,.practice-shell .extra-options{display:grid;grid-template-columns:1fr;margin-block:.85rem;gap:.5rem}
+.practice-shell .opt{text-align:left;min-height:46px;padding:.6rem .8rem;overflow-wrap:anywhere}
+.practice-step{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1rem}
+.practice-step button{flex:1 1 5rem}
+.oral-practice,.practice-shell>.extra-practice{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1rem;margin-block:1rem}
+.wago{--wago-ja:var(--ja);--wago-note:var(--accent);max-width:850px}
+.wago-gloss{border:1px solid var(--line);border-radius:12px;padding:clamp(12px,3vw,24px);margin-bottom:14px}
+.wago-note{color:var(--wago-note);background:var(--quiet);padding:.55rem .7rem;border-radius:8px}
+.wago-flip [lang=ko]{color:var(--ko)}
+.wago-reading{color:var(--ja)}
+.wago-contrast strong,.wago-related strong{display:block;color:var(--wago-note);margin:.85rem 0 .2rem}
+.wago-related ul,.wago-contrast ul{margin:.2rem 0 0;padding-inline-start:1.15rem}
+.wago-related li,.wago-contrast li{padding:.24rem 0;overflow-wrap:anywhere}
+.wago-related [lang=ko],.wago-contrast [lang=ko]{color:var(--ko)}
+@media (min-width:900px){.course-tracks{grid-template-columns:repeat(3,minmax(0,1fr))}.course-cover h1{font-size:3.8rem}}
+@media (max-width:475px){.course-cover h1{font-size:2.25rem}.course-cover-mark{font-size:2rem;padding-left:.5rem}.app-nav a{padding-inline:.55rem}.practice-step{gap:.4rem}.scope-fab{right:max(12px,env(safe-area-inset-right))}}
+.lesson-subheading{font-size:1rem;color:var(--track);margin:1.25rem 0 0;padding:.55rem .75rem;border-radius:8px;background:var(--quiet)}
+.lesson-content .pattern,.lesson-content .conn{color:var(--ja)}
+.study-deck,.study-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.study-choice,.study-bar button,.study-filters button,.study-rates button{min-height:44px;border-color:var(--line);color:var(--ink);background:var(--surface)}
+.study-filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.study-muted{color:var(--muted)}
+.recall-prompt,.study-deck p{white-space:pre-line}
+.wago-related-set{padding:.35rem .65rem;background:var(--quiet);border-radius:8px;margin:.4rem 0}
+.wago-contrast p,.wago-related-set p{margin:.2rem 0}
+.wago-usage{margin:.9rem 0;color:var(--ink);border-top:1px solid var(--line);padding-top:.6rem}
+.wago-usage strong{color:var(--wago-note);font-size:.9rem}
+.wago-usage p{margin:.2rem 0;color:var(--muted)}
+.wago-usage p[lang=ja]{color:var(--wago-ja);font-size:1.06rem;font-weight:650}
+.practice-meter progress,.wago-quiz-progress{appearance:none;border-radius:20px;overflow:hidden;background:var(--line)}
+.practice-meter progress::-webkit-progress-bar,.wago-quiz-progress::-webkit-progress-bar{background:var(--line)}
+.practice-meter progress::-webkit-progress-value,.wago-quiz-progress::-webkit-progress-value{background:var(--accent)}
+.practice-meter progress::-moz-progress-bar,.wago-quiz-progress::-moz-progress-bar{background:var(--accent)}

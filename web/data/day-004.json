@@ -215,6 +215,60 @@
    "ko_pron": "～마쇼우 / ～마센카"
   },
   {
+   "id": "G0033",
+   "pattern": "～が ほしい",
+   "meaning_zh": "想要（某物）",
+   "connection": "名詞 + が + ほしい（です）",
+   "usage": "表说话人想要某物；对象用 が，不是 を；第三人称用 ほしがる",
+   "register_note": "ほしい 口语常见；正式请求可用 いただきたい。",
+   "examples": [
+    {
+     "ja": "新しいパソコンがほしいです。",
+     "zh": "想要新电脑。",
+     "vocab_ids": [
+      "V0129",
+      "V0088"
+     ],
+     "ko": "새 컴퓨터를 갖고 싶어요."
+    }
+   ],
+   "prerequisites": [
+    "G0007"
+   ],
+   "compare": [
+    {
+     "id": "G0031",
+     "diff": "ほしい 想要「物」+が；たい 想要「做动作」，两者对象不同"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "パソコンを ほしいです。",
+     "why": "ほしい 的对象用 が（パソコンがほしい），不用 を。",
+     "fix": "パソコンがほしいです。",
+     "learner": "zh"
+    },
+    {
+     "wrong": "ほしいだ。",
+     "why": "ほしい 是い形容词型，结句加 です，不加 だ。",
+     "fix": "ほしいです。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "tags": [
+    "desire"
+   ],
+   "source_ids": [
+    "S000"
+   ],
+   "review_status": "self_reviewed",
+   "provenance": "self_reviewed",
+   "ko_equiv": "N을/를 갖고 싶다 / N이/가 필요하다",
+   "ko_diff": "우산을 갖고 싶어요 用 을/를，日语 傘がほしいです 用 が。也能问对方想要什么：何がほしいですか。",
+   "ko_pron": "～가 호시이"
+  },
+  {
    "id": "G0039",
    "pattern": "～ことが できる",
    "meaning_zh": "会／能…（可能迂说）",
@@ -496,126 +550,495 @@
    "ko_equiv": "-아/어 주시겠어요?",
    "ko_diff": "韩语敬语请求用주시겠어요，比주세요客气；日语いただけませんか用否定疑问，韩语用肯定疑问加시겠。",
    "ko_pron": "V테 + 이타다케마센카 / 모라에마센카"
+  },
+  {
+   "id": "G0106",
+   "pattern": "〜ことはない",
+   "meaning_zh": "不必…；用不着…",
+   "connection": "动词辞书形 + ことはない",
+   "usage": "告诉对方没有某种必要，常用来安慰。",
+   "register_note": "口语书面均可，语气平和。",
+   "examples": [
+    {
+     "ja": "簡単な手術ですから、そんなに心配することはありませんよ。",
+     "zh": "只是个小手术，不必那么担心。",
+     "ko": "간단한 수술이니 그렇게 걱정할 필요는 없어요."
+    },
+    {
+     "ja": "駅までは歩いて五分だから、タクシーを使うことはない。",
+     "zh": "到车站走路五分钟，用不着打车。",
+     "ko": "역까지 걸어서 오 분이니까 택시를 탈 필요는 없어."
+    },
+    {
+     "ja": "一回失敗したくらいで、あきらめることはないよ。",
+     "zh": "只失败了一次，没必要放弃。",
+     "ko": "한 번 실패했다고 포기할 필요는 없어."
+    }
+   ],
+   "prerequisites": [
+    "G0023"
+   ],
+   "compare": [
+    {
+     "id": "G0047",
+     "diff": "なくてもいい 是“不做也行”，ことはない 是“没有那个必要”，更强调劝慰。"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "そんなに心配しことはありません。",
+     "why": "ことはない 前接辞书形 心配する，不接ます形词干 心配し。",
+     "fix": "心配することはありません",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N3",
+   "ko_equiv": "-(으)ㄹ 필요는 없다",
+   "ko_diff": "韩语「-ㄹ 필요는 없다」直译“没有必要”；日语「ことはない」还隐含“你想多了”的安慰，语气更主观。",
+   "notes": "",
+   "tags": [
+    "necessity",
+    "negation",
+    "advice"
+   ],
+   "source_ids": [
+    "S900"
+   ],
+   "review_status": "ai_draft",
+   "provenance": "OpenJLPT CC-BY-SA-4.0",
+   "license": "CC-BY-SA-4.0",
+   "ko_pron": "〜코토와나이"
+  },
+  {
+   "id": "G0216",
+   "pattern": "〜おう / 〜よう",
+   "meaning_zh": "…吧；我要…",
+   "connection": "五段动词词尾改お段+う；一段动词去る+よう；する→しよう；来る→来よう",
+   "usage": "表示提议、劝诱或说话人自己的意志，口语中常用于自言自语。",
+   "register_note": "普通体；礼貌体用「〜ましょう」。",
+   "examples": [
+    {
+     "ja": "疲れたね。少し休もう。",
+     "zh": "累了吧，稍微休息一下吧。",
+     "ko": "피곤하네. 좀 쉬자."
+    },
+    {
+     "ja": "週末、一緒に映画を見ようよ。",
+     "zh": "周末一起去看电影吧。",
+     "ko": "주말에 같이 영화 보자."
+    },
+    {
+     "ja": "よし、今日から毎日日記を書こう。",
+     "zh": "好，从今天起我每天写日记。",
+     "ko": "좋아, 오늘부터 날마다 일기를 쓰자."
+    }
+   ],
+   "prerequisites": [
+    "G0023"
+   ],
+   "compare": [
+    {
+     "id": "G0217",
+     "diff": "意志形 独立表提议或决心，(よ)うと思う 表正在考虑"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "週末、一緒に映画を見ろうよ。",
+     "why": "見る 是上一段动词，“…吧”的形式是 見よう，不是 見ろう。",
+     "fix": "週末、一緒に映画を見ようよ。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N4",
+   "ko_equiv": "-자 / -(으)ㄹ게",
+   "ko_diff": "韩语 -자 表提议，-(으)ㄹ게 表说话人意志；日语同一个意志形兼表两者，靠语境和语气区分。",
+   "notes": "",
+   "tags": [
+    "conjugation",
+    "invitation",
+    "intention"
+   ],
+   "source_ids": [
+    "S900"
+   ],
+   "review_status": "ai_draft",
+   "provenance": "OpenJLPT CC-BY-SA-4.0",
+   "license": "CC-BY-SA-4.0",
+   "ko_pron": "〜오우 / 〜요우"
+  },
+  {
+   "id": "G0294",
+   "pattern": "〜てはいられない",
+   "pattern_kana": "",
+   "meaning_zh": "不能再继续…",
+   "ko_equiv": "하고만 있을 수 없다 / 할 때가 아니다",
+   "connection": "动词て形＋はいられない",
+   "usage": "",
+   "ko_diff": "常指处境使人不能保持原状态。用「黙ってはいられない」强调不能再沉默，用「言わずにはいられない」强调忍不住开口。",
+   "examples": [
+    {
+     "ja": "締め切りが迫っているので、のんびりしてはいられない。",
+     "en": "The deadline is approaching, so I can't afford to take it easy.",
+     "zh": "截止时间近了，不能再悠哉下去了。",
+     "ko": "마감이 다가와서 느긋하게 있을 수 없다."
+    },
+    {
+     "ja": "困っている人を見ると、黙ってはいられない性格だ。",
+     "en": "I'm the type who can't stay quiet when I see someone in trouble.",
+     "zh": "我是那种看到别人遇到困难就没法保持沉默的人。",
+     "ko": "곤란한 사람을 보면 가만히 있지 못하는 성격이다."
+    }
+   ],
+   "tags": [
+    "negation",
+    "necessity"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "黙りはいられない",
+     "why": "てはいられない 前接て形 黙って；黙り 是ます形词干。",
+     "fix": "黙ってはいられない",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "te-wa-irarenai",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜테하이라레나이"
+  },
+  {
+   "id": "G0295",
+   "pattern": "〜ものか",
+   "pattern_kana": "",
+   "meaning_zh": "绝不会…",
+   "ko_equiv": "할 리가 있나 / 절대로 안 하겠다",
+   "connection": "动词辞书形／い形容词＋ものか；な形容词＋な＋ものか",
+   "usage": "",
+   "ko_diff": "强烈反问用来否定或拒绝，口语也说「もんか」。「二度と行くものか」对应「다시는 가나 봐라」。",
+   "examples": [
+    {
+     "ja": "あんな失礼な店には、二度と行くものか。",
+     "en": "No way am I ever going to that rude shop again.",
+     "zh": "那家店那么无礼，我绝不会再去。",
+     "ko": "그렇게 무례한 가게에 다시는 갈까 보냐."
+    },
+    {
+     "ja": "一度や二度失敗したくらいで、諦めるもんか。",
+     "en": "As if I'd give up just because I failed once or twice.",
+     "zh": "我怎么可能因为失败了一两次就放弃？",
+     "ko": "한두 번 실패했다고 포기할 줄 알아?"
+    }
+   ],
+   "tags": [
+    "negation",
+    "emphasis",
+    "emotion"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "あんな店には二度と行かないものか。",
+     "why": "ものか 本身已表强烈否定，前面用肯定形 行くものか，不要再加 ない。",
+     "fix": "あんな店には二度と行くものか。",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "mono-ka",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜모노카"
+  },
+  {
+   "id": "G0296",
+   "pattern": "〜ものなら",
+   "pattern_kana": "",
+   "meaning_zh": "如果能…的话",
+   "ko_equiv": "할 수만 있다면",
+   "connection": "动词可能形＋ものなら",
+   "usage": "",
+   "ko_diff": "表达难以实现的愿望时，先把日语动词改成可能形，如 行く→行ける。另有「失敗しようものなら」的不同构式，表示一旦发生就会有严重后果。",
+   "examples": [
+    {
+     "ja": "できるものなら、学生時代に戻ってもう一度やり直したい。",
+     "en": "If only I could, I'd go back to my student days and do it all over again.",
+     "zh": "如果真有可能，我想回到学生时代从头再来一次。",
+     "ko": "그럴 수만 있다면 학창 시절로 돌아가 다시 시작하고 싶다."
+    },
+    {
+     "ja": "行けるものなら行きたいが、その日はどうしても仕事を休めない。",
+     "en": "I'd go if I could, but I just can't take that day off work.",
+     "zh": "要是去得了我也想去，可那天实在没法请假。",
+     "ko": "갈 수만 있다면 가고 싶지만 그날은 도저히 일을 쉴 수 없다."
+    }
+   ],
+   "tags": [
+    "condition",
+    "wish"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "行くものなら行きたい",
+     "why": "「如果能去」要用可能形：行けるものなら。",
+     "fix": "行けるものなら行きたい",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "mono-nara",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜모노나라"
+  },
+  {
+   "id": "G0297",
+   "pattern": "〜くらいなら / 〜ぐらいなら",
+   "pattern_kana": "",
+   "meaning_zh": "与其…宁可…",
+   "ko_equiv": "하느니 차라리",
+   "connection": "动词辞书形 + くらいなら / 动词辞书形 + ぐらいなら",
+   "usage": "",
+   "ko_diff": "前项是说话人认为更糟的选项，常与后项的「ほうがいい／ましだ」配对。「ぐらいなら」口径相同。",
+   "examples": [
+    {
+     "ja": "あんな人に頭を下げるくらいなら、会社を辞めたほうがましだ。",
+     "en": "I'd rather quit my job than bow my head to someone like him.",
+     "zh": "与其向那种人低头，我宁可辞职。",
+     "ko": "그런 사람에게 고개를 숙이느니 회사를 그만두는 게 낫다."
+    },
+    {
+     "ja": "途中で投げ出すぐらいなら、最初から引き受けないほうがいい。",
+     "en": "If you're going to give up halfway, it's better not to take it on in the first place.",
+     "zh": "与其半途撂挑子，还不如从一开始就别接。",
+     "ko": "중간에 내팽개칠 바에는 처음부터 맡지 않는 게 낫다."
+    }
+   ],
+   "tags": [
+    "comparison",
+    "condition"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "謝るくらいで、辞めたほうがましだ",
+     "why": "两害相权用 くらいなら（与其…宁可）；くらいで 是“仅凭这点程度”。",
+     "fix": "謝るくらいなら、辞めたほうがましだ",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "kurai-nara-gurai-nara",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜쿠라이나라 / 〜구라이나라"
+  },
+  {
+   "id": "G0309",
+   "pattern": "〜からには",
+   "pattern_kana": "",
+   "meaning_zh": "既然已经…就应…",
+   "ko_equiv": "…한 이상 / …하기로 한 이상",
+   "connection": "动词普通形 / 名词 + である + からには",
+   "usage": "",
+   "ko_diff": "常见于对同一件事表明决心、义务或应有的态度。「以上」在许多语境相近，公告式书面陈述通常更适合「以上」。",
+   "examples": [
+    {
+     "ja": "オリンピックに出るからには、メダルを狙いたい。",
+     "en": "Since I'm competing in the Olympics, I want to go for a medal.",
+     "zh": "既然要参加奥运会，我就想争取拿奖牌。",
+     "ko": "올림픽에 나가는 이상 메달을 노리고 싶다."
+    },
+    {
+     "ja": "自分で決めたからには、途中で投げ出すわけにはいかない。",
+     "en": "Since I decided on this myself, I can't just give up halfway.",
+     "zh": "既然是我自己决定的，就不能半途而废。",
+     "ko": "내가 결정한 이상 중간에 내팽개칠 수는 없다."
+    }
+   ],
+   "tags": [
+    "reason",
+    "intention"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "自分で決めからには",
+     "why": "已经做出的决定用た形：決めたからには。",
+     "fix": "自分で決めたからには",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "kara-ni-wa",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜카라니와"
+  },
+  {
+   "id": "G0325",
+   "pattern": "〜ようでは",
+   "pattern_kana": "",
+   "meaning_zh": "再这样…的话就糟了",
+   "ko_equiv": "이런 식이라면 / …하는 정도라면",
+   "connection": "动词普通形 + ようでは",
+   "usage": "",
+   "ko_diff": "先举一件令人担忧的事，再给负面评价或预判。比「なら」多一层照此下去会不妙的语气。",
+   "examples": [
+    {
+     "ja": "こんな簡単なミスをするようでは、大きな仕事は任せられない。",
+     "en": "If you make simple mistakes like this, we can't trust you with big jobs.",
+     "zh": "如果连这么简单的错误都犯，就没法把重要工作交给你。",
+     "ko": "이렇게 쉬운 데서 실수하는 식이면 큰일을 맡길 수 없다."
+    },
+    {
+     "ja": "毎朝遅刻しているようでは、信頼を得られないよ。",
+     "en": "If you're late every morning, you won't earn anyone's trust.",
+     "zh": "每天早上都迟到的话，就赢不了别人的信任。",
+     "ko": "매일 아침 지각하는 식이면 신뢰를 얻을 수 없어."
+    }
+   ],
+   "tags": [
+    "condition",
+    "criticism"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "ミスをするのようでは困る",
+     "why": "ようでは 前接动词普通形，不加 の。",
+     "fix": "ミスをするようでは困る",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "you-de-wa",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜요우데와"
+  },
+  {
+   "id": "G0336",
+   "pattern": "〜に越したことはない",
+   "pattern_kana": "〜にこしたことはない",
+   "meaning_zh": "最好还是…",
+   "ko_equiv": "…하면 더 좋다 / …하는 게 상책이다",
+   "connection": "动词普通形／い形容词／な形容词词干／名词＋に越したことはない",
+   "usage": "",
+   "ko_diff": "这是说风险更小或更理想，未必是硬要求。「早いに越したことはない」相当于“能早一点最好”。",
+   "examples": [
+    {
+     "ja": "どんなに健康でも、定期的に検診を受けるに越したことはない。",
+     "en": "No matter how healthy you are, it's best to get regular checkups.",
+     "zh": "哪怕身体再好，也最好定期体检。",
+     "ko": "아무리 건강해도 정기적으로 검진을 받는 게 가장 좋다."
+    },
+    {
+     "ja": "旅行の荷物は、軽いに越したことはない。",
+     "en": "When you travel, the lighter your luggage, the better.",
+     "zh": "旅行的行李还是轻一点好。",
+     "ko": "여행 짐은 가벼울수록 좋다."
+    }
+   ],
+   "tags": [
+    "advice",
+    "suggestion"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "早くに越したことはない",
+     "why": "形容词用普通形：早いに越したことはない。",
+     "fix": "早いに越したことはない",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ni-koshita-koto-wa-nai",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜니코시타코토와나이"
+  },
+  {
+   "id": "G0348",
+   "pattern": "〜ほかない",
+   "pattern_kana": "",
+   "meaning_zh": "只好…",
+   "ko_equiv": "…할 수밖에 없다",
+   "connection": "动词辞书形 + ほかない / 动词辞书形 + よりほかない",
+   "usage": "",
+   "ko_diff": "表示没有可行的替代方案。后缀可用「ほかない／よりほかない」，意思接近「しかない」，语体略书面。",
+   "examples": [
+    {
+     "ja": "終電を逃してしまったので、タクシーで帰るほかない。",
+     "en": "I've missed the last train, so I have no choice but to take a taxi home.",
+     "zh": "错过了末班车，只好坐出租车回去。",
+     "ko": "막차를 놓쳐서 택시를 타고 귀가할 수밖에 없다."
+    },
+    {
+     "ja": "自分で決めた道なのだから、前に進むよりほかない。",
+     "en": "It's the path I chose, so there's nothing to do but keep going.",
+     "zh": "既然路是自己选的，就只好继续走下去。",
+     "ko": "스스로 선택한 길이니 앞으로 나아가는 수밖에 없다."
+    }
+   ],
+   "tags": [
+    "obligation",
+    "decision"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "待ったほかない",
+     "why": "只剩“等”这一条路时，接辞书形 待つ：待つほかない。",
+     "fix": "待つほかない",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "hoka-nai",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜호카나이"
   }
  ],
  "questions": [
   {
-   "id": "C30-004-G0029",
-   "qid": "C30-004-G0029",
+   "id": "C30-004-G0073-1",
+   "qid": "C30-004-G0073-1",
    "type": "mcq",
-   "prompt": "「这里禁止拍照。」请选择表示禁止的说法。\nここで写真を（　）。",
+   "prompt": "한국어 「-아/어 주시겠어요?」에 해당하는 일본어 문형은?",
    "options": [
-    "撮らなくてもいいです",
-    "撮ってもいいです",
-    "撮れるかもしれません",
-    "撮ってはいけません"
+    "V ます形(去ます) + かねない / かねる",
+    "V辞書形/Vている/Vた形 + ところ(だ/に/を/で)",
+    "〜ように言う / 〜ように頼む",
+    "Vて + いただけませんか / もらえませんか"
    ],
-   "h": "5a119506",
+   "h": "5c6b618c",
    "oh": [
-    "7c3b4bb3",
-    "bc7810e",
-    "3c54924e",
-    "5a119506"
-   ],
-   "day": 4,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
-    "G0029"
-   ]
-  },
-  {
-   "id": "C30-004-G0031",
-   "qid": "C30-004-G0031",
-   "type": "mcq",
-   "prompt": "「据观察，弟弟很想去游乐园。」请选择描述他人表现出来的愿望的表达。\n弟は遊園地に（　）。",
-   "options": [
-    "行きたがっています",
-    "行きたいでしょうか",
-    "行ってほしいです",
-    "行かされたそうです"
-   ],
-   "h": "e79bdefd",
-   "oh": [
-    "e79bdefd",
-    "82d42a3b",
-    "7f1337fc",
-    "9e9ec171"
-   ],
-   "day": 4,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
-    "G0031"
-   ]
-  },
-  {
-   "id": "C30-004-G0047",
-   "qid": "C30-004-G0047",
-   "type": "mcq",
-   "prompt": "「明天可以不来。」请选择表示免除义务的表达。\n明日は（　）。",
-   "options": [
-    "来なければなりません",
-    "来てはいけません",
-    "来なくてはいけません",
-    "来なくてもいいです"
-   ],
-   "h": "e856269b",
-   "oh": [
-    "f5d437db",
-    "ccd0c168",
-    "dbfe7599",
-    "e856269b"
-   ],
-   "day": 4,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
-    "G0047"
-   ]
-  },
-  {
-   "id": "C30-004-G0060",
-   "qid": "C30-004-G0060",
-   "type": "mcq",
-   "prompt": "「我希望你别在这里抽烟。」请选择表达希望对方不做某事的形式。\nここでは（　）。",
-   "options": [
-    "たばこを吸いたくないです",
-    "たばこを吸わないでほしいです",
-    "たばこを吸いたがっています",
-    "たばこを吸わせてほしいです"
-   ],
-   "h": "27c3e97d",
-   "oh": [
-    "7f62a757",
-    "27c3e97d",
-    "3cf346fe",
-    "f40b2a3b"
-   ],
-   "day": 4,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
-    "G0060"
-   ]
-  },
-  {
-   "id": "C30-004-G0073",
-   "qid": "C30-004-G0073",
-   "type": "mcq",
-   "prompt": "「能请您把窗户关上吗？」请选择向长辈礼貌地提出请求的形式。\n窓を閉めて（　）。",
-   "options": [
-    "もらったそうです",
-    "くださいませんでした",
-    "くださいましたか",
-    "いただけませんか"
-   ],
-   "h": "f240d306",
-   "oh": [
-    "ec6b08f5",
-    "9aa1e35c",
-    "83d473ca",
-    "f240d306"
+    "3156ed2e",
+    "e23735f2",
+    "d9f8cee6",
+    "5c6b618c"
    ],
    "day": 4,
    "group": "grammar",
@@ -625,28 +1048,228 @@
    ]
   },
   {
-   "id": "C30-004-G0046",
-   "qid": "C30-004-G0046",
+   "id": "C30-004-G0297-2",
+   "qid": "C30-004-G0297-2",
    "type": "mcq",
-   "prompt": "「现在必须出发。」请选择完整的义务表达。\nもう（　）。",
+   "prompt": "请选择「〜くらいなら / 〜ぐらいなら」所用句型的主要含义。",
    "options": [
-    "出発しなければなりません",
-    "出発するかもしれません",
-    "出発しなければいいです",
-    "出発しなくてもいいです"
+    "与其…宁可…",
+    "唯有…才…",
+    "即使…也无济于事",
+    "即使…也…"
    ],
-   "h": "d2ac4c2d",
+   "h": "910d3259",
    "oh": [
-    "d2ac4c2d",
-    "b72f306d",
-    "b2b57eb7",
-    "9d9c29ad"
+    "910d3259",
+    "dc47a982",
+    "905e5fb9",
+    "f4b0654a"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0297"
+   ]
+  },
+  {
+   "id": "C30-004-G0297",
+   "qid": "C30-004-G0297",
+   "type": "mcq",
+   "prompt": "使わないものを無理に買う（　）、そのお金を貯金したほうがいい。",
+   "options": [
+    "ばかりに",
+    "くらいなら",
+    "ことから",
+    "に際して"
+   ],
+   "h": "9dfd38e6",
+   "oh": [
+    "eae22bbb",
+    "9dfd38e6",
+    "96b53812",
+    "a7c3ff4e"
    ],
    "day": 4,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
-    "G0046"
+    "G0297"
+   ]
+  },
+  {
+   "id": "C30-004-G0309-1",
+   "qid": "C30-004-G0309-1",
+   "type": "mcq",
+   "prompt": "한국어 「…한 이상 / …하기로 한 이상」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜以上（は）",
+    "〜ばかりに",
+    "〜につき",
+    "〜からには"
+   ],
+   "h": "ca391d0d",
+   "oh": [
+    "6157de4",
+    "192b7e25",
+    "cdf570c3",
+    "ca391d0d"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0309"
+   ]
+  },
+  {
+   "id": "C30-004-G0047-1",
+   "qid": "C30-004-G0047-1",
+   "type": "mcq",
+   "prompt": "한국어 「-지 않아도 되다」에 해당하는 일본어 문형은?",
+   "options": [
+    "～なくても いい",
+    "〜ば",
+    "普通形 + んです / のだ",
+    "〜のに（purpose）"
+   ],
+   "h": "87fa5322",
+   "oh": [
+    "87fa5322",
+    "813605f1",
+    "98ffc34a",
+    "4e8296c1"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0047"
+   ]
+  },
+  {
+   "id": "C30-004-G0295",
+   "qid": "C30-004-G0295",
+   "type": "mcq",
+   "prompt": "もう二度とあんな思いはしたくない。あの人の言うことを信じる（　）。",
+   "options": [
+    "ものか",
+    "ものなら",
+    "ことから",
+    "に違いない"
+   ],
+   "h": "a458ad0e",
+   "oh": [
+    "a458ad0e",
+    "b200ded8",
+    "96b53812",
+    "722e8795"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0295"
+   ]
+  },
+  {
+   "id": "C30-004-G0296-1",
+   "qid": "C30-004-G0296-1",
+   "type": "mcq",
+   "prompt": "한국어 「할 수만 있다면」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ものなら",
+    "たとえ〜ても",
+    "〜てからでないと",
+    "〜ようでは"
+   ],
+   "h": "8bf65062",
+   "oh": [
+    "8bf65062",
+    "f7aff096",
+    "3d0dfc62",
+    "e6f85913"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0296"
+   ]
+  },
+  {
+   "id": "C30-004-G0336-2",
+   "qid": "C30-004-G0336-2",
+   "type": "mcq",
+   "prompt": "选择语序正确的一句：越したことはない／早いに／返事は／できるだけ",
+   "options": [
+    "越したことはない早いにできるだけ返事は。",
+    "返事はできるだけ早いに越したことはない。",
+    "返事は早いにできるだけ越したことはない。",
+    "できるだけ越したことはない早いに返事は。"
+   ],
+   "h": "d36be123",
+   "oh": [
+    "acb543cb",
+    "d36be123",
+    "d5616c0b",
+    "bea0c097"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0336"
+   ]
+  },
+  {
+   "id": "C30-004-G0336",
+   "qid": "C30-004-G0336",
+   "type": "mcq",
+   "prompt": "台風の進路はまだ分からないが、水だけでも早めに用意しておく（　）。",
+   "options": [
+    "に越したことはない",
+    "には当たらない",
+    "に限らず",
+    "にほかならない"
+   ],
+   "h": "50355a20",
+   "oh": [
+    "50355a20",
+    "a8e8af16",
+    "94cba54d",
+    "14031ed3"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0336"
+   ]
+  },
+  {
+   "id": "C30-004-G0060-2",
+   "qid": "C30-004-G0060-2",
+   "type": "mcq",
+   "prompt": "请选择「N に Vて ほしい / Vないで ほしい」所用句型的主要含义。",
+   "options": [
+    "希望（别人）做…／希望别…",
+    "…下去／…起来（趋势）；去…再来／…过来（移动）",
+    "（人为地）已经…着；事先做好了…",
+    "（第三人称）想做…"
+   ],
+   "h": "577ca39",
+   "oh": [
+    "577ca39",
+    "40ef5b4",
+    "35d20238",
+    "d20d98a"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0060"
    ]
   },
   {
@@ -675,28 +1298,1053 @@
    ]
   },
   {
-   "id": "C30-004-G0039",
-   "qid": "C30-004-G0039",
+   "id": "C30-004-G0325",
+   "qid": "C30-004-G0325",
    "type": "mcq",
-   "prompt": "「能用日语打电话。」请选择在「ことができます」前的动词形式。\n日本語で電話を（　）ことができます。",
+   "prompt": "基本の手順さえ覚えていない（　）、一人で作業を任せることはできない。",
    "options": [
-    "かける",
-    "かけます",
-    "かけて",
-    "かけた"
+    "ようでは",
+    "にしては",
+    "からこそ",
+    "かのように"
    ],
-   "h": "4b75027e",
+   "h": "a493699",
    "oh": [
-    "4b75027e",
-    "ed09be1c",
-    "a87594e5",
-    "9f7586ba"
+    "a493699",
+    "706b2fd4",
+    "dd2adab9",
+    "ef4c1b2f"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0325"
+   ]
+  },
+  {
+   "id": "C30-004-G0073-2",
+   "qid": "C30-004-G0073-2",
+   "type": "mcq",
+   "prompt": "请选择「Vて + いただけませんか / もらえませんか」所用句型的主要含义。",
+   "options": [
+    "正要…／正在…／刚…；在…时候；…之际",
+    "能否请您…（很礼貌的请求）",
+    "让…做；转告…",
+    "难保不会…、恐怕会…／难以…、不便…"
+   ],
+   "h": "74d9212d",
+   "oh": [
+    "2bcac3c9",
+    "74d9212d",
+    "36fa7083",
+    "3bcca7b0"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0073"
+   ]
+  },
+  {
+   "id": "C30-004-G0294-1",
+   "qid": "C30-004-G0294-1",
+   "type": "mcq",
+   "prompt": "한국어 「하고만 있을 수 없다 / 할 때가 아니다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜どころではない",
+    "〜ずに済む / 〜ないで済む",
+    "〜まい",
+    "〜てはいられない"
+   ],
+   "h": "92c7907f",
+   "oh": [
+    "49aaa82a",
+    "e8512be6",
+    "30b080e1",
+    "92c7907f"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0294"
+   ]
+  },
+  {
+   "id": "C30-004-G0294",
+   "qid": "C30-004-G0294",
+   "type": "mcq",
+   "prompt": "もうすぐ試験なのに、何もしないで遊ん（　）。",
+   "options": [
+    "でいればよい",
+    "ではじめて分かる",
+    "でばかりいたい",
+    "ではいられない"
+   ],
+   "h": "bdd2573e",
+   "oh": [
+    "e2ef3526",
+    "e9747e92",
+    "ed0ec04e",
+    "bdd2573e"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0294"
+   ]
+  },
+  {
+   "id": "C30-004-G0031-2",
+   "qid": "C30-004-G0031-2",
+   "type": "mcq",
+   "prompt": "请选择「～たい / ～たがる」所用句型的主要含义。",
+   "options": [
+    "想（做）…／（第三人称）想…",
+    "正在…／…着（结果状态）",
+    "想要（某物）",
+    "去／来做…"
+   ],
+   "h": "67e38dd",
+   "oh": [
+    "67e38dd",
+    "3dc8504a",
+    "6f151a0b",
+    "762e1c02"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0031"
+   ]
+  },
+  {
+   "id": "C30-004-G0348-2",
+   "qid": "C30-004-G0348-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ほかない」所用句型的主要含义。",
+   "options": [
+    "历时…；遍及…",
+    "既然…就…",
+    "只好…",
+    "仅限于…"
+   ],
+   "h": "cbd12106",
+   "oh": [
+    "98efdbdd",
+    "74551aa",
+    "cbd12106",
+    "682b39c8"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0348"
+   ]
+  },
+  {
+   "id": "C30-004-G0060",
+   "qid": "C30-004-G0060",
+   "type": "mcq",
+   "prompt": "「我希望你别在这里抽烟。」请选择表达希望对方不做某事的形式。\nここでは（　）。",
+   "options": [
+    "たばこを吸いたくないです",
+    "たばこを吸わないでほしいです",
+    "たばこを吸いたがっています",
+    "たばこを吸わせてほしいです"
+   ],
+   "h": "27c3e97d",
+   "oh": [
+    "7f62a757",
+    "27c3e97d",
+    "3cf346fe",
+    "f40b2a3b"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0060"
+   ]
+  },
+  {
+   "id": "C30-004-G0325-1",
+   "qid": "C30-004-G0325-1",
+   "type": "mcq",
+   "prompt": "한국어 「이런 식이라면 / …하는 정도라면」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜たところで",
+    "〜ようでは",
+    "〜もかまわず",
+    "〜っぱなし"
+   ],
+   "h": "e6f85913",
+   "oh": [
+    "ae605705",
+    "e6f85913",
+    "aa0f021f",
+    "f5045a9c"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0325"
+   ]
+  },
+  {
+   "id": "C30-004-G0031-1",
+   "qid": "C30-004-G0031-1",
+   "type": "mcq",
+   "prompt": "한국어 「-고 싶다 / -고 싶어 하다」에 해당하는 일본어 문형은?",
+   "options": [
+    "～に 行く / 来る（移动目的）",
+    "～て いる",
+    "～が ほしい",
+    "～たい / ～たがる"
+   ],
+   "h": "baec2959",
+   "oh": [
+    "41502a10",
+    "e3816808",
+    "a84fe8d7",
+    "baec2959"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0031"
+   ]
+  },
+  {
+   "id": "C30-004-G0309",
+   "qid": "C30-004-G0309",
+   "type": "mcq",
+   "prompt": "やると約束した（　）、最後まで責任を持ってやろう。",
+   "options": [
+    "からには",
+    "かのように",
+    "ところで",
+    "ばかりに"
+   ],
+   "h": "abe2bfb",
+   "oh": [
+    "abe2bfb",
+    "ef4c1b2f",
+    "84d9eb5c",
+    "eae22bbb"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0309"
+   ]
+  },
+  {
+   "id": "C30-004-G0296-2",
+   "qid": "C30-004-G0296-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ものなら」所用句型的主要含义。",
+   "options": [
+    "再这样…的话就糟了",
+    "即使…也…",
+    "不先…就不能…",
+    "如果能…的话"
+   ],
+   "h": "b5bac143",
+   "oh": [
+    "e13018e5",
+    "f4b0654a",
+    "e588561b",
+    "b5bac143"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0296"
+   ]
+  },
+  {
+   "id": "C30-004-G0047",
+   "qid": "C30-004-G0047",
+   "type": "mcq",
+   "prompt": "「明天可以不来。」请选择表示免除义务的表达。\n明日は（　）。",
+   "options": [
+    "来なければなりません",
+    "来てはいけません",
+    "来なくてはいけません",
+    "来なくてもいいです"
+   ],
+   "h": "e856269b",
+   "oh": [
+    "f5d437db",
+    "ccd0c168",
+    "dbfe7599",
+    "e856269b"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0047"
+   ]
+  },
+  {
+   "id": "C30-004-G0106-2",
+   "qid": "C30-004-G0106-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ことはない」所用句型的主要含义。",
+   "options": [
+    "不可能…；不会…",
+    "看样子不会…；不像会…",
+    "不…就…；没…而…",
+    "不必…；用不着…"
+   ],
+   "h": "8c5f4369",
+   "oh": [
+    "f41d393a",
+    "324e0109",
+    "b321cb3",
+    "8c5f4369"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0106"
+   ]
+  },
+  {
+   "id": "C30-004-G0106-1",
+   "qid": "C30-004-G0106-1",
+   "type": "mcq",
+   "prompt": "한국어 「-(으)ㄹ 필요는 없다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ずに",
+    "〜ことはない",
+    "〜そうにない / 〜そうもない",
+    "〜はずがない"
+   ],
+   "h": "6b4bffd3",
+   "oh": [
+    "1eeaaa8",
+    "6b4bffd3",
+    "278a46cd",
+    "947ce2bc"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0106"
+   ]
+  },
+  {
+   "id": "C30-004-G0026-2",
+   "qid": "C30-004-G0026-2",
+   "type": "mcq",
+   "prompt": "请选择「～て ください」所用句型的主要含义。",
+   "options": [
+    "比…／不如…",
+    "…和…等（部分列举）",
+    "不…／曾…／而…（な形变形）",
+    "请（做）…"
+   ],
+   "h": "b862c3b7",
+   "oh": [
+    "61fb32eb",
+    "395a5d08",
+    "1fa7560b",
+    "b862c3b7"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0026"
+   ]
+  },
+  {
+   "id": "C30-004-G0295-1",
+   "qid": "C30-004-G0295-1",
+   "type": "mcq",
+   "prompt": "한국어 「할 리가 있나 / 절대로 안 하겠다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜どころではない",
+    "〜ものか",
+    "〜ずにはいられない",
+    "〜ものがある"
+   ],
+   "h": "9034b4ac",
+   "oh": [
+    "49aaa82a",
+    "9034b4ac",
+    "64c49700",
+    "d525a5fe"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0295"
+   ]
+  },
+  {
+   "id": "C30-004-G0296",
+   "qid": "C30-004-G0296",
+   "type": "mcq",
+   "prompt": "休める見込みはほとんどないが、休める（　）、私も旅行に行きたい。",
+   "options": [
+    "ことから",
+    "わけではなく",
+    "ものの",
+    "ものなら"
+   ],
+   "h": "b200ded8",
+   "oh": [
+    "96b53812",
+    "a023b95c",
+    "8958828d",
+    "b200ded8"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0296"
+   ]
+  },
+  {
+   "id": "C30-004-G0073",
+   "qid": "C30-004-G0073",
+   "type": "mcq",
+   "prompt": "「能请您把窗户关上吗？」请选择向长辈礼貌地提出请求的形式。\n窓を閉めて（　）。",
+   "options": [
+    "もらったそうです",
+    "くださいませんでした",
+    "くださいましたか",
+    "いただけませんか"
+   ],
+   "h": "f240d306",
+   "oh": [
+    "ec6b08f5",
+    "9aa1e35c",
+    "83d473ca",
+    "f240d306"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0073"
+   ]
+  },
+  {
+   "id": "C30-004-G0046-2",
+   "qid": "C30-004-G0046-2",
+   "type": "mcq",
+   "prompt": "请选择「～なければ ならない」所用句型的主要含义。",
+   "options": [
+    "为了…；以便…",
+    "必须…／不得不…",
+    "我想…；打算…",
+    "如果是…的话"
+   ],
+   "h": "f5a943c9",
+   "oh": [
+    "f157d5a4",
+    "f5a943c9",
+    "fc475e6",
+    "4306bead"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0046"
+   ]
+  },
+  {
+   "id": "C30-004-G0325-2",
+   "qid": "C30-004-G0325-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ようでは」所用句型的主要含义。",
+   "options": [
+    "再这样…的话就糟了",
+    "不顾…",
+    "放着不管；一直…",
+    "即使…也无济于事"
+   ],
+   "h": "e13018e5",
+   "oh": [
+    "e13018e5",
+    "13904340",
+    "91fc5f28",
+    "905e5fb9"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0325"
+   ]
+  },
+  {
+   "id": "C30-004-G0348-1",
+   "qid": "C30-004-G0348-1",
+   "type": "mcq",
+   "prompt": "한국어 「…할 수밖에 없다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ほかない",
+    "〜以上（は）",
+    "〜にわたって",
+    "〜に限り"
+   ],
+   "h": "17b16d9f",
+   "oh": [
+    "17b16d9f",
+    "6157de4",
+    "8a63ed6b",
+    "d3cb9dbe"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0348"
+   ]
+  },
+  {
+   "id": "C30-004-G0032-1",
+   "qid": "C30-004-G0032-1",
+   "type": "mcq",
+   "prompt": "한국어 「-(으)ㅂ시다 / -(으)ㄹ까요? / 같이 …하지 않을래요?」에 해당하는 일본어 문형은?",
+   "options": [
+    "～て も いい / ～て は いけない",
+    "（场所）に ～ がある / いる",
+    "〜の方が〜より",
+    "～ましょう / ～ませんか"
+   ],
+   "h": "2b04e733",
+   "oh": [
+    "5d14e5e6",
+    "151f66cc",
+    "a25220dc",
+    "2b04e733"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0032"
+   ]
+  },
+  {
+   "id": "C30-004-G0033",
+   "qid": "C30-004-G0033",
+   "type": "mcq",
+   "prompt": "「我想要一把新伞。」请选择和「ほしい」搭配、标出想要之物的助词。\n新しい傘（　）ほしいです。",
+   "options": [
+    "を",
+    "に",
+    "と",
+    "が"
+   ],
+   "h": "c9252eab",
+   "oh": [
+    "9724dff5",
+    "ee2568ea",
+    "ed256757",
+    "c9252eab"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0033"
+   ]
+  },
+  {
+   "id": "C30-004-G0295-2",
+   "qid": "C30-004-G0295-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ものか」所用句型的主要含义。",
+   "options": [
+    "有某种…之处",
+    "根本顾不上…",
+    "忍不住…",
+    "绝不会…"
+   ],
+   "h": "9d63b5b",
+   "oh": [
+    "7f364e58",
+    "82a81b29",
+    "4c539c46",
+    "9d63b5b"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0295"
+   ]
+  },
+  {
+   "id": "C30-004-G0294-2",
+   "qid": "C30-004-G0294-2",
+   "type": "mcq",
+   "prompt": "请选择「〜てはいられない」所用句型的主要含义。",
+   "options": [
+    "不能再继续…",
+    "根本顾不上…",
+    "决不…；大概不会…",
+    "不用…就解决了"
+   ],
+   "h": "76266638",
+   "oh": [
+    "76266638",
+    "82a81b29",
+    "de4a02ae",
+    "b12c072f"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0294"
+   ]
+  },
+  {
+   "id": "C30-004-G0309-2",
+   "qid": "C30-004-G0309-2",
+   "type": "mcq",
+   "prompt": "请选择「〜からには」所用句型的主要含义。",
+   "options": [
+    "每…；因…（告示）",
+    "单单因为…而招致坏结果",
+    "既然已经…就应…",
+    "既然…就…"
+   ],
+   "h": "9355c221",
+   "oh": [
+    "6d280010",
+    "477f723a",
+    "9355c221",
+    "74551aa"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0309"
+   ]
+  },
+  {
+   "id": "C30-004-G0033-1",
+   "qid": "C30-004-G0033-1",
+   "type": "mcq",
+   "prompt": "한국어 「N을/를 갖고 싶다 / N이/가 필요하다」에 해당하는 일본어 문형은?",
+   "options": [
+    "～が ほしい",
+    "～たい / ～たがる",
+    "ます形（丁寧体）",
+    "〜の方が〜より"
+   ],
+   "h": "a84fe8d7",
+   "oh": [
+    "a84fe8d7",
+    "baec2959",
+    "5ed3a6e6",
+    "a25220dc"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0033"
+   ]
+  },
+  {
+   "id": "C30-004-G0039-1",
+   "qid": "C30-004-G0039-1",
+   "type": "mcq",
+   "prompt": "한국어 「-(으)ㄹ 수 있다」에 해당하는 일본어 문형은?",
+   "options": [
+    "～に なる / ～く なる / ～に する",
+    "～ことが できる",
+    "使役形（～せる／させる）",
+    "〜間 / 〜間に"
+   ],
+   "h": "ab16a287",
+   "oh": [
+    "cad02b18",
+    "ab16a287",
+    "7b7e0bf6",
+    "ce8d1df9"
    ],
    "day": 4,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
     "G0039"
+   ]
+  },
+  {
+   "id": "C30-004-G0348",
+   "qid": "C30-004-G0348",
+   "type": "mcq",
+   "prompt": "橋は通行止めで、船も出ない。水が引くのを待つ（　）。",
+   "options": [
+    "ことはない",
+    "わけではない",
+    "まい",
+    "ほかない"
+   ],
+   "h": "15d4281d",
+   "oh": [
+    "e5d6735d",
+    "ab23caad",
+    "80b8713f",
+    "15d4281d"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0348"
+   ]
+  },
+  {
+   "id": "C30-004-G0032-2",
+   "qid": "C30-004-G0032-2",
+   "type": "mcq",
+   "prompt": "请选择「～ましょう / ～ませんか」所用句型的主要含义。",
+   "options": [
+    "（某地）有…",
+    "（一起）…吧／要不要…？",
+    "可以…／不许…",
+    "…比…更…"
+   ],
+   "h": "b971fbcf",
+   "oh": [
+    "80fed725",
+    "b971fbcf",
+    "77bf852f",
+    "32cc2c79"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0032"
+   ]
+  },
+  {
+   "id": "C30-004-G0039-2",
+   "qid": "C30-004-G0039-2",
+   "type": "mcq",
+   "prompt": "请选择「～ことが できる」所用句型的主要含义。",
+   "options": [
+    "会／能…（可能迂说）",
+    "在…期间；在…期间内",
+    "变成…／使…变得…",
+    "让／使…（做）"
+   ],
+   "h": "b8e9c690",
+   "oh": [
+    "b8e9c690",
+    "292242a3",
+    "c4614480",
+    "c2c77835"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0039"
+   ]
+  },
+  {
+   "id": "C30-004-G0047-2",
+   "qid": "C30-004-G0047-2",
+   "type": "mcq",
+   "prompt": "请选择「～なくても いい」所用句型的主要含义。",
+   "options": [
+    "用于…；做…需要",
+    "（是）因为…；其实是…（说明/强调语气）",
+    "不必…／不…也行",
+    "如果…"
+   ],
+   "h": "fd5f9ffc",
+   "oh": [
+    "65d0744b",
+    "fde1e3c5",
+    "fd5f9ffc",
+    "4294c1c7"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0047"
+   ]
+  },
+  {
+   "id": "C30-004-G0216-1",
+   "qid": "C30-004-G0216-1",
+   "type": "mcq",
+   "prompt": "한국어 「-자 / -(으)ㄹ게」에 해당하는 일본어 문형은?",
+   "options": [
+    "可能形",
+    "〜おう / 〜よう",
+    "〜せられる / 〜させられる",
+    "〜え / 〜ろ"
+   ],
+   "h": "16bd31e6",
+   "oh": [
+    "41b6fee1",
+    "16bd31e6",
+    "fddc3f91",
+    "f56caee5"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0216"
+   ]
+  },
+  {
+   "id": "C30-004-G0216",
+   "qid": "C30-004-G0216",
+   "type": "mcq",
+   "prompt": "「一起唱吧。」请选择「歌う」的普通体意志形。\nみんなで一緒に（　）。",
+   "options": [
+    "歌おう",
+    "歌うよう",
+    "歌えば",
+    "歌った"
+   ],
+   "h": "2f079f2f",
+   "oh": [
+    "2f079f2f",
+    "ec62df51",
+    "8d9808b",
+    "e62d8385"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0216"
+   ]
+  },
+  {
+   "id": "C30-004-G0033-2",
+   "qid": "C30-004-G0033-2",
+   "type": "mcq",
+   "prompt": "请选择「～が ほしい」所用句型的主要含义。",
+   "options": [
+    "…比…更…",
+    "想要（某物）",
+    "动词礼貌形：ます／ません／ました／ませんでした",
+    "想（做）…／（第三人称）想…"
+   ],
+   "h": "6f151a0b",
+   "oh": [
+    "32cc2c79",
+    "6f151a0b",
+    "4c656ab",
+    "67e38dd"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0033"
+   ]
+  },
+  {
+   "id": "C30-004-G0029",
+   "qid": "C30-004-G0029",
+   "type": "mcq",
+   "prompt": "「这里禁止拍照。」请选择表示禁止的说法。\nここで写真を（　）。",
+   "options": [
+    "撮らなくてもいいです",
+    "撮ってもいいです",
+    "撮れるかもしれません",
+    "撮ってはいけません"
+   ],
+   "h": "5a119506",
+   "oh": [
+    "7c3b4bb3",
+    "bc7810e",
+    "3c54924e",
+    "5a119506"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0029"
+   ]
+  },
+  {
+   "id": "C30-004-G0046",
+   "qid": "C30-004-G0046",
+   "type": "mcq",
+   "prompt": "「现在必须出发。」请选择完整的义务表达。\nもう（　）。",
+   "options": [
+    "出発しなければなりません",
+    "出発するかもしれません",
+    "出発しなければいいです",
+    "出発しなくてもいいです"
+   ],
+   "h": "d2ac4c2d",
+   "oh": [
+    "d2ac4c2d",
+    "b72f306d",
+    "b2b57eb7",
+    "9d9c29ad"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0046"
+   ]
+  },
+  {
+   "id": "C30-004-G0216-2",
+   "qid": "C30-004-G0216-2",
+   "type": "mcq",
+   "prompt": "请选择「〜おう / 〜よう」所用句型的主要含义。",
+   "options": [
+    "…吧；我要…",
+    "能／会…（动词可能形）",
+    "（命令）做！",
+    "被迫做…"
+   ],
+   "h": "ccf6fb99",
+   "oh": [
+    "ccf6fb99",
+    "beb41409",
+    "95428124",
+    "793643b7"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0216"
+   ]
+  },
+  {
+   "id": "C30-004-G0336-1",
+   "qid": "C30-004-G0336-1",
+   "type": "mcq",
+   "prompt": "한국어 「…하면 더 좋다 / …하는 게 상책이다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ものなら",
+    "〜に越したことはない",
+    "〜ないことには",
+    "〜につき"
+   ],
+   "h": "594041fe",
+   "oh": [
+    "8bf65062",
+    "594041fe",
+    "8c672480",
+    "cdf570c3"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0336"
+   ]
+  },
+  {
+   "id": "C30-004-G0026-1",
+   "qid": "C30-004-G0026-1",
+   "type": "mcq",
+   "prompt": "한국어 「-아/어 주세요」에 해당하는 일본어 문형은?",
+   "options": [
+    "～て ください",
+    "〜や",
+    "な形容词 否定／过去／で",
+    "比较（より／ほうが／ほど）"
+   ],
+   "h": "a57446fb",
+   "oh": [
+    "a57446fb",
+    "b534c4cd",
+    "132a4ea8",
+    "9e2e1dba"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0026"
+   ]
+  },
+  {
+   "id": "C30-004-G0029-1",
+   "qid": "C30-004-G0029-1",
+   "type": "mcq",
+   "prompt": "한국어 「-아/어도 되다 / -(으)면 안 되다」에 해당하는 일본어 문형은?",
+   "options": [
+    "～て も いい / ～て は いけない",
+    "〜が（subject）",
+    "～が ほしい",
+    "〜で（place of action）"
+   ],
+   "h": "5d14e5e6",
+   "oh": [
+    "5d14e5e6",
+    "69500644",
+    "a84fe8d7",
+    "877ca80b"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0029"
+   ]
+  },
+  {
+   "id": "C30-004-G0029-2",
+   "qid": "C30-004-G0029-2",
+   "type": "mcq",
+   "prompt": "请选择「～て も いい / ～て は いけない」所用句型的主要含义。",
+   "options": [
+    "在…（做某事）",
+    "…是主语；提示新信息",
+    "想要（某物）",
+    "可以…／不许…"
+   ],
+   "h": "77bf852f",
+   "oh": [
+    "9f1fe8a3",
+    "cf8ceddb",
+    "6f151a0b",
+    "77bf852f"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0029"
    ]
   },
   {
@@ -722,6 +2370,156 @@
    "capability": "usage",
    "knowledge_ids": [
     "G0032"
+   ]
+  },
+  {
+   "id": "C30-004-G0106",
+   "qid": "C30-004-G0106",
+   "type": "mcq",
+   "prompt": "「还有时间，不用那么着急。」请选择安慰对方无需做某事的表达。\nまだ時間はあるから、そんなに急ぐ（　）。",
+   "options": [
+    "必要がある",
+    "しかない",
+    "に決まっている",
+    "ことはない"
+   ],
+   "h": "e5d6735d",
+   "oh": [
+    "b1406b62",
+    "dba66309",
+    "fd911686",
+    "e5d6735d"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0106"
+   ]
+  },
+  {
+   "id": "C30-004-G0060-1",
+   "qid": "C30-004-G0060-1",
+   "type": "mcq",
+   "prompt": "한국어 「-아/어 주기를 바라다」에 해당하는 일본어 문형은?",
+   "options": [
+    "Vて + いく / くる",
+    "N に Vて ほしい / Vないで ほしい",
+    "N が V(他動詞)て ある",
+    "〜たがる"
+   ],
+   "h": "55528612",
+   "oh": [
+    "d8dffefa",
+    "55528612",
+    "9e490e2",
+    "b5489191"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0060"
+   ]
+  },
+  {
+   "id": "C30-004-G0297-1",
+   "qid": "C30-004-G0297-1",
+   "type": "mcq",
+   "prompt": "한국어 「하느니 차라리」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜たところで",
+    "〜てこそ",
+    "たとえ〜ても",
+    "〜くらいなら / 〜ぐらいなら"
+   ],
+   "h": "1e81b909",
+   "oh": [
+    "ae605705",
+    "e6a6d2f3",
+    "f7aff096",
+    "1e81b909"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0297"
+   ]
+  },
+  {
+   "id": "C30-004-G0031",
+   "qid": "C30-004-G0031",
+   "type": "mcq",
+   "prompt": "「据观察，弟弟很想去游乐园。」请选择描述他人表现出来的愿望的表达。\n弟は遊園地に（　）。",
+   "options": [
+    "行きたがっています",
+    "行きたいでしょうか",
+    "行ってほしいです",
+    "行かされたそうです"
+   ],
+   "h": "e79bdefd",
+   "oh": [
+    "e79bdefd",
+    "82d42a3b",
+    "7f1337fc",
+    "9e9ec171"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0031"
+   ]
+  },
+  {
+   "id": "C30-004-G0046-1",
+   "qid": "C30-004-G0046-1",
+   "type": "mcq",
+   "prompt": "한국어 「-아/어야 하다 / -지 않으면 안 되다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜なら",
+    "〜(よ)うと思う",
+    "～なければ ならない",
+    "〜ように（purpose）"
+   ],
+   "h": "f69255f",
+   "oh": [
+    "c4669d5e",
+    "d68a62a3",
+    "f69255f",
+    "b2a725af"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0046"
+   ]
+  },
+  {
+   "id": "C30-004-G0039",
+   "qid": "C30-004-G0039",
+   "type": "mcq",
+   "prompt": "「能用日语打电话。」请选择在「ことができます」前的动词形式。\n日本語で電話を（　）ことができます。",
+   "options": [
+    "かける",
+    "かけます",
+    "かけて",
+    "かけた"
+   ],
+   "h": "4b75027e",
+   "oh": [
+    "4b75027e",
+    "ed09be1c",
+    "a87594e5",
+    "9f7586ba"
+   ],
+   "day": 4,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0039"
    ]
   }
  ],

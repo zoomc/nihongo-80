@@ -473,6 +473,424 @@
    "ko_equiv": "에 ~ 이/가 있다 / 계시다",
    "ko_diff": "한국어 있다 多数既可说人和动物，也可说物品。日语通常人、动物用 いる，物品、植物等用 ある；「老师在」也可用尊敬语 いらっしゃる。",
    "ko_pron": "니 ～ 가아루 / 이루"
+  },
+  {
+   "id": "G0260",
+   "pattern": "〜や",
+   "meaning_zh": "…和…等（部分列举）",
+   "connection": "名词 + や + 名词（部分列举）",
+   "usage": "列举若干代表性事物，暗示还有其他，常与「など」呼应。",
+   "register_note": "口语与书面通用。",
+   "examples": [
+    {
+     "ja": "机の上に本や雑誌があります。",
+     "zh": "桌子上有书、杂志等。",
+     "ko": "책상 위에 책이며 잡지 같은 게 있어요."
+    },
+    {
+     "ja": "スーパーで肉や野菜を買いました。",
+     "zh": "我在超市买了肉、蔬菜等。",
+     "ko": "마트에서 고기랑 채소 등을 샀어요."
+    }
+   ],
+   "prerequisites": [
+    "G0012"
+   ],
+   "compare": [
+    {
+     "id": "G0258",
+     "diff": "や 部分列举，と 全部列举"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "机の上に本や雑誌とがあります。",
+     "why": "部分列举不用 と 收尾，可用「など」",
+     "fix": "机の上に本や雑誌などがあります。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "ko_equiv": "나/이나",
+   "ko_diff": "책이나 잡지 같은 것 对照 本や雑誌など，表示举些例子；要表达「书或杂志中选一个」，韩语还可用 이나，日语换成 本か雑誌。",
+   "notes": "",
+   "tags": [
+    "particle",
+    "example"
+   ],
+   "source_ids": [
+    "S900"
+   ],
+   "review_status": "ai_draft",
+   "provenance": "OpenJLPT CC-BY-SA-4.0",
+   "license": "CC-BY-SA-4.0",
+   "ko_pron": "〜야"
+  },
+  {
+   "id": "G0261",
+   "pattern": "〜か（or）",
+   "meaning_zh": "…或…",
+   "connection": "名词 + か + 名词",
+   "usage": "表示两个以上选项中的选择，可用于陈述或疑问。",
+   "register_note": "口语与书面通用。",
+   "examples": [
+    {
+     "ja": "飲み物はコーヒーか紅茶がいいです。",
+     "zh": "饮料咖啡或红茶都行。",
+     "ko": "음료는 커피나 홍차가 좋겠어요."
+    },
+    {
+     "ja": "土曜日か日曜日に買い物に行きます。",
+     "zh": "我星期六或星期天去买东西。",
+     "ko": "토요일이나 일요일에 장을 보러 가요."
+    },
+    {
+     "ja": "駅までバスかタクシーで行きます。",
+     "zh": "坐公交车或出租车去车站。",
+     "ko": "역까지 버스나 택시를 타고 가요."
+    }
+   ],
+   "prerequisites": [],
+   "compare": [
+    {
+     "id": "G0260",
+     "diff": "か 表选择，や 表部分列举"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "飲み物はコーヒーと紅茶かがいいです。",
+     "why": "表选择时用「AかB」，不能与 と 混用",
+     "fix": "飲み物はコーヒーか紅茶がいいです。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "ko_equiv": "나/이나",
+   "ko_diff": "韩语 나/이나 兼表选择和列举，日语 か 表选择、や 表列举，分工更明确。",
+   "notes": "",
+   "tags": [
+    "particle"
+   ],
+   "source_ids": [
+    "S900"
+   ],
+   "review_status": "ai_draft",
+   "provenance": "OpenJLPT CC-BY-SA-4.0",
+   "license": "CC-BY-SA-4.0",
+   "ko_pron": "〜카"
+  },
+  {
+   "id": "G0278",
+   "pattern": "〜をめぐって",
+   "pattern_kana": "〜をめぐって",
+   "meaning_zh": "围绕…展开争论或讨论",
+   "connection": "名词 + をめぐって",
+   "usage": "用在有不同立场的问题或议题上。",
+   "register_note": "常接讨论、对立等表示多方立场的动作。",
+   "examples": [
+    {
+     "ja": "学校の移転をめぐって、意見が分かれています。",
+     "zh": "围绕学校搬迁，大家意见不一。",
+     "ko": "학교 이전을 둘러싸고 의견이 갈리고 있습니다."
+    },
+    {
+     "ja": "予算の使い方をめぐって、話し合いが続いています。",
+     "zh": "围绕预算用法的讨论还在继续。",
+     "ko": "예산 사용 방안을 두고 논의가 계속되고 있습니다."
+    }
+   ],
+   "prerequisites": [
+    "G0008"
+   ],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "移転にめぐって、話し合いが続いている。",
+     "why": "めぐって 前面用 を，表示“围绕某个话题”，不用 に。",
+     "fix": "移転をめぐって、話し合いが続いている。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N2",
+   "tags": [
+    "bridge",
+    "written"
+   ],
+   "source_ids": [],
+   "review_status": "ai_draft",
+   "provenance": "ai_draft",
+   "ko_equiv": "을/를 둘러싸고",
+   "ko_diff": "可直接迁移「~을 둘러싸고」。左边通常是讨论、对立或争议的议题，日语名词后接「を」。",
+   "ko_pron": "〜오메구떼"
+  },
+  {
+   "id": "G0287",
+   "pattern": "〜にわたって",
+   "pattern_kana": "",
+   "meaning_zh": "历时…；遍及…",
+   "ko_equiv": "에 걸쳐",
+   "connection": "名词 + にわたって / 名词 + にわたる + 名词",
+   "usage": "",
+   "ko_diff": "接时长或范围，三か月にわたって 表示过程持续三个月，三か月後に 只说三个月后的一个时点。",
+   "examples": [
+    {
+     "ja": "工事は三か月にわたって行われる予定だ。",
+     "en": "The construction is scheduled to take place over three months.",
+     "zh": "施工预计要持续三个月。",
+     "ko": "공사는 석 달에 걸쳐 진행될 예정이다."
+    },
+    {
+     "ja": "昨夜の大雪で、関東地方の広い範囲にわたって交通が乱れた。",
+     "en": "Last night's heavy snow disrupted transportation over a wide area of the Kanto region.",
+     "zh": "昨夜的大雪导致关东地区大范围交通受阻。",
+     "ko": "어젯밤 폭설로 간토 지역의 넓은 범위에 걸쳐 교통이 마비됐다."
+    }
+   ],
+   "tags": [
+    "time",
+    "range",
+    "formal"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "三日間でわたる研修",
+     "why": "にわたる 前面的范围用 に（三日間にわたる），不用表示耗时的 で。",
+     "fix": "三日間にわたる研修",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ni-watatte",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜니와타떼"
+  },
+  {
+   "id": "G0310",
+   "pattern": "〜からすると / 〜からすれば",
+   "pattern_kana": "",
+   "meaning_zh": "从…来判断",
+   "ko_equiv": "…로 보아 / …의 입장에서 보면",
+   "connection": "名词 + からすると / 名词 + からすれば",
+   "usage": "",
+   "ko_diff": "线索用 …로 보아，人物立场用 …입장에서 보면。涉及尊敬的对象时，「からすると」常比直说「からすれば」更便于加上「お立場」等措辞。",
+   "examples": [
+    {
+     "ja": "あの話し方からすると、彼は関西の出身だろう。",
+     "en": "Judging from the way he talks, he's probably from the Kansai area.",
+     "zh": "从说话方式看，他大概是关西人。",
+     "ko": "저 말투로 보아 간사이 출신일 것이다."
+    },
+    {
+     "ja": "親からすれば、子どもはいくつになっても子どもだ。",
+     "en": "From a parent's point of view, children are children no matter how old they get.",
+     "zh": "站在父母的角度看，孩子长到多大也还是孩子。",
+     "ko": "부모 입장에서는 자식이 몇 살이 되어도 자식이다."
+    }
+   ],
+   "tags": [
+    "standpoint",
+    "conjecture"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "話し方をすると。",
+     "why": "判断的线索用 名词＋からすると 提出，不用 を。",
+     "fix": "話し方からすると。",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "kara-suru-to-kara-sureba",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜카라스루토 / 〜카라스레바"
+  },
+  {
+   "id": "G0334",
+   "pattern": "〜にかけては",
+   "pattern_kana": "",
+   "meaning_zh": "论…这项本领",
+   "ko_equiv": "…에 관해서는 / …만큼은",
+   "connection": "名词 + にかけては / 名词 + にかけても",
+   "usage": "",
+   "ko_diff": "多强调某一领域里的本领或优势。笼统说事情在哪里发生或在哪个领域讨论，通常用「において」。",
+   "examples": [
+    {
+     "ja": "料理の腕にかけては、うちの父は誰にも負けない。",
+     "en": "When it comes to cooking, my father is second to none.",
+     "zh": "论做饭的手艺，我父亲不输给任何人。",
+     "ko": "요리 솜씨에 있어서는 우리 아버지가 누구에게도 뒤지지 않는다."
+    },
+    {
+     "ja": "彼女は数字の分析にかけては、社内で右に出る者がいない。",
+     "en": "When it comes to analyzing numbers, no one in the company can match her.",
+     "zh": "论数据分析，公司里没人比得上她。",
+     "ko": "수치 분석에 있어서는 사내에 그녀를 능가할 사람이 없다."
+    }
+   ],
+   "tags": [
+    "topic",
+    "ability"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "料理の腕をかけては、誰にも負けない",
+     "why": "领域用 に：腕にかけては。命をかけて 是“拿命冒险”，另一个说法。",
+     "fix": "料理の腕にかけては、誰にも負けない",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ni-kakete-wa",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜니카케테와"
+  },
+  {
+   "id": "G0338",
+   "pattern": "〜において / 〜における",
+   "pattern_kana": "",
+   "meaning_zh": "在…（正式场合或领域）",
+   "ko_equiv": "…에서 / …에서의",
+   "connection": "名词 + において / 名词 + における + 名词",
+   "usage": "",
+   "ko_diff": "「において」修饰发生的动作，作连体修饰时换成「における」。「現代社会における課題」可换简洁的「現代社会での課題」。",
+   "examples": [
+    {
+     "ja": "卒業式は大講堂において行われます。",
+     "en": "The graduation ceremony will be held in the main auditorium.",
+     "zh": "毕业典礼将在大礼堂举行。",
+     "ko": "졸업식은 대강당에서 열립니다."
+    },
+    {
+     "ja": "現代社会における家族の役割について考えてみたい。",
+     "en": "I'd like to consider the role of the family in modern society.",
+     "zh": "我想探讨家庭在现代社会中的作用。",
+     "ko": "현대 사회에서 가족이 하는 역할을 생각해 보고 싶다."
+    }
+   ],
+   "tags": [
+    "range",
+    "formal",
+    "written"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "会議においての発言。",
+     "why": "修饰名词 発言 用 における；において 后面接句子。",
+     "fix": "会議における発言。",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ni-oite-ni-okeru",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜니오이테 / 〜니오케루"
+  },
+  {
+   "id": "G0339",
+   "pattern": "〜につき",
+   "pattern_kana": "",
+   "meaning_zh": "每…；因…（告示）",
+   "ko_equiv": "…당 / …로 인해",
+   "connection": "名词 + につき",
+   "usage": "",
+   "ko_diff": "看后半句判断是哪一义。数量跟价格时是“每”，告示里理由跟营业安排时是“因”。用单纯「だから」较口语。",
+   "examples": [
+    {
+     "ja": "駐車料金は、一時間につき三百円です。",
+     "en": "Parking costs 300 yen per hour.",
+     "zh": "停车费每小时三百日元。",
+     "ko": "주차 요금은 한 시간에 삼백 엔입니다."
+    },
+    {
+     "ja": "本日は定休日につき、お休みさせていただきます。",
+     "en": "We are closed today as it is our regular holiday.",
+     "zh": "今天是固定休息日，暂停营业。",
+     "ko": "오늘은 정기 휴무일이므로 쉽니다."
+    }
+   ],
+   "tags": [
+    "reason",
+    "quantity",
+    "formal"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "一人がつき一枚",
+     "why": "配额用「单位＋につき＋数量」：一人につき一枚。",
+     "fix": "一人につき一枚",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ni-tsuki",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜니쓰키"
+  },
+  {
+   "id": "G0340",
+   "pattern": "〜のもとで / 〜のもとに",
+   "pattern_kana": "",
+   "meaning_zh": "在…指导或条件下",
+   "ko_equiv": "…의 지도 아래 / …라는 조건 아래",
+   "connection": "名词 + のもとで / 名词 + のもとに",
+   "usage": "",
+   "ko_diff": "导师指导常说「指導のもとで」。规则或共同目标作条件时也可说「合意のもとに」。",
+   "examples": [
+    {
+     "ja": "私は大学院で、有名な教授のもとで研究を続けた。",
+     "en": "In graduate school, I continued my research under a famous professor.",
+     "zh": "研究生期间，我在一位著名教授的指导下继续开展研究。",
+     "ko": "나는 대학원에서 유명한 교수의 지도 아래 연구를 계속했다."
+    },
+    {
+     "ja": "明るい太陽のもとで、子どもたちが元気に遊んでいる。",
+     "en": "Children are playing happily under the bright sun.",
+     "zh": "孩子们在明媚的阳光下活泼地玩耍。",
+     "ko": "밝은 햇살 아래 아이들이 신나게 놀고 있다."
+    }
+   ],
+   "tags": [
+    "relation",
+    "state",
+    "formal"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "先生をもとで研究する",
+     "why": "在谁的指导或管辖下，用 名词＋のもとで。",
+     "fix": "先生のもとで研究する",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "no-moto-de-no-moto-ni",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜노모토데 / 〜노모토니"
   }
  ],
  "questions": [
@@ -502,6 +920,31 @@
    ]
   },
   {
+   "id": "C30-002-G0261-2",
+   "qid": "C30-002-G0261-2",
+   "type": "mcq",
+   "prompt": "请选择「〜か（or）」所用句型的主要含义。",
+   "options": [
+    "…或…",
+    "…是主语；提示新信息",
+    "往／向…",
+    "这/那/那是…"
+   ],
+   "h": "efb2a7d1",
+   "oh": [
+    "efb2a7d1",
+    "cf8ceddb",
+    "bcb6033f",
+    "6fe352c9"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0261"
+   ]
+  },
+  {
    "id": "C30-002-G0010",
    "qid": "C30-002-G0010",
    "type": "mcq",
@@ -527,47 +970,47 @@
    ]
   },
   {
-   "id": "C30-002-G0011",
-   "qid": "C30-002-G0011",
+   "id": "C30-002-G0014",
+   "qid": "C30-002-G0014",
    "type": "mcq",
-   "prompt": "「往东走。」请选择写作假名、在此读 e 的方向助词。\n東（　）進みます。",
+   "prompt": "「院子里有狗。」请选择存在动词。\n庭に犬が（　）。",
    "options": [
-    "を",
-    "で",
-    "へ",
-    "が"
+    "います",
+    "なります",
+    "あります",
+    "行きます"
    ],
-   "h": "fd258087",
+   "h": "6d22674a",
    "oh": [
-    "9724dff5",
-    "e2255606",
-    "fd258087",
-    "c9252eab"
+    "6d22674a",
+    "3dcf5cb8",
+    "6eb11700",
+    "40993c67"
    ],
    "day": 2,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
-    "G0011"
+    "G0014"
    ]
   },
   {
-   "id": "C30-002-G0008",
-   "qid": "C30-002-G0008",
+   "id": "C30-002-G0008-1",
+   "qid": "C30-002-G0008-1",
    "type": "mcq",
-   "prompt": "「穿过公园去车站。」请选择标记经过范围的助词。\n公園（　）通って駅に行きます。",
+   "prompt": "한국어 「을/를」에 해당하는 일본어 문형은?",
    "options": [
-    "と",
-    "を",
-    "へ",
-    "が"
+    "〜に（place of existence）",
+    "を（宾语／移动经过）",
+    "〜か（question）",
+    "〜まで（until）"
    ],
-   "h": "9724dff5",
+   "h": "9ead7651",
    "oh": [
-    "ed256757",
-    "9724dff5",
-    "fd258087",
-    "c9252eab"
+    "388f7f05",
+    "9ead7651",
+    "fc70c027",
+    "87a17bc3"
    ],
    "day": 2,
    "group": "grammar",
@@ -602,6 +1045,181 @@
    ]
   },
   {
+   "id": "C30-002-G0340-2",
+   "qid": "C30-002-G0340-2",
+   "type": "mcq",
+   "prompt": "请选择「〜のもとで / 〜のもとに」所用句型的主要含义。",
+   "options": [
+    "在…指导或条件下",
+    "每…；因…（告示）",
+    "一…就立即…",
+    "除…之外"
+   ],
+   "h": "ad9fd142",
+   "oh": [
+    "ad9fd142",
+    "6d280010",
+    "72aa5dea",
+    "56aadf1e"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0340"
+   ]
+  },
+  {
+   "id": "C30-002-G0260-2",
+   "qid": "C30-002-G0260-2",
+   "type": "mcq",
+   "prompt": "请选择「〜や」所用句型的主要含义。",
+   "options": [
+    "和…／与…（一起）；「…」地",
+    "…和…等（部分列举）",
+    "往…；朝…",
+    "在／于／向…"
+   ],
+   "h": "395a5d08",
+   "oh": [
+    "5b9a598a",
+    "395a5d08",
+    "4b603e03",
+    "fb7936b0"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0260"
+   ]
+  },
+  {
+   "id": "C30-002-G0014-1",
+   "qid": "C30-002-G0014-1",
+   "type": "mcq",
+   "prompt": "한국어 「에 ~ 이/가 있다 / 계시다」에 해당하는 일본어 문형은?",
+   "options": [
+    "N は N でした",
+    "（场所）に ～ がある / いる",
+    "N は N です",
+    "N は N ではありません / じゃない"
+   ],
+   "h": "151f66cc",
+   "oh": [
+    "4d3f8547",
+    "151f66cc",
+    "9120c0c8",
+    "d849b800"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0014"
+   ]
+  },
+  {
+   "id": "C30-002-G0260",
+   "qid": "C30-002-G0260",
+   "type": "mcq",
+   "prompt": "「包里有书、笔记本之类。」请选择把两样东西作为例子列出的助词。\nかばんに本（　）ノートが入っています。",
+   "options": [
+    "や",
+    "と",
+    "を",
+    "へ"
+   ],
+   "h": "8124bd53",
+   "oh": [
+    "8124bd53",
+    "ed256757",
+    "9724dff5",
+    "fd258087"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0260"
+   ]
+  },
+  {
+   "id": "C30-002-G0009-2",
+   "qid": "C30-002-G0009-2",
+   "type": "mcq",
+   "prompt": "请选择「に（时点／归着点／存在场所／对象）」所用句型的主要含义。",
+   "options": [
+    "在／于／向…",
+    "去／来／回…（目的地）",
+    "…是主题；至于…",
+    "从…到…"
+   ],
+   "h": "fb7936b0",
+   "oh": [
+    "fb7936b0",
+    "efed5858",
+    "fd43ec1f",
+    "1a214d9b"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0009"
+   ]
+  },
+  {
+   "id": "C30-002-G0287",
+   "qid": "C30-002-G0287",
+   "type": "mcq",
+   "prompt": "資料の調査は一日では終わらず、三週間（　）続いた。",
+   "options": [
+    "を除いて",
+    "に反して",
+    "に先立って",
+    "にわたって"
+   ],
+   "h": "7e6da48d",
+   "oh": [
+    "c96bf3d9",
+    "132b5f70",
+    "b290202e",
+    "7e6da48d"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0287"
+   ]
+  },
+  {
+   "id": "C30-002-G0287-2",
+   "qid": "C30-002-G0287-2",
+   "type": "mcq",
+   "prompt": "选择语序正确的一句：行われる／三か月に／工事は／わたって",
+   "options": [
+    "工事は三か月にわたって行われる。",
+    "三か月に工事はわたって行われる。",
+    "工事は三か月に行われるわたって。",
+    "行われる工事はわたって三か月に。"
+   ],
+   "h": "1fad6ca2",
+   "oh": [
+    "1fad6ca2",
+    "dc7d66d4",
+    "e52a9052",
+    "7ffe1f46"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0287"
+   ]
+  },
+  {
    "id": "C30-002-G0013",
    "qid": "C30-002-G0013",
    "type": "mcq",
@@ -627,28 +1245,328 @@
    ]
   },
   {
-   "id": "C30-002-G0014",
-   "qid": "C30-002-G0014",
+   "id": "C30-002-G0334",
+   "qid": "C30-002-G0334",
    "type": "mcq",
-   "prompt": "「院子里有狗。」请选择存在动词。\n庭に犬が（　）。",
+   "prompt": "いろいろな仕事をしているが、絵の修復（　）社内で彼の右に出る者はいない。",
    "options": [
-    "います",
-    "なります",
-    "あります",
-    "行きます"
+    "に先立って",
+    "に限らず",
+    "を契機に",
+    "にかけては"
    ],
-   "h": "6d22674a",
+   "h": "4be7c9dd",
    "oh": [
-    "6d22674a",
-    "3dcf5cb8",
-    "6eb11700",
-    "40993c67"
+    "b290202e",
+    "94cba54d",
+    "8fa82746",
+    "4be7c9dd"
    ],
    "day": 2,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
-    "G0014"
+    "G0334"
+   ]
+  },
+  {
+   "id": "C30-002-G0278",
+   "qid": "C30-002-G0278",
+   "type": "mcq",
+   "prompt": "工場の移転（　）、賛成派と反対派の議論が続いている。",
+   "options": [
+    "を除いて",
+    "に先立って",
+    "に加えて",
+    "をめぐって"
+   ],
+   "h": "ab3ea799",
+   "oh": [
+    "c96bf3d9",
+    "b290202e",
+    "3fb33e6c",
+    "ab3ea799"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0278"
+   ]
+  },
+  {
+   "id": "C30-002-G0338-2",
+   "qid": "C30-002-G0338-2",
+   "type": "mcq",
+   "prompt": "请选择「〜において / 〜における」所用句型的主要含义。",
+   "options": [
+    "在充分考虑…的基础上",
+    "历时…；遍及…",
+    "在…（正式场合或领域）",
+    "始终未做…"
+   ],
+   "h": "d4d5abe1",
+   "oh": [
+    "21ff054a",
+    "98efdbdd",
+    "d4d5abe1",
+    "53625b48"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0338"
+   ]
+  },
+  {
+   "id": "C30-002-G0009-1",
+   "qid": "C30-002-G0009-1",
+   "type": "mcq",
+   "prompt": "한국어 「에 / 에게」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜は",
+    "から ～ まで",
+    "〜に（destination）",
+    "に（时点／归着点／存在场所／对象）"
+   ],
+   "h": "56e33c36",
+   "oh": [
+    "8a36141c",
+    "e7ebb9f2",
+    "37adf8d3",
+    "56e33c36"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0009"
+   ]
+  },
+  {
+   "id": "C30-002-G0013-2",
+   "qid": "C30-002-G0013-2",
+   "type": "mcq",
+   "prompt": "请选择「から ～ まで」所用句型的主要含义。",
+   "options": [
+    "往／向…",
+    "从…到…",
+    "…哦；…呀（告知、强调）",
+    "…吧；…啊（寻求认同）"
+   ],
+   "h": "1a214d9b",
+   "oh": [
+    "bcb6033f",
+    "1a214d9b",
+    "e7cfda32",
+    "631894c3"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0013"
+   ]
+  },
+  {
+   "id": "C30-002-G0278-1",
+   "qid": "C30-002-G0278-1",
+   "type": "mcq",
+   "prompt": "한국어 「을/를 둘러싸고」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜を問わず",
+    "〜に際して",
+    "〜に応じて",
+    "〜をめぐって"
+   ],
+   "h": "2a963417",
+   "oh": [
+    "7d5a5b9",
+    "b93b3d3c",
+    "71ecf2d6",
+    "2a963417"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0278"
+   ]
+  },
+  {
+   "id": "C30-002-G0340",
+   "qid": "C30-002-G0340",
+   "type": "mcq",
+   "prompt": "経験豊富な指導者（　）、新人たちは現場の技術を身につけた。",
+   "options": [
+    "のもとで",
+    "のあまり",
+    "をめぐって",
+    "に限って"
+   ],
+   "h": "48f2437c",
+   "oh": [
+    "48f2437c",
+    "1fb7790d",
+    "ab3ea799",
+    "ba2d2b23"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0340"
+   ]
+  },
+  {
+   "id": "C30-002-G0338-1",
+   "qid": "C30-002-G0338-1",
+   "type": "mcq",
+   "prompt": "한국어 「…에서 / …에서의」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜にわたって",
+    "〜において / 〜における",
+    "〜を踏まえて",
+    "〜ことなく"
+   ],
+   "h": "36cf49d2",
+   "oh": [
+    "8a63ed6b",
+    "36cf49d2",
+    "7f48d114",
+    "95b2ad53"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0338"
+   ]
+  },
+  {
+   "id": "C30-002-G0334-2",
+   "qid": "C30-002-G0334-2",
+   "type": "mcq",
+   "prompt": "请选择「〜にかけては」所用句型的主要含义。",
+   "options": [
+    "虽说…其实…",
+    "取决于…",
+    "论…这项本领",
+    "…姑且不论"
+   ],
+   "h": "4ccd1f81",
+   "oh": [
+    "b5692b9c",
+    "75c84466",
+    "4ccd1f81",
+    "a00f2623"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0334"
+   ]
+  },
+  {
+   "id": "C30-002-G0011",
+   "qid": "C30-002-G0011",
+   "type": "mcq",
+   "prompt": "「往东走。」请选择写作假名、在此读 e 的方向助词。\n東（　）進みます。",
+   "options": [
+    "を",
+    "で",
+    "へ",
+    "が"
+   ],
+   "h": "fd258087",
+   "oh": [
+    "9724dff5",
+    "e2255606",
+    "fd258087",
+    "c9252eab"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0011"
+   ]
+  },
+  {
+   "id": "C30-002-G0334-1",
+   "qid": "C30-002-G0334-1",
+   "type": "mcq",
+   "prompt": "한국어 「…에 관해서는 / …만큼은」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜はともかく",
+    "〜にかけては",
+    "〜次第だ / 〜次第で",
+    "〜といっても"
+   ],
+   "h": "b65afb37",
+   "oh": [
+    "e227ec4",
+    "b65afb37",
+    "a26cbeb9",
+    "573100c4"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0334"
+   ]
+  },
+  {
+   "id": "C30-002-G0011-2",
+   "qid": "C30-002-G0011-2",
+   "type": "mcq",
+   "prompt": "请选择「へ（移动方向）」所用句型的主要含义。",
+   "options": [
+    "…的…；所属/修饰",
+    "…的…",
+    "往／向…",
+    "…或…"
+   ],
+   "h": "bcb6033f",
+   "oh": [
+    "49c98541",
+    "3fcba563",
+    "bcb6033f",
+    "efb2a7d1"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0011"
+   ]
+  },
+  {
+   "id": "C30-002-G0010-2",
+   "qid": "C30-002-G0010-2",
+   "type": "mcq",
+   "prompt": "请选择「で（动作场所／手段／材料／原因）」所用句型的主要含义。",
+   "options": [
+    "在…／用…／因为…",
+    "…和…等（部分列举）",
+    "向…（动作的对象）",
+    "…的…；所属/修饰"
+   ],
+   "h": "f8d4a329",
+   "oh": [
+    "f8d4a329",
+    "395a5d08",
+    "dfc1a123",
+    "49c98541"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0010"
    ]
   },
   {
@@ -674,6 +1592,581 @@
    "capability": "usage",
    "knowledge_ids": [
     "G0007"
+   ]
+  },
+  {
+   "id": "C30-002-G0310",
+   "qid": "C30-002-G0310",
+   "type": "mcq",
+   "prompt": "この靴の減り方（　）、長い間よく歩いていた人の靴らしい。",
+   "options": [
+    "に先立ち",
+    "に限り",
+    "を問わず",
+    "からすると"
+   ],
+   "h": "9cbd09b",
+   "oh": [
+    "89d786e2",
+    "d821b50c",
+    "2280b22b",
+    "9cbd09b"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0310"
+   ]
+  },
+  {
+   "id": "C30-002-G0007-1",
+   "qid": "C30-002-G0007-1",
+   "type": "mcq",
+   "prompt": "한국어 「이/가」에 해당하는 일본어 문형은?",
+   "options": [
+    "が（主语／新信息／存在主体）",
+    "〜に（frequency）",
+    "から ～ まで",
+    "〜か（question）"
+   ],
+   "h": "f61933e8",
+   "oh": [
+    "f61933e8",
+    "fbbe0f0d",
+    "e7ebb9f2",
+    "fc70c027"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0007"
+   ]
+  },
+  {
+   "id": "C30-002-G0287-1",
+   "qid": "C30-002-G0287-1",
+   "type": "mcq",
+   "prompt": "한국어 「에 걸쳐」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜にわたって",
+    "〜において / 〜における",
+    "〜次第",
+    "〜か〜ないかのうちに"
+   ],
+   "h": "8a63ed6b",
+   "oh": [
+    "8a63ed6b",
+    "36cf49d2",
+    "9098b9c6",
+    "b39f6f07"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0287"
+   ]
+  },
+  {
+   "id": "C30-002-G0012-2",
+   "qid": "C30-002-G0012-2",
+   "type": "mcq",
+   "prompt": "请选择「と（并列／共同／引用）」所用句型的主要含义。",
+   "options": [
+    "…吧；…啊（寻求认同）",
+    "…是主语；提示新信息",
+    "和…／与…（一起）；「…」地",
+    "向…（动作的对象）"
+   ],
+   "h": "5b9a598a",
+   "oh": [
+    "631894c3",
+    "cf8ceddb",
+    "5b9a598a",
+    "dfc1a123"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0012"
+   ]
+  },
+  {
+   "id": "C30-002-G0261-1",
+   "qid": "C30-002-G0261-1",
+   "type": "mcq",
+   "prompt": "한국어 「나/이나」에 해당하는 일본어 문형은?",
+   "options": [
+    "へ（移动方向）",
+    "これ / それ / あれ / どれ は N です",
+    "〜か（or）",
+    "〜が（subject）"
+   ],
+   "h": "e8c682d4",
+   "oh": [
+    "98d83b5f",
+    "d55ed6e6",
+    "e8c682d4",
+    "69500644"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0261"
+   ]
+  },
+  {
+   "id": "C30-002-G0339-2",
+   "qid": "C30-002-G0339-2",
+   "type": "mcq",
+   "prompt": "请选择「〜につき」所用句型的主要含义。",
+   "options": [
+    "在…（正式场合或领域）",
+    "从…这一事实推断",
+    "即便…；无论…还是…",
+    "每…；因…（告示）"
+   ],
+   "h": "6d280010",
+   "oh": [
+    "d4d5abe1",
+    "77e51f52",
+    "81cda485",
+    "6d280010"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0339"
+   ]
+  },
+  {
+   "id": "C30-002-G0278-2",
+   "qid": "C30-002-G0278-2",
+   "type": "mcq",
+   "prompt": "请选择「〜をめぐって」所用句型的主要含义。",
+   "options": [
+    "不论…；不限…",
+    "围绕…展开争论或讨论",
+    "值…之际；在…时",
+    "根据…灵活调整"
+   ],
+   "h": "3b444df2",
+   "oh": [
+    "ce9fc456",
+    "3b444df2",
+    "abca4620",
+    "911ea5f7"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0278"
+   ]
+  },
+  {
+   "id": "C30-002-G0260-1",
+   "qid": "C30-002-G0260-1",
+   "type": "mcq",
+   "prompt": "한국어 「나/이나」에 해당하는 일본어 문형은?",
+   "options": [
+    "と（并列／共同／引用）",
+    "に（时点／归着点／存在场所／对象）",
+    "〜へ",
+    "〜や"
+   ],
+   "h": "b534c4cd",
+   "oh": [
+    "428da8e1",
+    "56e33c36",
+    "7935f959",
+    "b534c4cd"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0260"
+   ]
+  },
+  {
+   "id": "C30-002-G0261",
+   "qid": "C30-002-G0261",
+   "type": "mcq",
+   "prompt": "「坐公交车或出租车去车站。」选出连接两个备选项的助词。\n駅までバス（　）タクシーで行きます。",
+   "options": [
+    "と",
+    "も",
+    "か",
+    "の"
+   ],
+   "h": "ce25368a",
+   "oh": [
+    "ed256757",
+    "8724c6c5",
+    "ce25368a",
+    "eb256431"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0261"
+   ]
+  },
+  {
+   "id": "C30-002-G0339-1",
+   "qid": "C30-002-G0339-1",
+   "type": "mcq",
+   "prompt": "한국어 「…당 / …로 인해」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜にしろ / 〜にせよ",
+    "〜において / 〜における",
+    "〜につき",
+    "〜ことから"
+   ],
+   "h": "cdf570c3",
+   "oh": [
+    "6d8388ab",
+    "36cf49d2",
+    "cdf570c3",
+    "4f33fed8"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0339"
+   ]
+  },
+  {
+   "id": "C30-002-G0310-1",
+   "qid": "C30-002-G0310-1",
+   "type": "mcq",
+   "prompt": "한국어 「…로 보아 / …의 입장에서 보면」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜まい",
+    "〜からすると / 〜からすれば",
+    "〜上で",
+    "〜ことだから"
+   ],
+   "h": "9ba46b05",
+   "oh": [
+    "30b080e1",
+    "9ba46b05",
+    "8a8ba6ac",
+    "ae40cf98"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0310"
+   ]
+  },
+  {
+   "id": "C30-002-G0007-2",
+   "qid": "C30-002-G0007-2",
+   "type": "mcq",
+   "prompt": "请选择「が（主语／新信息／存在主体）」所用句型的主要含义。",
+   "options": [
+    "…吗？（疑问）",
+    "从…到…",
+    "…（主语/新信息/存在主体/能力对象）",
+    "每…（几次）"
+   ],
+   "h": "800ca841",
+   "oh": [
+    "dec652ad",
+    "1a214d9b",
+    "800ca841",
+    "30309f2"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0007"
+   ]
+  },
+  {
+   "id": "C30-002-G0339",
+   "qid": "C30-002-G0339",
+   "type": "mcq",
+   "prompt": "整理券はお一人（　）二枚までお取りいただけます。",
+   "options": [
+    "に沿って",
+    "につき",
+    "において",
+    "を経て"
+   ],
+   "h": "7b882e45",
+   "oh": [
+    "f4d8e206",
+    "7b882e45",
+    "ee53957e",
+    "50ebed67"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0339"
+   ]
+  },
+  {
+   "id": "C30-002-G0011-1",
+   "qid": "C30-002-G0011-1",
+   "type": "mcq",
+   "prompt": "한국어 「…에 가다／… 쪽으로 향하다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜の（possessive）",
+    "へ（移动方向）",
+    "〜か（or）",
+    "N の N"
+   ],
+   "h": "98d83b5f",
+   "oh": [
+    "c6b583a6",
+    "98d83b5f",
+    "e8c682d4",
+    "b33c259"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0011"
+   ]
+  },
+  {
+   "id": "C30-002-G0310-2",
+   "qid": "C30-002-G0310-2",
+   "type": "mcq",
+   "prompt": "请选择「〜からすると / 〜からすれば」所用句型的主要含义。",
+   "options": [
+    "以某人的为人来看",
+    "从…来判断",
+    "做完…后；在…过程中",
+    "决不…；大概不会…"
+   ],
+   "h": "e16b203",
+   "oh": [
+    "6bb1c99a",
+    "e16b203",
+    "2512f39f",
+    "de4a02ae"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0310"
+   ]
+  },
+  {
+   "id": "C30-002-G0012-1",
+   "qid": "C30-002-G0012-1",
+   "type": "mcq",
+   "prompt": "한국어 「와/과 / 하고 / (이)라고」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜に（indirect object）",
+    "〜ね",
+    "と（并列／共同／引用）",
+    "〜が（subject）"
+   ],
+   "h": "428da8e1",
+   "oh": [
+    "20dc64ec",
+    "8c361742",
+    "428da8e1",
+    "69500644"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0012"
+   ]
+  },
+  {
+   "id": "C30-002-G0013-1",
+   "qid": "C30-002-G0013-1",
+   "type": "mcq",
+   "prompt": "한국어 「부터 ~ 까지」에 해당하는 일본어 문형은?",
+   "options": [
+    "へ（移动方向）",
+    "〜ね",
+    "から ～ まで",
+    "〜よ"
+   ],
+   "h": "e7ebb9f2",
+   "oh": [
+    "98d83b5f",
+    "8c361742",
+    "e7ebb9f2",
+    "a934b1e9"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0013"
+   ]
+  },
+  {
+   "id": "C30-002-G0338",
+   "qid": "C30-002-G0338",
+   "type": "mcq",
+   "prompt": "研究チームは、報告書の題を「災害時（　）情報伝達」とした。",
+   "options": [
+    "における",
+    "に対して",
+    "において",
+    "に先立って"
+   ],
+   "h": "43407bf8",
+   "oh": [
+    "43407bf8",
+    "7b717375",
+    "ee53957e",
+    "b290202e"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0338"
+   ]
+  },
+  {
+   "id": "C30-002-G0010-1",
+   "qid": "C30-002-G0010-1",
+   "type": "mcq",
+   "prompt": "한국어 「에서 / (으)로」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜や",
+    "N の N",
+    "〜に（indirect object）",
+    "で（动作场所／手段／材料／原因）"
+   ],
+   "h": "4d45cc60",
+   "oh": [
+    "b534c4cd",
+    "b33c259",
+    "20dc64ec",
+    "4d45cc60"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0010"
+   ]
+  },
+  {
+   "id": "C30-002-G0014-2",
+   "qid": "C30-002-G0014-2",
+   "type": "mcq",
+   "prompt": "请选择「（场所）に ～ がある / いる」所用句型的主要含义。",
+   "options": [
+    "（某地）有…",
+    "…不是…",
+    "…（过去）是…",
+    "…是…"
+   ],
+   "h": "80fed725",
+   "oh": [
+    "80fed725",
+    "f19f34cd",
+    "575da125",
+    "bb8e19d0"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0014"
+   ]
+  },
+  {
+   "id": "C30-002-G0340-1",
+   "qid": "C30-002-G0340-1",
+   "type": "mcq",
+   "prompt": "한국어 「…의 지도 아래 / …라는 조건 아래」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜次第",
+    "〜のもとで / 〜のもとに",
+    "〜につき",
+    "〜を除いて"
+   ],
+   "h": "c01078e0",
+   "oh": [
+    "9098b9c6",
+    "c01078e0",
+    "cdf570c3",
+    "36ef9d07"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0340"
+   ]
+  },
+  {
+   "id": "C30-002-G0008-2",
+   "qid": "C30-002-G0008-2",
+   "type": "mcq",
+   "prompt": "请选择「を（宾语／移动经过）」所用句型的主要含义。",
+   "options": [
+    "把…（标宾语）",
+    "到…为止；直到…",
+    "…吗？（疑问）",
+    "在…（存在场所）"
+   ],
+   "h": "235aacc0",
+   "oh": [
+    "235aacc0",
+    "e4ab3a72",
+    "dec652ad",
+    "65c81c26"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0008"
+   ]
+  },
+  {
+   "id": "C30-002-G0008",
+   "qid": "C30-002-G0008",
+   "type": "mcq",
+   "prompt": "「穿过公园去车站。」请选择标记经过范围的助词。\n公園（　）通って駅に行きます。",
+   "options": [
+    "と",
+    "を",
+    "へ",
+    "が"
+   ],
+   "h": "9724dff5",
+   "oh": [
+    "ed256757",
+    "9724dff5",
+    "fd258087",
+    "c9252eab"
+   ],
+   "day": 2,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0008"
    ]
   }
  ],

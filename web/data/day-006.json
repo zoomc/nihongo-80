@@ -511,9 +511,747 @@
    "ko_equiv": "-는 동안에 / -기 전에",
    "ko_diff": "韩语는 동안表期间，기 전에表趁还没；日语うちに还含不知不觉变化，韩语须用는 사이에。",
    "ko_pron": ""
+  },
+  {
+   "id": "G0225",
+   "pattern": "〜ても / 〜でも",
+   "meaning_zh": "即使…也…",
+   "connection": "动词て形+も；い形容词去い+くても；な形容词・名词+でも",
+   "usage": "表示让步条件，前项成立也不影响后项结论。",
+   "register_note": "口语与书面通用。",
+   "examples": [
+    {
+     "ja": "雨が降っても、試合はあります。",
+     "zh": "即使下雨，比赛也照常进行。",
+     "ko": "비가 와도 경기는 합니다."
+    },
+    {
+     "ja": "いくら練習しても、なかなか上手になりません。",
+     "zh": "无论怎么练习，就是不见进步。",
+     "ko": "아무리 연습해도 좀처럼 실력이 늘지 않아요."
+    },
+    {
+     "ja": "日曜日でも、この店は開いています。",
+     "zh": "即使是星期天，这家店也开着。",
+     "ko": "일요일에도 이 가게는 열어요."
+    }
+   ],
+   "prerequisites": [
+    "G0020",
+    "G0029"
+   ],
+   "compare": [
+    {
+     "id": "G0226",
+     "diff": "ても 是让步条件，のに 含出乎意料的不满"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "日曜日ても、この店は開いています。",
+     "why": "名词要用「でも」，不能直接接 ても",
+     "fix": "日曜日でも、この店は開いています。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N4",
+   "ko_equiv": "-아/어도",
+   "ko_diff": "贵也买可说 비싸도 산다／高くても買う。名词「即便周末」则是 주말이어도／週末でも，韩语名词前后也有自己的接续。",
+   "notes": "",
+   "tags": [
+    "concession",
+    "condition"
+   ],
+   "source_ids": [
+    "S900"
+   ],
+   "review_status": "ai_draft",
+   "provenance": "OpenJLPT CC-BY-SA-4.0",
+   "license": "CC-BY-SA-4.0",
+   "ko_pron": "〜테모 / 〜데모"
+  },
+  {
+   "id": "G0230",
+   "pattern": "〜し",
+   "meaning_zh": "既…又…；而且…",
+   "connection": "动词普通形／い形容词 + し；な形容词・名词 + だ + し",
+   "usage": "列举两个以上理由或特征，暗示还有其他，后项多为综合判断。",
+   "register_note": "口语常用；书面也可。",
+   "examples": [
+    {
+     "ja": "この部屋は広いし、駅から近いし、とても気に入っています。",
+     "zh": "这个房间又宽敞，离车站又近，我很喜欢。",
+     "ko": "이 방은 넓기도 하고 역에서 가깝기도 해서 아주 마음에 들어요."
+    },
+    {
+     "ja": "今日は雨だし、疲れているし、どこにも行きたくない。",
+     "zh": "今天又下雨，人又累，哪儿都不想去。",
+     "ko": "오늘은 비도 오고 피곤하기도 해서 아무 데도 가고 싶지 않아."
+    },
+    {
+     "ja": "もう遅いし、そろそろ帰ろうか。",
+     "zh": "时间也不早了，我们差不多回去吧。",
+     "ko": "이제 늦었고 하니 슬슬 돌아갈까?"
+    }
+   ],
+   "prerequisites": [
+    "G0023"
+   ],
+   "compare": [
+    {
+     "id": "G0232",
+     "diff": "し 并列理由，ために 表单一目的或原因"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "この部屋は広いだし、駅から近いだし、とても気に入っています。",
+     "why": "い形容词直接接 し，不加 だ",
+     "fix": "この部屋は広いし、駅から近いし、とても気に入っています。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N4",
+   "ko_equiv": "-고",
+   "ko_diff": "韩语 -고 可并列理由，但语气中性；日语 し 暗示「还有别的理由」，主观色彩更强，韩语常需加 -기도 하고 才接近。",
+   "notes": "",
+   "tags": [
+    "reason",
+    "addition"
+   ],
+   "source_ids": [
+    "S900"
+   ],
+   "review_status": "ai_draft",
+   "provenance": "OpenJLPT CC-BY-SA-4.0",
+   "license": "CC-BY-SA-4.0",
+   "ko_pron": "〜시"
+  },
+  {
+   "id": "G0283",
+   "pattern": "〜に反して",
+   "pattern_kana": "〜にはんして",
+   "meaning_zh": "与…相反；违背…",
+   "connection": "名词 + に反して",
+   "usage": "表示实际结果与预测不符，或做法违反意愿、规则。",
+   "register_note": "常见搭配包括预想、意愿和规则。",
+   "examples": [
+    {
+     "ja": "予想に反して、会場は空いていた。",
+     "zh": "出乎预料，会场人不多。",
+     "ko": "예상과 달리 행사장은 비어 있었다."
+    },
+    {
+     "ja": "本人の意思に反して、名前が公表された。",
+     "zh": "姓名在违背本人意愿的情况下被公布。",
+     "ko": "본인의 뜻에 반해 이름이 공개되었다."
+    }
+   ],
+   "prerequisites": [
+    "G0009"
+   ],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "予想を反して",
+     "why": "に反して 前面用 に，意思是“与…相反”，不用 を。",
+     "fix": "予想に反して",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N2",
+   "tags": [
+    "bridge",
+    "written"
+   ],
+   "source_ids": [],
+   "review_status": "ai_draft",
+   "provenance": "ai_draft",
+   "ko_equiv": "에 반하여 / 와는 달리",
+   "ko_diff": "违反意愿可直译「의사에 반하여」。预想落空时韩语也常用「예상과 달리」，日语搭配「予想に反して」。",
+   "ko_pron": "〜니완시테"
+  },
+  {
+   "id": "G0303",
+   "pattern": "〜ないことには",
+   "pattern_kana": "",
+   "meaning_zh": "如果不…就无法…",
+   "ko_equiv": "하지 않으면 …할 수 없다",
+   "connection": "动词ない形／い形容词くない形＋ことには；名词／な形容词＋でない＋ことには",
+   "usage": "",
+   "ko_diff": "否定条件是不可省略的前提，后项多为无法判断、无法推进。名词或形容动词可用「でないことには」。",
+   "examples": [
+    {
+     "ja": "実際に会って話してみないことには、どんな人か分からない。",
+     "en": "You can't tell what someone is like unless you actually meet and talk to them.",
+     "zh": "不亲自见面聊一聊，就不知道对方是什么样的人。",
+     "ko": "실제로 만나 이야기해 보지 않고서는 어떤 사람인지 모른다."
+    },
+    {
+     "ja": "社長の許可が出ないことには、このプロジェクトは始められない。",
+     "en": "We can't start this project unless the president gives permission.",
+     "zh": "没有社长批准，这个项目就启动不了。",
+     "ko": "사장의 허락이 나지 않으면 이 프로젝트는 시작할 수 없다."
+    }
+   ],
+   "tags": [
+    "condition",
+    "negation"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "許可が出ることには、始められない",
+     "why": "ないことには 整体是“不…就不能…”，前面要用ない形：出ないことには。",
+     "fix": "許可が出ないことには、始められない",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "nai-koto-ni-wa",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜나이코토니와"
+  },
+  {
+   "id": "G0304",
+   "pattern": "〜ことは〜が",
+   "pattern_kana": "",
+   "meaning_zh": "…倒是…，不过…",
+   "ko_equiv": "하기는 하지만 / …하기는 하다",
+   "connection": "前后重复同一谓语，如 読んだことは読んだが／近いことは近いが／便利なことは便利だが",
+   "usage": "",
+   "ko_diff": "前后重复同一谓语表示有限让步。形容动词是「便利なことは便利だが」，前半修饰「こと」，后半作谓语。",
+   "examples": [
+    {
+     "ja": "あの映画、見たことは見たけど、途中で寝てしまった。",
+     "en": "I did watch that movie, but I fell asleep halfway through.",
+     "zh": "那部电影我看倒是看了，可中途睡着了。",
+     "ko": "그 영화, 보기는 봤는데 중간에 잠들고 말았다."
+    },
+    {
+     "ja": "この部屋は広いことは広いが、駅からかなり遠い。",
+     "en": "This apartment is spacious, sure, but it's quite far from the station.",
+     "zh": "这个房间宽敞倒是宽敞，可离车站很远。",
+     "ko": "이 방은 넓기는 한데 역에서 꽤 멀다."
+    }
+   ],
+   "tags": [
+    "concession",
+    "emphasis"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "便利だことは便利だが",
+     "why": "便利 修饰 こと 用 な：便利なことは便利だが。",
+     "fix": "便利なことは便利だが",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "koto-wa-ga",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜코토와〜가"
+  },
+  {
+   "id": "G0308",
+   "pattern": "〜以上（は）",
+   "pattern_kana": "〜いじょう（は）",
+   "meaning_zh": "既然…就…",
+   "ko_equiv": "…한 이상 / …인 이상",
+   "connection": "动词普通形／い形容词＋以上（は）；名词／な形容词＋である＋以上（は）",
+   "usage": "",
+   "ko_diff": "先承认已成立的身份或事实，再说应尽责任或自然结论。名词和形容动词连到这个书面句型时可用「である」。",
+   "examples": [
+    {
+     "ja": "引き受けた以上は、最後まで責任を持ってやり遂げるつもりだ。",
+     "en": "Now that I've taken it on, I intend to see it through responsibly to the end.",
+     "zh": "既然接下了，我就打算负责到底，把它做完。",
+     "ko": "맡겠다고 한 이상 끝까지 책임지고 해낼 생각이다."
+    },
+    {
+     "ja": "プロである以上、言い訳は許されない。",
+     "en": "As long as you're a professional, excuses aren't acceptable.",
+     "zh": "既然是专业人士，就不能找借口。",
+     "ko": "전문가인 이상 변명은 용납되지 않는다."
+    }
+   ],
+   "tags": [
+    "reason",
+    "obligation"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "専門家だ以上、説明する責任がある",
+     "why": "名词下判断再接 以上，用 である：専門家である以上。",
+     "fix": "専門家である以上、説明する責任がある",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ijou-wa",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜이조우"
+  },
+  {
+   "id": "G0314",
+   "pattern": "〜たところで",
+   "pattern_kana": "",
+   "meaning_zh": "即使…也无济于事",
+   "ko_equiv": "해 봤자",
+   "connection": "动词た形＋ところで",
+   "usage": "",
+   "ko_diff": "前面虽用た形，整句常是假设：做了也没用。去掉「で」成为「たところ」就容易理解为事后发现。",
+   "examples": [
+    {
+     "ja": "今から急いだところで、終電には間に合わないだろう。",
+     "en": "Even if we hurry now, we probably won't make the last train.",
+     "zh": "现在再赶也来不及坐末班车了。",
+     "ko": "지금부터 서둘러 봐야 막차를 타기는 어려울 것이다."
+    },
+    {
+     "ja": "いくら説明したところで、あの人は聞く耳を持たない。",
+     "en": "No matter how much you explain, he just won't listen.",
+     "zh": "再怎么解释，那个人也听不进去。",
+     "ko": "아무리 설명해 봐야 그 사람은 들으려 하지 않는다."
+    }
+   ],
+   "tags": [
+    "concession",
+    "condition"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "今から謝ったところ、許してもらえないだろう",
+     "why": "たところで 表示“即使…也没用”，不能省 で。",
+     "fix": "今から謝ったところで、許してもらえないだろう",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ta-tokoro-de",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜타토코로데"
+  },
+  {
+   "id": "G0316",
+   "pattern": "〜ばかりに",
+   "pattern_kana": "",
+   "meaning_zh": "单单因为…而招致坏结果",
+   "ko_equiv": "…한 탓에 / …했기 때문에 그만",
+   "connection": "动词普通形／い形容词＋ばかりに；な形容词＋な／である＋ばかりに；名词＋である＋ばかりに",
+   "usage": "",
+   "ko_diff": "把一个原因看作惹出坏结果的关键，常带后悔。「〜たばかり」表示刚做完，添「に」后要由语境判断是否是在说原因。",
+   "examples": [
+    {
+     "ja": "確認を一つ怠ったばかりに、大きな損害を出してしまった。",
+     "en": "Simply because I skipped one check, I ended up causing heavy losses.",
+     "zh": "只因漏掉了一项核对，我们就蒙受了重大损失。",
+     "ko": "확인 절차 하나를 소홀히 한 탓에 큰 손해를 내고 말았다."
+    },
+    {
+     "ja": "正直に話したばかりに、かえって彼女を傷つけてしまった。",
+     "en": "Just because I told the truth, I ended up hurting her instead.",
+     "zh": "恰恰因为说了实话，反倒伤害了她。",
+     "ko": "솔직하게 털어놓은 탓에 오히려 그녀에게 상처를 주고 말았다."
+    }
+   ],
+   "tags": [
+    "reason",
+    "regret",
+    "result"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "連絡を怠るばかり、迷惑をかけた",
+     "why": "ばかりに 前接た形，表示“就因为…”。",
+     "fix": "連絡を怠ったばかりに、迷惑をかけた",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "bakari-ni",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜바카리니"
+  },
+  {
+   "id": "G0335",
+   "pattern": "〜にしろ / 〜にせよ",
+   "pattern_kana": "",
+   "meaning_zh": "即便…；无论…还是…",
+   "ko_equiv": "…하더라도 / …하든 …하든",
+   "connection": "动词普通形／い形容词／な形容词词干／名词＋にしろ・にせよ",
+   "usage": "",
+   "ko_diff": "单独用可让步，重复用可并列备选。两种方案通常同用「にせよ」，或同用「にしろ」。",
+   "examples": [
+    {
+     "ja": "たとえ冗談にしろ、そんなことを言うべきではない。",
+     "en": "Even if it was a joke, you shouldn't say something like that.",
+     "zh": "即便是玩笑，也不该说那种话。",
+     "ko": "아무리 농담이라도 그런 말은 하지 말아야 한다."
+    },
+    {
+     "ja": "参加するにせよしないにせよ、今週中に返事をください。",
+     "en": "Whether you take part or not, please reply by the end of this week.",
+     "zh": "无论参加与否，请在本周内答复。",
+     "ko": "참가하든 안 하든 이번 주 안에 답변해 주세요."
+    }
+   ],
+   "tags": [
+    "concession",
+    "formal"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "参加するにせよ、しないにして、返事はください",
+     "why": "两个条件要用同一个形式并列：するにせよ、しないにせよ。",
+     "fix": "参加するにせよ、しないにせよ、返事はください",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ni-shiro-ni-seyo",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜니시로 / 〜니세요"
+  },
+  {
+   "id": "G0353",
+   "pattern": "たとえ〜ても",
+   "pattern_kana": "",
+   "meaning_zh": "即使…也…",
+   "ko_equiv": "설령 …해도 / 아무리 …해도",
+   "connection": "たとえ＋动词て形／い形容词くて形＋も；たとえ＋な形容词／名词＋でも",
+   "usage": "",
+   "ko_diff": "先用「たとえ」标明极端假设。动词变て形再加「も」，名词和形容动词接「でも」。",
+   "examples": [
+    {
+     "ja": "たとえ反対されても、自分の夢を諦めるつもりはない。",
+     "en": "Even if people oppose me, I have no intention of giving up my dream.",
+     "zh": "就算遭到反对，我也没打算放弃自己的梦想。",
+     "ko": "설령 반대하더라도 내 꿈을 포기할 생각은 없다."
+    },
+    {
+     "ja": "たとえ小さな会社でも、やりがいのある仕事がしたい。",
+     "en": "Even if it's a small company, I want to do rewarding work.",
+     "zh": "哪怕是小公司，我也想做有价值的工作。",
+     "ko": "아무리 작은 회사라도 보람 있는 일을 하고 싶다."
+    }
+   ],
+   "tags": [
+    "concession",
+    "condition",
+    "emphasis"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "たとえ小さな会社ても",
+     "why": "会社 是名词，名词接 でも：小さな会社でも。",
+     "fix": "たとえ小さな会社でも",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "tatoe-te-mo",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "타토에〜테모"
+  },
+  {
+   "id": "G0355",
+   "pattern": "〜ようによっては",
+   "pattern_kana": "",
+   "meaning_zh": "视做法而定",
+   "ko_equiv": "…하기에 따라서는 / 어떻게 …하느냐에 따라서는",
+   "connection": "ます词干 + ようによっては",
+   "usage": "",
+   "ko_diff": "「考えよう」「使いよう」指不同方式，「によっては」强调其中某种做法可能带来意外结果。",
+   "examples": [
+    {
+     "ja": "考えようによっては、今回の失敗はいい教訓になったとも言える。",
+     "en": "Depending on how you look at it, you could say this failure taught us a good lesson.",
+     "zh": "换个角度想，这次失败也算一次很好的教训。",
+     "ko": "생각하기에 따라 이번 실패도 좋은 교훈이 되었다고 할 수 있다."
+    },
+    {
+     "ja": "古い家具も、使いようによってはおしゃれなインテリアになる。",
+     "en": "Depending on how you use it, even old furniture can become stylish decor.",
+     "zh": "旧家具看怎么用，也能成为时髦的室内摆设。",
+     "ko": "낡은 가구도 쓰기 나름으로 멋진 인테리어 소품이 될 수 있다."
+    }
+   ],
+   "tags": [
+    "condition",
+    "manner"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "考えるようによっては",
+     "why": "〜よう 在这里是“做法”，接ます形词干：考えよう。",
+     "fix": "考えようによっては",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "you-ni-yotte-wa",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜요우니요떼와"
   }
  ],
  "questions": [
+  {
+   "id": "C30-006-G0088-1",
+   "qid": "C30-006-G0088-1",
+   "type": "mcq",
+   "prompt": "한국어 「-는 동안에 / -기 전에」에 해당하는 일본어 문형은?",
+   "options": [
+    "N / V辞書形 + に 伴って / に つれて / に 従って",
+    "〜に従って",
+    "V辞書形 / Vない形 / い形 / な形な + うちに",
+    "V意志形 + と 思う / と する"
+   ],
+   "h": "dbc66f81",
+   "oh": [
+    "4afa1965",
+    "780cc518",
+    "dbc66f81",
+    "30d136e0"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0088"
+   ]
+  },
+  {
+   "id": "C30-006-G0230-1",
+   "qid": "C30-006-G0230-1",
+   "type": "mcq",
+   "prompt": "한국어 「-고」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜んです / 〜のです",
+    "〜ので",
+    "〜し",
+    "〜て（reason）"
+   ],
+   "h": "6235d524",
+   "oh": [
+    "ae9924ff",
+    "ee3d79d8",
+    "6235d524",
+    "71003968"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0230"
+   ]
+  },
+  {
+   "id": "C30-006-G0283-2",
+   "qid": "C30-006-G0283-2",
+   "type": "mcq",
+   "prompt": "请选择「〜に反して」所用句型的主要含义。",
+   "options": [
+    "与…相反；违背…",
+    "以…为契机；从…起发生转变",
+    "正是…；无非是…",
+    "围绕…展开争论或讨论"
+   ],
+   "h": "3373bc6c",
+   "oh": [
+    "3373bc6c",
+    "fb0119f9",
+    "4c350623",
+    "3b444df2"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0283"
+   ]
+  },
+  {
+   "id": "C30-006-G0314-2",
+   "qid": "C30-006-G0314-2",
+   "type": "mcq",
+   "prompt": "选择能表达「就算赶也赶不上」的一句：間に合わない／ところで／急いだ／今から",
+   "options": [
+    "急いだ今から間に合わないところで。",
+    "間に合わないところで今から急いだ。",
+    "今から急いだところで間に合わない。",
+    "今からところで急いだ間に合わない。"
+   ],
+   "h": "be1c08f6",
+   "oh": [
+    "4e8f2f14",
+    "f8edc876",
+    "be1c08f6",
+    "64663a08"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0314"
+   ]
+  },
+  {
+   "id": "C30-006-G0303",
+   "qid": "C30-006-G0303",
+   "type": "mcq",
+   "prompt": "書類を全部確認し（　）、問題がないかどうか判断できません。",
+   "options": [
+    "ないことには",
+    "て以来",
+    "ていながら",
+    "たばかりに"
+   ],
+   "h": "d8a2d42a",
+   "oh": [
+    "d8a2d42a",
+    "90e3fa83",
+    "cf9b7438",
+    "de2e0860"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0303"
+   ]
+  },
+  {
+   "id": "C30-006-G0037-1",
+   "qid": "C30-006-G0037-1",
+   "type": "mcq",
+   "prompt": "한국어 「-아/어서 / -(으)니까」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜て（reason）",
+    "〜ために",
+    "～から / ～ので（原因）",
+    "〜んです / 〜のです"
+   ],
+   "h": "ffb35701",
+   "oh": [
+    "71003968",
+    "3b26d014",
+    "ffb35701",
+    "ae9924ff"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0037"
+   ]
+  },
+  {
+   "id": "C30-006-G0308-1",
+   "qid": "C30-006-G0308-1",
+   "type": "mcq",
+   "prompt": "한국어 「…한 이상 / …인 이상」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜につき",
+    "〜以上（は）",
+    "〜からには",
+    "〜だけあって / 〜だけに"
+   ],
+   "h": "6157de4",
+   "oh": [
+    "cdf570c3",
+    "6157de4",
+    "ca391d0d",
+    "74703d88"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0308"
+   ]
+  },
+  {
+   "id": "C30-006-G0308",
+   "qid": "C30-006-G0308",
+   "type": "mcq",
+   "prompt": "代表者である（　）、自分だけ先に帰るわけにはいかない。",
+   "options": [
+    "おそれがあるので",
+    "以上",
+    "ところで",
+    "かのように"
+   ],
+   "h": "2141b5de",
+   "oh": [
+    "ffe1990c",
+    "2141b5de",
+    "84d9eb5c",
+    "ef4c1b2f"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0308"
+   ]
+  },
+  {
+   "id": "C30-006-G0353",
+   "qid": "C30-006-G0353",
+   "type": "mcq",
+   "prompt": "たとえ応募者が一人（　）、予定どおり面接をします。",
+   "options": [
+    "でも",
+    "に限らず",
+    "からこそ",
+    "だけあって"
+   ],
+   "h": "84e061cc",
+   "oh": [
+    "84e061cc",
+    "94cba54d",
+    "dd2adab9",
+    "14df1b65"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0353"
+   ]
+  },
   {
    "id": "C30-006-G0075",
    "qid": "C30-006-G0075",
@@ -540,28 +1278,53 @@
    ]
   },
   {
-   "id": "C30-006-G0088",
-   "qid": "C30-006-G0088",
+   "id": "C30-006-G0085-1",
+   "qid": "C30-006-G0085-1",
    "type": "mcq",
-   "prompt": "「趁汤还热，把它喝了吧。」请选择表示趁状态尚未变化的形式。\nスープが温かい（　）、飲んでください。",
+   "prompt": "한국어 「-는 한편 / -반면에 / -대신에」에 해당하는 일본어 문형은?",
    "options": [
-    "たびに",
-    "とたんに",
-    "ついでに",
-    "うちに"
+    "普通形 + 一方(で) / 反面 / 代わりに",
+    "N / V辞書形 + に 伴って / に つれて / に 従って",
+    "普通形 + のに（な形・名詞 は 〜な のに）",
+    "V辞書形 + ため(に) / 普通形・N の + ため(に)"
    ],
-   "h": "4c2b7059",
+   "h": "664f93e1",
    "oh": [
-    "ba378924",
-    "2745a74e",
-    "62fedd27",
-    "4c2b7059"
+    "664f93e1",
+    "4afa1965",
+    "7573af68",
+    "97d9f8d1"
    ],
    "day": 6,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
-    "G0088"
+    "G0085"
+   ]
+  },
+  {
+   "id": "C30-006-G0314-1",
+   "qid": "C30-006-G0314-1",
+   "type": "mcq",
+   "prompt": "한국어 「해 봤자」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜たところで",
+    "〜次第だ / 〜次第で",
+    "〜にしろ / 〜にせよ",
+    "たとえ〜ても"
+   ],
+   "h": "ae605705",
+   "oh": [
+    "ae605705",
+    "a26cbeb9",
+    "6d8388ab",
+    "f7aff096"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0314"
    ]
   },
   {
@@ -590,22 +1353,422 @@
    ]
   },
   {
-   "id": "C30-006-G0074",
-   "qid": "C30-006-G0074",
+   "id": "C30-006-G0225",
+   "qid": "C30-006-G0225",
    "type": "mcq",
-   "prompt": "「为了留学，开始存钱。」请选择引出有意目标的表达。\n留学する（　）、貯金を始めました。",
+   "prompt": "「即使很贵，我也买。」请选择い形容词的假定让步形式。\nたとえ値段が（　）、買います。",
    "options": [
-    "ものの",
-    "せいで",
-    "ために",
-    "たびに"
+    "高くても",
+    "高いでも",
+    "高ければ",
+    "高いのに"
    ],
-   "h": "dc0d8062",
+   "h": "c278d0e8",
    "oh": [
-    "8958828d",
-    "9310cd87",
-    "dc0d8062",
-    "ba378924"
+    "c278d0e8",
+    "31081bc8",
+    "7af9584e",
+    "116114da"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0225"
+   ]
+  },
+  {
+   "id": "C30-006-G0038-1",
+   "qid": "C30-006-G0038-1",
+   "type": "mcq",
+   "prompt": "한국어 「-(으)면 / -다면 / -자마자」에 해당하는 일본어 문형은?",
+   "options": [
+    "条件形 使い分け（たら／ば／なら／と）",
+    "〜てくださる / 〜ていただく",
+    "〜せられる / 〜させられる",
+    "～たことが ある"
+   ],
+   "h": "f02e5f7b",
+   "oh": [
+    "f02e5f7b",
+    "d2390e5f",
+    "fddc3f91",
+    "ad75dd94"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0038"
+   ]
+  },
+  {
+   "id": "C30-006-G0316",
+   "qid": "C30-006-G0316",
+   "type": "mcq",
+   "prompt": "連絡先を一文字書き間違えた（　）、大切な通知が別の人に届いてしまった。",
+   "options": [
+    "としても",
+    "ばかりに",
+    "の末に",
+    "かのように"
+   ],
+   "h": "eae22bbb",
+   "oh": [
+    "eb823630",
+    "eae22bbb",
+    "8ec2d45f",
+    "ef4c1b2f"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0316"
+   ]
+  },
+  {
+   "id": "C30-006-G0316-1",
+   "qid": "C30-006-G0316-1",
+   "type": "mcq",
+   "prompt": "한국어 「…한 탓에 / …했기 때문에 그만」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜につき",
+    "〜ことから",
+    "〜だけあって / 〜だけに",
+    "〜ばかりに"
+   ],
+   "h": "192b7e25",
+   "oh": [
+    "cdf570c3",
+    "4f33fed8",
+    "74703d88",
+    "192b7e25"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0316"
+   ]
+  },
+  {
+   "id": "C30-006-G0308-2",
+   "qid": "C30-006-G0308-2",
+   "type": "mcq",
+   "prompt": "请选择「〜以上（は）」所用句型的主要含义。",
+   "options": [
+    "每…；因…（告示）",
+    "既然…就…",
+    "既然已经…就应…",
+    "不愧是…；正因为…"
+   ],
+   "h": "74551aa",
+   "oh": [
+    "6d280010",
+    "74551aa",
+    "9355c221",
+    "6ea5f602"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0308"
+   ]
+  },
+  {
+   "id": "C30-006-G0088",
+   "qid": "C30-006-G0088",
+   "type": "mcq",
+   "prompt": "「趁汤还热，把它喝了吧。」请选择表示趁状态尚未变化的形式。\nスープが温かい（　）、飲んでください。",
+   "options": [
+    "たびに",
+    "とたんに",
+    "ついでに",
+    "うちに"
+   ],
+   "h": "4c2b7059",
+   "oh": [
+    "ba378924",
+    "2745a74e",
+    "62fedd27",
+    "4c2b7059"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0088"
+   ]
+  },
+  {
+   "id": "C30-006-G0316-2",
+   "qid": "C30-006-G0316-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ばかりに」所用句型的主要含义。",
+   "options": [
+    "从…这一事实推断",
+    "单单因为…而招致坏结果",
+    "不愧是…；正因为…",
+    "每…；因…（告示）"
+   ],
+   "h": "477f723a",
+   "oh": [
+    "77e51f52",
+    "477f723a",
+    "6ea5f602",
+    "6d280010"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0316"
+   ]
+  },
+  {
+   "id": "C30-006-G0303-2",
+   "qid": "C30-006-G0303-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ないことには」所用句型的主要含义。",
+   "options": [
+    "如果不…就无法…",
+    "取决于…",
+    "根本顾不上…",
+    "视做法而定"
+   ],
+   "h": "12a4c78a",
+   "oh": [
+    "12a4c78a",
+    "75c84466",
+    "82a81b29",
+    "87edee86"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0303"
+   ]
+  },
+  {
+   "id": "C30-006-G0037",
+   "qid": "C30-006-G0037",
+   "type": "mcq",
+   "prompt": "「因为今天是休息日，所以店没开。」请选择接名词的理由表达。\n今日は休み（　）、店は開いていません。",
+   "options": [
+    "だので",
+    "なので",
+    "のので",
+    "なのでに"
+   ],
+   "h": "eb0008a",
+   "oh": [
+    "dc9d26c",
+    "eb0008a",
+    "5c5ca35e",
+    "5cf233"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0037"
+   ]
+  },
+  {
+   "id": "C30-006-G0074-2",
+   "qid": "C30-006-G0074-2",
+   "type": "mcq",
+   "prompt": "请选择「V辞書形 + ため(に) / 普通形・N の + ため(に)」所用句型的主要含义。",
+   "options": [
+    "一方面…另一方面…／…但另一方面／取而代之、作为交换",
+    "为了…（目的）／因为…、由于…（原因）",
+    "随着…（前项变化，后项也跟着变化）",
+    "明明…却（责备）／虽然…但是／虽说…然而"
+   ],
+   "h": "fea88f37",
+   "oh": [
+    "af9ce999",
+    "fea88f37",
+    "26d90b62",
+    "4e87a2b9"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0074"
+   ]
+  },
+  {
+   "id": "C30-006-G0038-2",
+   "qid": "C30-006-G0038-2",
+   "type": "mcq",
+   "prompt": "请选择「条件形 使い分け（たら／ば／なら／と）」所用句型的主要含义。",
+   "options": [
+    "（尊长）为我做…；蒙…为我做",
+    "被迫做…",
+    "如果／要是／一…就（四条件辨析）",
+    "（曾经）做过…"
+   ],
+   "h": "b039e6b",
+   "oh": [
+    "d9803281",
+    "793643b7",
+    "b039e6b",
+    "11230cce"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0038"
+   ]
+  },
+  {
+   "id": "C30-006-G0230-2",
+   "qid": "C30-006-G0230-2",
+   "type": "mcq",
+   "prompt": "请选择「〜し」所用句型的主要含义。",
+   "options": [
+    "因为…；由于…",
+    "既…又…；而且…",
+    "因为…（造成某种状态）",
+    "（解释）是…的；因为…"
+   ],
+   "h": "35e50be2",
+   "oh": [
+    "24f20693",
+    "35e50be2",
+    "17d28b2",
+    "58814e33"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0230"
+   ]
+  },
+  {
+   "id": "C30-006-G0225-1",
+   "qid": "C30-006-G0225-1",
+   "type": "mcq",
+   "prompt": "한국어 「-아/어도」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜なら",
+    "〜ば",
+    "〜と（conditional）",
+    "〜ても / 〜でも"
+   ],
+   "h": "1d8a19e1",
+   "oh": [
+    "c4669d5e",
+    "813605f1",
+    "ac31def0",
+    "1d8a19e1"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0225"
+   ]
+  },
+  {
+   "id": "C30-006-G0054-2",
+   "qid": "C30-006-G0054-2",
+   "type": "mcq",
+   "prompt": "请选择「～おかげで / ～せいで」所用句型的主要含义。",
+   "options": [
+    "因为…（所以…）；由于…",
+    "难怪…；也就是说…",
+    "正因为…才…",
+    "多亏…／都怪…"
+   ],
+   "h": "a166a758",
+   "oh": [
+    "c2086a0b",
+    "98b9e285",
+    "fe72c389",
+    "a166a758"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0054"
+   ]
+  },
+  {
+   "id": "C30-006-G0335-1",
+   "qid": "C30-006-G0335-1",
+   "type": "mcq",
+   "prompt": "한국어 「…하더라도 / …하든 …하든」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜おそれがある",
+    "〜にしろ / 〜にせよ",
+    "〜といっても",
+    "〜にもかかわらず"
+   ],
+   "h": "6d8388ab",
+   "oh": [
+    "a98e64a9",
+    "6d8388ab",
+    "573100c4",
+    "db532cd6"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0335"
+   ]
+  },
+  {
+   "id": "C30-006-G0054-1",
+   "qid": "C30-006-G0054-1",
+   "type": "mcq",
+   "prompt": "한국어 「-덕분에 / -때문에」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜わけだ",
+    "普通形 + ものだから / もので",
+    "～おかげで / ～せいで",
+    "普通形 + からこそ"
+   ],
+   "h": "bda03164",
+   "oh": [
+    "6a1b7d15",
+    "8a3494d8",
+    "bda03164",
+    "b9520aa2"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0054"
+   ]
+  },
+  {
+   "id": "C30-006-G0074-1",
+   "qid": "C30-006-G0074-1",
+   "type": "mcq",
+   "prompt": "한국어 「-기 위해(서) / -때문에」에 해당하는 일본어 문형은?",
+   "options": [
+    "V辞書形 + ため(に) / 普通形・N の + ため(に)",
+    "N / V辞書形 + に 伴って / に つれて / に 従って",
+    "普通形 + くせに / ものの / とはいえ",
+    "普通形 + 一方(で) / 反面 / 代わりに"
+   ],
+   "h": "97d9f8d1",
+   "oh": [
+    "97d9f8d1",
+    "4afa1965",
+    "39e68560",
+    "664f93e1"
    ],
    "day": 6,
    "group": "grammar",
@@ -615,28 +1778,103 @@
    ]
   },
   {
-   "id": "C30-006-G0034",
-   "qid": "C30-006-G0034",
+   "id": "C30-006-G0230",
+   "qid": "C30-006-G0230",
    "type": "mcq",
-   "prompt": "「今天没有昨天冷。」请选择表示未达同等程度的形式。\n今日は昨日（　）寒くありません。",
+   "prompt": "「店又宽敞、价格也便宜，所以常去。」请选择把一个原因和其他原因并列的形式。\nあの店は広い（　）、値段も安いから、よく行く。",
    "options": [
-    "から",
-    "まで",
-    "だけ",
-    "ほど"
+    "たび",
+    "のに",
+    "としたら",
+    "し"
    ],
-   "h": "8857eb09",
+   "h": "d2253cd6",
    "oh": [
-    "874876b9",
-    "61b84072",
-    "a7e754aa",
-    "8857eb09"
+    "85fda8a7",
+    "85c3c9ae",
+    "da70d24c",
+    "d2253cd6"
    ],
    "day": 6,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
-    "G0034"
+    "G0230"
+   ]
+  },
+  {
+   "id": "C30-006-G0353-2",
+   "qid": "C30-006-G0353-2",
+   "type": "mcq",
+   "prompt": "请选择「たとえ〜ても」所用句型的主要含义。",
+   "options": [
+    "唯有…才…",
+    "即使…也无济于事",
+    "即使…也…",
+    "…倒是…，不过…"
+   ],
+   "h": "f4b0654a",
+   "oh": [
+    "dc47a982",
+    "905e5fb9",
+    "f4b0654a",
+    "b7e9b892"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0353"
+   ]
+  },
+  {
+   "id": "C30-006-G0355-2",
+   "qid": "C30-006-G0355-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ようによっては」所用句型的主要含义。",
+   "options": [
+    "不顾…",
+    "始终未做…",
+    "再这样…的话就糟了",
+    "视做法而定"
+   ],
+   "h": "87edee86",
+   "oh": [
+    "13904340",
+    "53625b48",
+    "e13018e5",
+    "87edee86"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0355"
+   ]
+  },
+  {
+   "id": "C30-006-G0304-2",
+   "qid": "C30-006-G0304-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ことは〜が」所用句型的主要含义。",
+   "options": [
+    "绝不会…",
+    "…倒是…，不过…",
+    "即使…也…",
+    "…当然，连…也…"
+   ],
+   "h": "b7e9b892",
+   "oh": [
+    "9d63b5b",
+    "b7e9b892",
+    "f4b0654a",
+    "7797d1c5"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0304"
    ]
   },
   {
@@ -665,6 +1903,306 @@
    ]
   },
   {
+   "id": "C30-006-G0355-1",
+   "qid": "C30-006-G0355-1",
+   "type": "mcq",
+   "prompt": "한국어 「…하기에 따라서는 / 어떻게 …하느냐에 따라서는」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ようでは",
+    "〜ことなく",
+    "〜もかまわず",
+    "〜ようによっては"
+   ],
+   "h": "518f114",
+   "oh": [
+    "e6f85913",
+    "95b2ad53",
+    "aa0f021f",
+    "518f114"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0355"
+   ]
+  },
+  {
+   "id": "C30-006-G0303-1",
+   "qid": "C30-006-G0303-1",
+   "type": "mcq",
+   "prompt": "한국어 「하지 않으면 …할 수 없다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜次第だ / 〜次第で",
+    "〜どころではない",
+    "〜ようによっては",
+    "〜ないことには"
+   ],
+   "h": "8c672480",
+   "oh": [
+    "a26cbeb9",
+    "49aaa82a",
+    "518f114",
+    "8c672480"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0303"
+   ]
+  },
+  {
+   "id": "C30-006-G0225-2",
+   "qid": "C30-006-G0225-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ても / 〜でも」所用句型的主要含义。",
+   "options": [
+    "如果…",
+    "一…就…；如果…就…",
+    "如果是…的话",
+    "即使…也…"
+   ],
+   "h": "f4b0654a",
+   "oh": [
+    "4294c1c7",
+    "c8c6c7f0",
+    "4306bead",
+    "f4b0654a"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0225"
+   ]
+  },
+  {
+   "id": "C30-006-G0074",
+   "qid": "C30-006-G0074",
+   "type": "mcq",
+   "prompt": "「为了留学，开始存钱。」请选择引出有意目标的表达。\n留学する（　）、貯金を始めました。",
+   "options": [
+    "ものの",
+    "せいで",
+    "ために",
+    "たびに"
+   ],
+   "h": "dc0d8062",
+   "oh": [
+    "8958828d",
+    "9310cd87",
+    "dc0d8062",
+    "ba378924"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0074"
+   ]
+  },
+  {
+   "id": "C30-006-G0355",
+   "qid": "C30-006-G0355",
+   "type": "mcq",
+   "prompt": "ただの空き箱だが、使い（　）小物入れにもなる。",
+   "options": [
+    "次第だと",
+    "にくいわりに",
+    "ようによっては",
+    "がたいので"
+   ],
+   "h": "2ce41db6",
+   "oh": [
+    "62c53198",
+    "89a3d811",
+    "2ce41db6",
+    "5b6f7e2f"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0355"
+   ]
+  },
+  {
+   "id": "C30-006-G0075-2",
+   "qid": "C30-006-G0075-2",
+   "type": "mcq",
+   "prompt": "请选择「普通形 + のに（な形・名詞 は 〜な のに）」所用句型的主要含义。",
+   "options": [
+    "趁着…；在…期间（不知不觉）…",
+    "一方面…另一方面…／…但另一方面／取而代之、作为交换",
+    "明明…却…；…却（意外、不满、遗憾）",
+    "照…来说；以…而言"
+   ],
+   "h": "2fd6465",
+   "oh": [
+    "3aa3c3a5",
+    "af9ce999",
+    "2fd6465",
+    "8a7e2375"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0075"
+   ]
+  },
+  {
+   "id": "C30-006-G0034-1",
+   "qid": "C30-006-G0034-1",
+   "type": "mcq",
+   "prompt": "한국어 「A가 B보다 + 형용사」에 해당하는 일본어 문형은?",
+   "options": [
+    "比较（より／ほうが／ほど）",
+    "〜の中で〜が一番",
+    "〜と〜とどちらが",
+    "〜の方が〜より"
+   ],
+   "h": "9e2e1dba",
+   "oh": [
+    "9e2e1dba",
+    "811f7ee9",
+    "616d0eaa",
+    "a25220dc"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0034"
+   ]
+  },
+  {
+   "id": "C30-006-G0085-2",
+   "qid": "C30-006-G0085-2",
+   "type": "mcq",
+   "prompt": "请选择「普通形 + 一方(で) / 反面 / 代わりに」所用句型的主要含义。",
+   "options": [
+    "一方面…另一方面…／…但另一方面／取而代之、作为交换",
+    "随着…（前项变化，后项也跟着变化）",
+    "为了…（目的）／因为…、由于…（原因）",
+    "明明…却…；…却（意外、不满、遗憾）"
+   ],
+   "h": "af9ce999",
+   "oh": [
+    "af9ce999",
+    "26d90b62",
+    "fea88f37",
+    "2fd6465"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0085"
+   ]
+  },
+  {
+   "id": "C30-006-G0088-2",
+   "qid": "C30-006-G0088-2",
+   "type": "mcq",
+   "prompt": "请选择「V辞書形 / Vない形 / い形 / な形な + うちに」所用句型的主要含义。",
+   "options": [
+    "趁着…；在…期间（不知不觉）…",
+    "按照…；随着…",
+    "打算…／正要…、试图…",
+    "随着…（前项变化，后项也跟着变化）"
+   ],
+   "h": "3aa3c3a5",
+   "oh": [
+    "3aa3c3a5",
+    "d29fbcd9",
+    "3d8c81f4",
+    "26d90b62"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0088"
+   ]
+  },
+  {
+   "id": "C30-006-G0283",
+   "qid": "C30-006-G0283",
+   "type": "mcq",
+   "prompt": "混むと思っていたが、予想（　）、会場はがらがらだった。",
+   "options": [
+    "に応じて",
+    "に反して",
+    "をめぐって",
+    "に先立って"
+   ],
+   "h": "132b5f70",
+   "oh": [
+    "7bee0bd8",
+    "132b5f70",
+    "ab3ea799",
+    "b290202e"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0283"
+   ]
+  },
+  {
+   "id": "C30-006-G0304-1",
+   "qid": "C30-006-G0304-1",
+   "type": "mcq",
+   "prompt": "한국어 「하기는 하지만 / …하기는 하다」에 해당하는 일본어 문형은?",
+   "options": [
+    "たとえ〜ても",
+    "〜ものか",
+    "〜ことは〜が",
+    "〜はもちろん / 〜はもとより"
+   ],
+   "h": "b7ed3efd",
+   "oh": [
+    "f7aff096",
+    "9034b4ac",
+    "b7ed3efd",
+    "2a332ebb"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0304"
+   ]
+  },
+  {
+   "id": "C30-006-G0314",
+   "qid": "C30-006-G0314",
+   "type": "mcq",
+   "prompt": "締切は昨日で、受付も終了した。今から書類を出し（　）、受理されない。",
+   "options": [
+    "たところで",
+    "て以来",
+    "た次第で",
+    "てこそ"
+   ],
+   "h": "b772d907",
+   "oh": [
+    "b772d907",
+    "90e3fa83",
+    "94d6e3cc",
+    "6e481699"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0314"
+   ]
+  },
+  {
    "id": "C30-006-G0054",
    "qid": "C30-006-G0054",
    "type": "mcq",
@@ -690,28 +2228,228 @@
    ]
   },
   {
-   "id": "C30-006-G0037",
-   "qid": "C30-006-G0037",
+   "id": "C30-006-G0034",
+   "qid": "C30-006-G0034",
    "type": "mcq",
-   "prompt": "「因为今天是休息日，所以店没开。」请选择接名词的理由表达。\n今日は休み（　）、店は開いていません。",
+   "prompt": "「今天没有昨天冷。」请选择表示未达同等程度的形式。\n今日は昨日（　）寒くありません。",
    "options": [
-    "だので",
-    "なので",
-    "のので",
-    "なのでに"
+    "から",
+    "まで",
+    "だけ",
+    "ほど"
    ],
-   "h": "eb0008a",
+   "h": "8857eb09",
    "oh": [
-    "dc9d26c",
-    "eb0008a",
-    "5c5ca35e",
-    "5cf233"
+    "874876b9",
+    "61b84072",
+    "a7e754aa",
+    "8857eb09"
    ],
    "day": 6,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
+    "G0034"
+   ]
+  },
+  {
+   "id": "C30-006-G0034-2",
+   "qid": "C30-006-G0034-2",
+   "type": "mcq",
+   "prompt": "请选择「比较（より／ほうが／ほど）」所用句型的主要含义。",
+   "options": [
+    "…和…哪个更…？",
+    "在…中最…",
+    "…比…更…",
+    "比…／不如…"
+   ],
+   "h": "61fb32eb",
+   "oh": [
+    "e899daea",
+    "e95a5a6c",
+    "32cc2c79",
+    "61fb32eb"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0034"
+   ]
+  },
+  {
+   "id": "C30-006-G0075-1",
+   "qid": "C30-006-G0075-1",
+   "type": "mcq",
+   "prompt": "한국어 「-는데도 / -(으)ㄴ데도」에 해당하는 일본어 문형은?",
+   "options": [
+    "普通形 + のに（な形・名詞 は 〜な のに）",
+    "〜にしては",
+    "V辞書形 / Vない形 / い形 / な形な + うちに",
+    "普通形 + 一方(で) / 反面 / 代わりに"
+   ],
+   "h": "7573af68",
+   "oh": [
+    "7573af68",
+    "31dbe702",
+    "dbc66f81",
+    "664f93e1"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0075"
+   ]
+  },
+  {
+   "id": "C30-006-G0335",
+   "qid": "C30-006-G0335",
+   "type": "mcq",
+   "prompt": "今回は採用できない。どんなに優秀な人（　）、締切後の応募は受け付けられない。",
+   "options": [
+    "にせよ",
+    "に先立って",
+    "に限って",
+    "に沿って"
+   ],
+   "h": "f9102db1",
+   "oh": [
+    "f9102db1",
+    "b290202e",
+    "ba2d2b23",
+    "f4d8e206"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0335"
+   ]
+  },
+  {
+   "id": "C30-006-G0283-1",
+   "qid": "C30-006-G0283-1",
+   "type": "mcq",
+   "prompt": "한국어 「에 반하여 / 와는 달리」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜にほかならない",
+    "〜を契機に",
+    "〜をめぐって",
+    "〜に反して"
+   ],
+   "h": "7ebed882",
+   "oh": [
+    "f44bdc11",
+    "ae988d38",
+    "2a963417",
+    "7ebed882"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0283"
+   ]
+  },
+  {
+   "id": "C30-006-G0037-2",
+   "qid": "C30-006-G0037-2",
+   "type": "mcq",
+   "prompt": "请选择「～から / ～ので（原因）」所用句型的主要含义。",
+   "options": [
+    "为了…；因为…",
+    "因为…（造成某种状态）",
+    "（解释）是…的；因为…",
+    "因为…所以…"
+   ],
+   "h": "a6b77642",
+   "oh": [
+    "6323c4a2",
+    "17d28b2",
+    "58814e33",
+    "a6b77642"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
     "G0037"
+   ]
+  },
+  {
+   "id": "C30-006-G0353-1",
+   "qid": "C30-006-G0353-1",
+   "type": "mcq",
+   "prompt": "한국어 「설령 …해도 / 아무리 …해도」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜たところで",
+    "〜てこそ",
+    "たとえ〜ても",
+    "〜ことは〜が"
+   ],
+   "h": "f7aff096",
+   "oh": [
+    "ae605705",
+    "e6a6d2f3",
+    "f7aff096",
+    "b7ed3efd"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0353"
+   ]
+  },
+  {
+   "id": "C30-006-G0304",
+   "qid": "C30-006-G0304",
+   "type": "mcq",
+   "prompt": "駅に近いことは（　）、線路の音が夜まで聞こえる。",
+   "options": [
+    "近いからこそ",
+    "近いが",
+    "近くても",
+    "近づいても"
+   ],
+   "h": "35ede26c",
+   "oh": [
+    "e6b5a98c",
+    "35ede26c",
+    "238a59ed",
+    "997b12c9"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0304"
+   ]
+  },
+  {
+   "id": "C30-006-G0335-2",
+   "qid": "C30-006-G0335-2",
+   "type": "mcq",
+   "prompt": "请选择「〜にしろ / 〜にせよ」所用句型的主要含义。",
+   "options": [
+    "尽管…仍然…",
+    "即便…；无论…还是…",
+    "有…的风险",
+    "虽说…其实…"
+   ],
+   "h": "81cda485",
+   "oh": [
+    "9421efce",
+    "81cda485",
+    "e3e09ccf",
+    "b5692b9c"
+   ],
+   "day": 6,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0335"
    ]
   }
  ],

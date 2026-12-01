@@ -32,6 +32,31 @@ function contrastsList(contrasts) {
   ).join('')}</ul></div>`;
 }
 
+function relatedList(sets) {
+  if (!sets?.length) return '';
+  return `<div class="wago-related"><strong>关联词</strong>${sets.map(([entries, note]) =>
+    `<div class="wago-related-set"><p>${escapeHTML(note)}</p><ul>${entries.map(([ja, kana, ko]) =>
+      `<li><b lang="ja">${escapeHTML(ja)}</b> ${ja === kana ? '' : `<span lang="ja">（${escapeHTML(kana)}）</span>`}
+        <span lang="ko">${escapeHTML(ko)}</span></li>`).join('')}</ul></div>`
+  ).join('')}</div>`;
+}
+
+function homophoneList(word) {
+  if (!word.homophones) return '';
+  return `<div class="wago-contrast"><strong>同音辨析</strong>
+    <p>本词常见搭配 <b lang="ja">${escapeHTML(word.homophone)}</b></p>
+    <ul>${word.homophones.map(([ja, ko, context]) => `<li><b lang="ja">${escapeHTML(ja)}</b>
+      <span lang="ko">${escapeHTML(ko)}</span><div lang="ja">${escapeHTML(context)}</div></li>`).join('')}</ul></div>`;
+}
+
+function usageBox(word) {
+  if (!word.usage) return '';
+  const [phrase, note] = word.usage;
+  return `<div class="wago-usage"><strong>常见搭配</strong>
+    <p lang="ja">${escapeHTML(phrase)}</p>
+    ${note ? `<p>${escapeHTML(note)}</p>` : ''}</div>`;
+}
+
 function listRow(word, direction, shared) {
   const id = `wago-${escapeHTML(word.id)}`;
   const drop = word.pitch === '⓪'
@@ -52,7 +77,7 @@ function listRow(word, direction, shared) {
         ${direction === 'meaning' ? audioButton(word) : ''}</div>
       ${direction === 'kana' ? `<div class="wago-meaning">${meaning}</div>` : ''}
       ${word.hook ? `<p class="wago-note">${escapeHTML(word.hook)}</p>` : ''}
-      ${formsTable(word.forms)}${contrastsList(word.contrasts)}
+      ${usageBox(word)}${formsTable(word.forms)}${homophoneList(word)}${contrastsList(word.contrasts)}${relatedList(word.related)}
     </div></div>`;
 }
 
@@ -141,7 +166,7 @@ export function mountWago(root, signal) {
       </div>
       <ul class="wago-list">${listItems(groups[group], direction)}</ul>
       <div class="wago-actions">
-        <button type="button" class="btn primary" data-wago-action="start">${pending ? `继续练习 · ${saved.index + 1} / ${saved.ids.length}` : '开始练习 · 36 题'}</button>
+        <button type="button" class="btn primary" data-wago-action="start">${pending ? `继续练习 · ${saved.index + 1} / ${saved.ids.length}` : `开始练习 · ${roundIds().length} 题`}</button>
         ${retryButton()}
       </div>
       <nav class="wago-pager" aria-label="相邻词组">
@@ -168,10 +193,14 @@ export function mountWago(root, signal) {
   function question(id) {
     const authored = practiceById.get(id);
     if (authored) return {...authored, word: byId.get(authored.word), options: textOptions(authored.choices)};
-    const reading = id.endsWith(':read');
-    const word = byId.get(reading ? id.slice(0, -5) : id);
+    const [wordId, type] = id.split(':');
+    const word = byId.get(wordId);
     if (!word) return null;
-    if (reading) return {id, word, kind: 'read', options: textOptions([word.kana, ...readings[word.kana]])};
+    if (type === 'same' && word.homophone_prompt) {
+      return {id, word, kind: 'same', prompt: word.homophone_prompt, note: word.homophone,
+        options: textOptions([word.kanji, ...word.homophones.map(([ja]) => ja)])};
+    }
+    if (type === 'read') return {id, word, kind: 'read', options: textOptions([word.kana, ...readings[word.kana]])};
     const index = (Number(word.id.slice(1)) - 1) % TOPIC_SIZE;
     return {
       id, word, prompt: word.quiz_sentence, note: word.quiz_note,
@@ -188,14 +217,22 @@ export function mountWago(root, signal) {
     });
   }
 
+  function roundIds() {
+    const wordQuestions = groups[group].flatMap(word => word.homophone_prompt
+      ? [word.id, word.id + ':read', word.id + ':same']
+      : [word.id, word.id + ':read']);
+    const groupQuestions = practice.slice(group * 3, group * 3 + 3).flat().map(q => q.id);
+    return [...wordQuestions, ...groupQuestions];
+  }
+
   function start(retry = false) {
     const saved = retry ? null : savedRound();
-    const wordQuestions = groups[group].map((word, index) => (index + done(group)) % 2 ? word.id : word.id + ':read');
-    const groupQuestions = practice.slice(group * 3, group * 3 + 3).flat().map(q => q.id);
-    let ids = retry ? missed() : shuffle([...wordQuestions, ...groupQuestions]);
-    const resume = Array.isArray(saved?.ids) && saved.ids.length === ids.length &&
-      Number.isInteger(saved.index) && saved.index >= 0 && saved.index < ids.length &&
-      saved.ids.every(id => typeof id === 'string' && question(id));
+    const expected = roundIds();
+    let ids = retry ? missed() : shuffle(expected);
+    const resume = Array.isArray(saved?.ids) && [36, 66, expected.length].includes(saved.ids.length) &&
+      new Set(saved.ids).size === saved.ids.length &&
+      Number.isInteger(saved.index) && saved.index >= 0 && saved.index < saved.ids.length &&
+      saved.ids.every(id => typeof id === 'string' && expected.includes(id));
     if (resume) ids = saved.ids;
     if (!ids.length) return;
     const questions = ids.map(question);
@@ -212,10 +249,10 @@ export function mountWago(root, signal) {
     const listening = kind === 'listen';
     const instruction = {
       context: '选出最合适的词', listen: '听发音，选中韩释义', meaning: '看假名，选中韩释义',
-      read: '选出这个词的读法', grammar: '选出正确的活用或接续', related: '选出符合语境的表达',
+      read: '选出这个词的读法', same: '按场景选出同音词', grammar: '选出正确的活用或接续', related: '选出符合语境的表达',
     }[kind];
     const prompt = sentence
-      ? `<p class="wago-sentence" ${kind === 'context' ? 'lang="ja"' : ''}>${escapeHTML(sentence)}</p>`
+      ? `<p class="wago-sentence" ${kind === 'context' || kind === 'same' ? 'lang="ja"' : ''}>${escapeHTML(sentence)}</p>`
       : kind === 'read'
         ? `<div class="wago-prompt">
             ${word.kanji !== word.kana ? `<strong class="wago-kana" lang="ja">${escapeHTML(word.kanji)}</strong>` : ''}
@@ -262,7 +299,7 @@ export function mountWago(root, signal) {
     view.querySelector('.wago-feedback').innerHTML = `
       <strong lang="ja">${escapeHTML(word.kanji)}</strong> <span lang="ja">${escapeHTML(word.kana)}</span>
       ${kind === 'read' ? audioButton(word) : ''}
-      <p>${escapeHTML(note || word.hook || `${word.ko} · ${word.zh}`)}</p>`;
+      <p>${escapeHTML(note || word.hook || word.homophone || `${word.ko} · ${word.zh}`)}</p>`;
     const next = view.querySelector('.wago-next');
     if (round.index + 1 === round.questions.length) next.textContent = '查看结果';
     next.hidden = false;

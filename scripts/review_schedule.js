@@ -5,7 +5,7 @@
   const KEY = 'nh80.review.v1';
   const LESSON = 'nh80.c30.state.';
   const INTERVALS = [1, 3, 7, 14, 30, 60];
-  const QUESTION = /^(?:C30-(\d{3})-(G\d{4})|D(?:13|15|16)-(\d{3})-([VG]\d{4})-[a-z]+)$/;
+  const QUESTION = /^(?:C30-(\d{3})-(G\d{4})(?:-[12])?|D(?:13|15|16)-(\d{3})-([VG]\d{4})-[a-z]+)$/;
 
   function today(date = new Date()) {
     return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
@@ -108,8 +108,8 @@
       const { results, retry } = read(LESSON + day);
       for (const [qid, result] of Object.entries(results || {})) {
         const kid = parseAnswer(qid, day);
-        if (kid && result?.correct === false) {
-          questions.push({ qid, day, knowledge_ids: [kid], wrong_count: 1,
+        if ((kid || qid.startsWith('C30-' + String(day).padStart(3, '0') + '-S')) && result?.correct === false) {
+          questions.push({ qid, day, knowledge_ids: kid ? [kid] : [], wrong_count: 1,
             last_correct: Number(retry?.results?.[qid]?.correct === true) });
         }
       }

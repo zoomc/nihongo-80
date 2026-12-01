@@ -484,107 +484,553 @@
    "ko_equiv": "-(으)ㄹ 수 있다",
    "ko_diff": "일본어를 할 수 있어요 可说 日本語が話せます。日语把动词变成可能形，五段 話す → 話せる，一段 見る → 見られる。宾语常用 が，也能见到 を。",
    "ko_pron": ""
+  },
+  {
+   "id": "G0062",
+   "pattern": "V ます形(去ます) + やすい / にくい",
+   "meaning_zh": "容易…／难以…",
+   "connection": "動詞 ます形 去 ます + やすい・にくい；整体按 い形容詞 变形（読みやすくない／読みやすかった）",
+   "usage": "表示做该动作的难易程度（不是能力），主语多用 が；偏客观属性",
+   "register_note": "やすい/にくい 口语书面通用，描述属性。",
+   "examples": [
+    {
+     "ja": "この本は読みやすいです。",
+     "zh": "这本书好读。",
+     "vocab_ids": [
+      "V0080",
+      "V0113"
+     ],
+     "ko": "이 책은 읽기 쉬워요."
+    },
+    {
+     "ja": "このペンは書きにくいです。",
+     "zh": "这支笔不好写。",
+     "vocab_ids": [
+      "V0112",
+      "V0080"
+     ],
+     "ko": "이 펜은 쓰기 불편해요."
+    }
+   ],
+   "prerequisites": [
+    "G0019",
+    "G0015"
+   ],
+   "compare": [
+    {
+     "id": "G0024",
+     "diff": "可能形 表「有没有能力/条件做」；やすい・にくい 表「客观上容易/难做」"
+    },
+    {
+     "id": "G0039",
+     "diff": "〜ことができる 是能力；やすい 是难度/倾向"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "この本は読むやすいです。",
+     "why": "やすい 接ます形词干（読みやすい），不接辞书形。",
+     "fix": "この本は読みやすいです。",
+     "learner": "zh"
+    },
+    {
+     "wrong": "この問題は分かりやすいでした。",
+     "why": "やすい 按い形容词变化，过去是 やすかった。",
+     "fix": "この問題は分かりやすかったです。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N4",
+   "tags": [
+    "masu-form",
+    "i-adj",
+    "difficulty",
+    "suffix"
+   ],
+   "source_ids": [
+    "S000"
+   ],
+   "review_status": "self_reviewed",
+   "provenance": "self_reviewed",
+   "ko_equiv": "-기 쉽다 / -기 어렵다",
+   "ko_diff": "쓰기 쉽다／쓰기 어렵다 对照 書きやすい／書きにくい。韩语用 -기 把动作名词化；日语先找 ます形，再去 ます。",
+   "ko_pron": "V 마스카타치 + 야스이 / 니쿠이"
+  },
+  {
+   "id": "G0063",
+   "pattern": "Vます形(去ます)/い形(去い)/な形词干 + すぎる",
+   "meaning_zh": "过于…；…得过头",
+   "connection": "动词ます形去 ます、い形容词去 い、な形容词用词干 + すぎる；如 食べすぎる／熱すぎる／静かすぎる。",
+   "usage": "超过适度；な形/名词直接接（静かすぎる／甘すぎる），不加 な；食べすぎる 是复合动词",
+   "register_note": "すぎる 口语通用，带主观评价。",
+   "examples": [
+    {
+     "ja": "食べすぎてお腹が痛いです。",
+     "zh": "吃多了肚子疼。",
+     "vocab_ids": [
+      "V0101"
+     ],
+     "ko": "너무 많이 먹어서 배가 아파요."
+    },
+    {
+     "ja": "この靴は高すぎます。",
+     "zh": "这鞋太贵了。",
+     "vocab_ids": [
+      "V0125"
+     ],
+     "ko": "이 신발은 너무 비싸요."
+    }
+   ],
+   "prerequisites": [
+    "G0019",
+    "G0015",
+    "G0016"
+   ],
+   "compare": [
+    {
+     "id": "G0062",
+     "diff": "やすい/にくい 表难易；すぎる 表程度过头"
+    },
+    {
+     "id": "G0034",
+     "diff": "より/ほうが 是两者比较；すぎる 是超过标准"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "食べるすぎます。",
+     "why": "すぎる 接ます形词干（食べすぎる），不接辞书形。",
+     "fix": "食べすぎます。",
+     "learner": "zh"
+    },
+    {
+     "wrong": "静かなすぎます。",
+     "why": "な形容词接 すぎる 要去掉 な：静かすぎる。",
+     "fix": "静かすぎます。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N4",
+   "tags": [
+    "masu-form",
+    "excess",
+    "i-adj",
+    "na-adj"
+   ],
+   "source_ids": [
+    "S000"
+   ],
+   "review_status": "self_reviewed",
+   "provenance": "self_reviewed",
+   "ko_equiv": "너무 / -기에는 너무",
+   "ko_diff": "韩语너무是副词，直接修饰谓语；日语すぎる是后缀，须接词干，且可单独作谓语。",
+   "ko_pron": ""
+  },
+  {
+   "id": "G0301",
+   "pattern": "〜ことなく",
+   "pattern_kana": "",
+   "meaning_zh": "始终未做…",
+   "ko_equiv": "하지 않고 / 없이",
+   "connection": "动词辞书形 + ことなく",
+   "usage": "",
+   "ko_diff": "意思多能换成「〜ないで」，语体较书面。接辞书形，否定已经包含在「ことなく」里。",
+   "examples": [
+    {
+     "ja": "彼は三十年間、一日も休むことなく店を開け続けた。",
+     "en": "For thirty years, he kept his shop open without taking a single day off.",
+     "zh": "三十年来，他一天也没休息，一直开店营业。",
+     "ko": "그는 삼십 년 동안 하루도 쉬지 않고 가게를 열었다."
+    },
+    {
+     "ja": "失敗を恐れることなく、新しいことに挑戦してほしい。",
+     "en": "I want you to take on new challenges without fearing failure.",
+     "zh": "希望你们不要害怕失败，勇于尝试新事物。",
+     "ko": "실패를 두려워하지 말고 새로운 일에 도전해 보길 바란다."
+    }
+   ],
+   "tags": [
+    "negation",
+    "manner",
+    "written"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "休まないことなく働いた。",
+     "why": "ことなく 前接辞书形，表示“一次也没…”。",
+     "fix": "休むことなく働いた。",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "koto-naku",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜코토나쿠"
+  },
+  {
+   "id": "G0320",
+   "pattern": "〜つつ / 〜つつも",
+   "pattern_kana": "",
+   "meaning_zh": "一边…；虽…仍…",
+   "ko_equiv": "하면서 / 하면서도",
+   "connection": "ます词干 + つつ / ます词干 + つつも",
+   "usage": "",
+   "ko_diff": "并行动作可用「つつ」，逆预期可用「つつも」，两种都接ます词干。日常口语常说「ながら／ながらも」。",
+   "examples": [
+    {
+     "ja": "今年の業績を振り返りつつ、来年の目標を考えたい。",
+     "en": "While looking back on this year's results, I'd like to think about next year's goals.",
+     "zh": "我想一边回顾今年的业绩，一边思考明年的目标。",
+     "ko": "올해 실적을 돌아보면서 내년 목표를 생각해 보고 싶다."
+    },
+    {
+     "ja": "体に悪いと分かりつつも、夜更かしがやめられない。",
+     "en": "Even though I know it's bad for me, I can't stop staying up late.",
+     "zh": "明知熬夜对身体不好，却还是戒不掉。",
+     "ko": "몸에 나쁜 줄 알면서도 밤늦게까지 깨어 있는 습관을 못 고치겠다."
+    }
+   ],
+   "tags": [
+    "simultaneity",
+    "concession",
+    "written"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "分かるつつも、やめられない",
+     "why": "つつ 前接ます形词干：分かりつつ。",
+     "fix": "分かりつつも、やめられない",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "tsutsu-tsutsu-mo",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜쓰쓰 / 〜쓰쓰모"
+  },
+  {
+   "id": "G0322",
+   "pattern": "〜っぱなし",
+   "pattern_kana": "",
+   "meaning_zh": "放着不管；一直…",
+   "ko_equiv": "…한 채로 두다 / 줄곧 …하다",
+   "connection": "ます词干 + っぱなし",
+   "usage": "",
+   "ko_diff": "「つけっぱなし」留下动作造成的状态，「立ちっぱなし」说动作持续。常带不满或疏忽的语感。",
+   "examples": [
+    {
+     "ja": "部屋の電気をつけっぱなしにして出かけてしまった。",
+     "en": "I went out and left the light on in my room.",
+     "zh": "我出门时忘了关房间里的灯。",
+     "ko": "방 불을 켜 놓은 채로 나가 버렸다."
+    },
+    {
+     "ja": "今日は朝から立ちっぱなしで、足が痛い。",
+     "en": "I've been on my feet since this morning, and my legs hurt.",
+     "zh": "今天从早上一直站到现在，脚疼。",
+     "ko": "오늘 아침부터 계속 서 있었더니 다리가 아프다."
+    }
+   ],
+   "tags": [
+    "state",
+    "criticism",
+    "casual"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "電気をつけるっぱなし",
+     "why": "っぱなし 前接ます形词干：つけっぱなし。",
+     "fix": "電気をつけっぱなし",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ppanashi",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜빠나시"
+  },
+  {
+   "id": "G0323",
+   "pattern": "〜抜く",
+   "pattern_kana": "〜ぬく",
+   "meaning_zh": "坚持…到底",
+   "ko_equiv": "끝까지 …해 내다 / 끝까지 …하다",
+   "connection": "ます词干 + 抜く",
+   "usage": "",
+   "ko_diff": "作为动词后缀用「ます词干＋抜く」，强调克服困难坚持完成。「走り抜く」也可说跑过一段路程。",
+   "examples": [
+    {
+     "ja": "足を痛めていたが、彼は最後まで走り抜いた。",
+     "en": "Although he had hurt his leg, he ran all the way to the finish.",
+     "zh": "虽然把脚弄伤了，他还是坚持跑到了终点。",
+     "ko": "다리를 다쳤지만 그는 끝까지 달렸다."
+    },
+    {
+     "ja": "悩み抜いた末に出した結論なので、後悔はない。",
+     "en": "It's a conclusion I reached after thinking it through thoroughly, so I have no regrets.",
+     "zh": "这个决定是反复苦恼后才做出的，所以不后悔。",
+     "ko": "고민을 거듭한 끝에 내린 결론이라 후회는 없다."
+    }
+   ],
+   "tags": [
+    "completion",
+    "emphasis"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "最後まで走る抜いた",
+     "why": "复合动词前项用ます形词干：走り抜く。",
+     "fix": "最後まで走り抜いた",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "nuku",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜누쿠"
+  },
+  {
+   "id": "G0324",
+   "pattern": "〜がたい",
+   "pattern_kana": "",
+   "meaning_zh": "难以…（感情或判断）",
+   "ko_equiv": "…하기 어렵다 / 도무지 …할 수 없다",
+   "connection": "ます词干 + がたい",
+   "usage": "",
+   "ko_diff": "日语常和「信じる」「許す」「受け入れる」等心理判断搭配。单说设备难操作，通常用「操作しにくい」。",
+   "examples": [
+    {
+     "ja": "あの誠実な人が不正をしたとは、信じがたい。",
+     "en": "It's hard to believe that such an honest person committed fraud.",
+     "zh": "那么诚实的人竟然作弊，真让人难以相信。",
+     "ko": "그렇게 성실한 사람이 부정을 저질렀다니 믿기 어렵다."
+    },
+    {
+     "ja": "彼の失礼な態度は、どうにも許しがたい。",
+     "en": "His rude attitude is simply unforgivable.",
+     "zh": "他那种无礼的态度，实在难以原谅。",
+     "ko": "그의 무례한 태도는 도저히 용서하기 어렵다."
+    }
+   ],
+   "tags": [
+    "possibility",
+    "emotion",
+    "written"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "許すがたい",
+     "why": "がたい 前接ます形词干：許しがたい。",
+     "fix": "許しがたい",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "gatai",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜가타이"
+  },
+  {
+   "id": "G0326",
+   "pattern": "〜てならない",
+   "pattern_kana": "",
+   "meaning_zh": "…得不得了（自发感受）",
+   "ko_equiv": "너무 …해서 견딜 수 없다 / …한 마음이 가시지 않는다",
+   "connection": "动词て形／い形容词くて形＋ならない；な形容词＋で＋ならない",
+   "usage": "",
+   "ko_diff": "多用于自然涌起、难以抑制的感受。「心配でならない」的感受和「確認しなければならない」的义务分开理解。",
+   "examples": [
+    {
+     "ja": "故郷の母のことが心配でならない。",
+     "en": "I can't stop worrying about my mother back home.",
+     "zh": "我非常担心远在老家的母亲。",
+     "ko": "고향에 계신 어머니가 걱정돼 견딜 수가 없다."
+    },
+    {
+     "ja": "あのとき本当のことを言わなかったのが、悔やまれてならない。",
+     "en": "I bitterly regret not telling the truth back then.",
+     "zh": "我一直懊悔当时没有说出实情。",
+     "ko": "그때 사실대로 말하지 않은 것이 몹시 후회된다."
+    }
+   ],
+   "tags": [
+    "emotion",
+    "degree"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "心配にならない。",
+     "why": "心配でならない 是“担心得不得了”；心配にならない 是“不担心”，意思相反。",
+     "fix": "心配でならない。",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "te-naranai",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜테나라나이"
+  },
+  {
+   "id": "G0329",
+   "pattern": "〜て以来",
+   "pattern_kana": "〜ていらい",
+   "meaning_zh": "自…以来",
+   "ko_equiv": "…한 이래로 / …한 뒤로 쭉",
+   "connection": "动词て形／表示起点的名词＋以来",
+   "usage": "",
+   "ko_diff": "「て以来」强调从过去某个起点一直到参照时点，后句常是持续状态或反复行为。",
+   "examples": [
+    {
+     "ja": "大学を卒業して以来、彼とは一度も会っていない。",
+     "en": "I haven't seen him once since we graduated from university.",
+     "zh": "自从大学毕业以来，我一次都没见过他。",
+     "ko": "대학을 졸업한 뒤로 그를 한 번도 만나지 못했다."
+    },
+    {
+     "ja": "この町に越してきて以来、毎朝川沿いを散歩するのが日課になっている。",
+     "en": "Ever since I moved to this town, a morning walk along the river has been part of my routine.",
+     "zh": "搬到这座城镇后，每早沿河散步就成了我的习惯。",
+     "ko": "이 동네로 이사 온 뒤로 매일 아침 강변을 산책하는 것이 일과가 됐다."
+    }
+   ],
+   "tags": [
+    "time"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "卒業した以来、会っていない",
+     "why": "て以来 前接て形；换成名词就说 卒業以来。",
+     "fix": "卒業して以来、会っていない",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "te-irai",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜테이라이"
+  },
+  {
+   "id": "G0354",
+   "pattern": "〜ずに済む / 〜ないで済む",
+   "pattern_kana": "〜ずにすむ / 〜ないですむ",
+   "meaning_zh": "不用…就解决了",
+   "ko_equiv": "…하지 않아도 됐다 / …하지 않고 넘어갈 수 있었다",
+   "connection": "动词未然形（去掉ない）＋ずに済む，或动词ない形＋で済む",
+   "usage": "",
+   "ko_diff": "表示麻烦事成功免掉。接「ず」时，「する→せず」「来る→来（こ）ず」；「ないで」是更直接的说法。",
+   "examples": [
+    {
+     "ja": "友人が車で送ってくれたので、タクシーを使わずに済んだ。",
+     "en": "My friend gave me a ride, so I didn't have to take a taxi.",
+     "zh": "朋友开车送我，所以不用打车了。",
+     "ko": "친구가 차로 데려다줘서 택시를 타지 않아도 됐다."
+    },
+    {
+     "ja": "早めに治療を始めたおかげで、手術しないで済んだ。",
+     "en": "Thanks to starting treatment early, I didn't need surgery.",
+     "zh": "幸亏及早开始治疗，最终不用做手术。",
+     "ko": "치료를 일찍 시작한 덕분에 수술을 받지 않아도 됐다."
+    }
+   ],
+   "tags": [
+    "necessity",
+    "negation"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "手術しずに済んだ",
+     "why": "する 接 ず 的形式是 せず。",
+     "fix": "手術せずに済んだ",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "zu-ni-sumu-naide-sumu",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜즈니스무 / 〜나이데스무"
   }
  ],
  "questions": [
   {
-   "id": "C30-003-G0017",
-   "qid": "C30-003-G0017",
+   "id": "C30-003-G0301-1",
+   "qid": "C30-003-G0301-1",
    "type": "mcq",
-   "prompt": "きのうは寒かったですが、今日は（　）。\n「今天不冷。」请选择非过去否定形式。",
+   "prompt": "한국어 「하지 않고 / 없이」에 해당하는 일본어 문형은?",
    "options": [
-    "寒くなかったです",
-    "寒くありませんでした",
-    "冷たかったです",
-    "寒くないです"
+    "〜ことなく",
+    "〜をめぐって",
+    "〜を問わず",
+    "〜にほかならない"
    ],
-   "h": "3c07ac7c",
+   "h": "95b2ad53",
    "oh": [
-    "d349e0eb",
-    "c7ef40a5",
-    "b4d6f322",
-    "3c07ac7c"
+    "95b2ad53",
+    "2a963417",
+    "7d5a5b9",
+    "f44bdc11"
    ],
    "day": 3,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
-    "G0017"
+    "G0301"
    ]
   },
   {
-   "id": "C30-003-G0022",
-   "qid": "C30-003-G0022",
+   "id": "C30-003-G0063-2",
+   "qid": "C30-003-G0063-2",
    "type": "mcq",
-   "prompt": "「今晚不买东西。」请选择「買う」的普通体非过去否定。\n今夜は何も（　）。",
+   "prompt": "请选择「Vます形(去ます)/い形(去い)/な形词干 + すぎる」所用句型的主要含义。",
    "options": [
-    "買わなかった",
-    "買あない",
-    "買えない",
-    "買わない"
+    "好像…；像…一样（口语推量/比喻）",
+    "为了…；以便…",
+    "过于…；…得过头",
+    "…来；一直…到现在；开始…"
    ],
-   "h": "9980b805",
+   "h": "14106897",
    "oh": [
-    "5325385a",
-    "b824acb2",
-    "c73f6efc",
-    "9980b805"
+    "babc69f8",
+    "f157d5a4",
+    "14106897",
+    "834ce429"
    ],
    "day": 3,
    "group": "grammar",
-   "capability": "usage",
+   "capability": "meaning",
    "knowledge_ids": [
-    "G0022"
-   ]
-  },
-  {
-   "id": "C30-003-G0024",
-   "qid": "C30-003-G0024",
-   "type": "mcq",
-   "prompt": "「已经会用日语写邮件了。」请选择「書く」的可能形。\n日本語でメールが（　）ようになりました。",
-   "options": [
-    "書かせる",
-    "書ける",
-    "書かれる",
-    "書いた"
-   ],
-   "h": "4e965ccb",
-   "oh": [
-    "4c78b712",
-    "4e965ccb",
-    "6294b909",
-    "a2caafd2"
-   ],
-   "day": 3,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
-    "G0024"
-   ]
-  },
-  {
-   "id": "C30-003-G0019",
-   "qid": "C30-003-G0019",
-   "type": "mcq",
-   "prompt": "「每天看新闻。」请选择「見る」的非过去礼貌形式。\n毎日ニュースを（　）。",
-   "options": [
-    "見ません",
-    "見ります",
-    "見ました",
-    "見ます"
-   ],
-   "h": "85a14edf",
-   "oh": [
-    "190e3222",
-    "33a02079",
-    "dd16ce0a",
-    "85a14edf"
-   ],
-   "day": 3,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
-    "G0019"
+    "G0063"
    ]
   },
   {
@@ -613,6 +1059,431 @@
    ]
   },
   {
+   "id": "C30-003-G0023-1",
+   "qid": "C30-003-G0023-1",
+   "type": "mcq",
+   "prompt": "한국어 「기본형(-다)」에 해당하는 일본어 문형은?",
+   "options": [
+    "て形",
+    "辞书形／普通形",
+    "ない形（普通否定）",
+    "た形（普通过去）"
+   ],
+   "h": "c2ffaf14",
+   "oh": [
+    "8e4d2321",
+    "c2ffaf14",
+    "e8bf8a68",
+    "6ddf8c35"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0023"
+   ]
+  },
+  {
+   "id": "C30-003-G0320",
+   "qid": "C30-003-G0320",
+   "type": "mcq",
+   "prompt": "相手の気持ちを傷つけると知り（　）、強い言葉で責めてしまった。",
+   "options": [
+    "かけたところ",
+    "次第で",
+    "かねて",
+    "つつも"
+   ],
+   "h": "de510015",
+   "oh": [
+    "74d13d6",
+    "e6316265",
+    "a86149f9",
+    "de510015"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0320"
+   ]
+  },
+  {
+   "id": "C30-003-G0022-2",
+   "qid": "C30-003-G0022-2",
+   "type": "mcq",
+   "prompt": "请选择「ない形（普通否定）」所用句型的主要含义。",
+   "options": [
+    "动词ない形（简体否定）",
+    "动词礼貌形：ます／ません／ました／ませんでした",
+    "动词た形（简体过去）",
+    "动词辞书形（简体非过去）与简体形"
+   ],
+   "h": "e273d8ee",
+   "oh": [
+    "e273d8ee",
+    "4c656ab",
+    "1c02ffe9",
+    "d8e64e9d"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0022"
+   ]
+  },
+  {
+   "id": "C30-003-G0063-1",
+   "qid": "C30-003-G0063-1",
+   "type": "mcq",
+   "prompt": "한국어 「너무 / -기에는 너무」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ように（purpose）",
+    "Vます形(去ます)/い形(去い)/な形词干 + すぎる",
+    "名詞/な形词干 + みたい(だ/な/に)",
+    "〜てくる"
+   ],
+   "h": "1cf8dcd3",
+   "oh": [
+    "b2a725af",
+    "1cf8dcd3",
+    "e3bfc1dd",
+    "f4bb33e9"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0063"
+   ]
+  },
+  {
+   "id": "C30-003-G0024-1",
+   "qid": "C30-003-G0024-1",
+   "type": "mcq",
+   "prompt": "한국어 「-(으)ㄹ 수 있다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜せられる / 〜させられる",
+    "〜え / 〜ろ",
+    "条件形（ば／たら／なら／と）",
+    "可能形"
+   ],
+   "h": "41b6fee1",
+   "oh": [
+    "fddc3f91",
+    "f56caee5",
+    "d35fdaf",
+    "41b6fee1"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0024"
+   ]
+  },
+  {
+   "id": "C30-003-G0019-1",
+   "qid": "C30-003-G0019-1",
+   "type": "mcq",
+   "prompt": "한국어 「-습니다/ㅂ니다 / -아·어요」에 해당하는 일본어 문형은?",
+   "options": [
+    "て形",
+    "た形（普通过去）",
+    "辞书形／普通形",
+    "ます形（丁寧体）"
+   ],
+   "h": "5ed3a6e6",
+   "oh": [
+    "8e4d2321",
+    "6ddf8c35",
+    "c2ffaf14",
+    "5ed3a6e6"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0019"
+   ]
+  },
+  {
+   "id": "C30-003-G0020-1",
+   "qid": "C30-003-G0020-1",
+   "type": "mcq",
+   "prompt": "한국어 「-고 / -아·어서」에 해당하는 일본어 문형은?",
+   "options": [
+    "ない形（普通否定）",
+    "た形（普通过去）",
+    "ます形（丁寧体）",
+    "て形"
+   ],
+   "h": "8e4d2321",
+   "oh": [
+    "e8bf8a68",
+    "6ddf8c35",
+    "5ed3a6e6",
+    "8e4d2321"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0020"
+   ]
+  },
+  {
+   "id": "C30-003-G0062-2",
+   "qid": "C30-003-G0062-2",
+   "type": "mcq",
+   "prompt": "请选择「V ます形(去ます) + やすい / にくい」所用句型的主要含义。",
+   "options": [
+    "容易…／难以…",
+    "既…又…；而且…",
+    "（曾经）做过…",
+    "（别人）为我做…"
+   ],
+   "h": "74dd50af",
+   "oh": [
+    "74dd50af",
+    "35e50be2",
+    "11230cce",
+    "2782aac4"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0062"
+   ]
+  },
+  {
+   "id": "C30-003-G0021-1",
+   "qid": "C30-003-G0021-1",
+   "type": "mcq",
+   "prompt": "한국어 「-았/었-」에 해당하는 일본어 문형은?",
+   "options": [
+    "辞书形／普通形",
+    "た形（普通过去）",
+    "て形",
+    "ない形（普通否定）"
+   ],
+   "h": "6ddf8c35",
+   "oh": [
+    "c2ffaf14",
+    "6ddf8c35",
+    "8e4d2321",
+    "e8bf8a68"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0021"
+   ]
+  },
+  {
+   "id": "C30-003-G0019",
+   "qid": "C30-003-G0019",
+   "type": "mcq",
+   "prompt": "「每天看新闻。」请选择「見る」的非过去礼貌形式。\n毎日ニュースを（　）。",
+   "options": [
+    "見ません",
+    "見ります",
+    "見ました",
+    "見ます"
+   ],
+   "h": "85a14edf",
+   "oh": [
+    "190e3222",
+    "33a02079",
+    "dd16ce0a",
+    "85a14edf"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0019"
+   ]
+  },
+  {
+   "id": "C30-003-G0020-2",
+   "qid": "C30-003-G0020-2",
+   "type": "mcq",
+   "prompt": "请选择「て形」所用句型的主要含义。",
+   "options": [
+    "动词礼貌形：ます／ません／ました／ませんでした",
+    "动词て形（连接/中顿/请求基础）",
+    "动词ない形（简体否定）",
+    "动词た形（简体过去）"
+   ],
+   "h": "7a23ce01",
+   "oh": [
+    "4c656ab",
+    "7a23ce01",
+    "e273d8ee",
+    "1c02ffe9"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0020"
+   ]
+  },
+  {
+   "id": "C30-003-G0323",
+   "qid": "C30-003-G0323",
+   "type": "mcq",
+   "prompt": "何度も途中でやめたくなったが、長い訓練を最後まで続け（　）。",
+   "options": [
+    "かけた",
+    "抜いた",
+    "そびれた",
+    "かねた"
+   ],
+   "h": "f900da96",
+   "oh": [
+    "9f7586ba",
+    "f900da96",
+    "274779d8",
+    "df61a08e"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0323"
+   ]
+  },
+  {
+   "id": "C30-003-G0354-2",
+   "qid": "C30-003-G0354-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ずに済む / 〜ないで済む」所用句型的主要含义。",
+   "options": [
+    "始终未做…",
+    "绝不会…",
+    "不用…就解决了",
+    "不能再继续…"
+   ],
+   "h": "b12c072f",
+   "oh": [
+    "53625b48",
+    "9d63b5b",
+    "b12c072f",
+    "76266638"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0354"
+   ]
+  },
+  {
+   "id": "C30-003-G0329-2",
+   "qid": "C30-003-G0329-2",
+   "type": "mcq",
+   "prompt": "请选择「〜て以来」所用句型的主要含义。",
+   "options": [
+    "通过…；贯穿…",
+    "一…就立即…",
+    "刚…就…",
+    "自…以来"
+   ],
+   "h": "f9054c1b",
+   "oh": [
+    "89d7985f",
+    "72aa5dea",
+    "3fc91356",
+    "f9054c1b"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0329"
+   ]
+  },
+  {
+   "id": "C30-003-G0062",
+   "qid": "C30-003-G0062",
+   "type": "mcq",
+   "prompt": "「笔太细，很难写。」请选择接动词词干的难易表达。\nこのペンは細くて（　）。",
+   "options": [
+    "書きにくいです",
+    "書くにくいです",
+    "書かずにくいです",
+    "書いてにくいです"
+   ],
+   "h": "c879d3b8",
+   "oh": [
+    "c879d3b8",
+    "b234fb52",
+    "5a544174",
+    "b08e52f9"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0062"
+   ]
+  },
+  {
+   "id": "C30-003-G0301-2",
+   "qid": "C30-003-G0301-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ことなく」所用句型的主要含义。",
+   "options": [
+    "围绕…展开争论或讨论",
+    "始终未做…",
+    "不论…；不限…",
+    "正是…；无非是…"
+   ],
+   "h": "53625b48",
+   "oh": [
+    "3b444df2",
+    "53625b48",
+    "ce9fc456",
+    "4c350623"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0301"
+   ]
+  },
+  {
+   "id": "C30-003-G0017-1",
+   "qid": "C30-003-G0017-1",
+   "type": "mcq",
+   "prompt": "한국어 「-지 않다 / -았·었- / -고」에 해당하는 일본어 문형은?",
+   "options": [
+    "な形容词（～です）",
+    "た形（普通过去）",
+    "ます形（丁寧体）",
+    "い形容词 否定／过去／て形"
+   ],
+   "h": "99def1e9",
+   "oh": [
+    "31979a14",
+    "6ddf8c35",
+    "5ed3a6e6",
+    "99def1e9"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0017"
+   ]
+  },
+  {
    "id": "C30-003-G0023",
    "qid": "C30-003-G0023",
    "type": "mcq",
@@ -635,6 +1506,406 @@
    "capability": "usage",
    "knowledge_ids": [
     "G0023"
+   ]
+  },
+  {
+   "id": "C30-003-G0018-2",
+   "qid": "C30-003-G0018-2",
+   "type": "mcq",
+   "prompt": "请选择「な形容词 否定／过去／で」所用句型的主要含义。",
+   "options": [
+    "动词て形（连接/中顿/请求基础）",
+    "不…／曾…／而…（な形变形）",
+    "动词礼貌形：ます／ません／ました／ませんでした",
+    "动词ない形（简体否定）"
+   ],
+   "h": "1fa7560b",
+   "oh": [
+    "7a23ce01",
+    "1fa7560b",
+    "4c656ab",
+    "e273d8ee"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0018"
+   ]
+  },
+  {
+   "id": "C30-003-G0017-2",
+   "qid": "C30-003-G0017-2",
+   "type": "mcq",
+   "prompt": "请选择「い形容词 否定／过去／て形」所用句型的主要含义。",
+   "options": [
+    "不…／曾…／又…（い形变形）",
+    "…（な形容词谓语）",
+    "动词礼貌形：ます／ません／ました／ませんでした",
+    "动词た形（简体过去）"
+   ],
+   "h": "b7413419",
+   "oh": [
+    "b7413419",
+    "aaf59d58",
+    "4c656ab",
+    "1c02ffe9"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0017"
+   ]
+  },
+  {
+   "id": "C30-003-G0024",
+   "qid": "C30-003-G0024",
+   "type": "mcq",
+   "prompt": "「已经会用日语写邮件了。」请选择「書く」的可能形。\n日本語でメールが（　）ようになりました。",
+   "options": [
+    "書かせる",
+    "書ける",
+    "書かれる",
+    "書いた"
+   ],
+   "h": "4e965ccb",
+   "oh": [
+    "4c78b712",
+    "4e965ccb",
+    "6294b909",
+    "a2caafd2"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0024"
+   ]
+  },
+  {
+   "id": "C30-003-G0324",
+   "qid": "C30-003-G0324",
+   "type": "mcq",
+   "prompt": "何度見ても現実とは思えない。実に信じ（　）光景だった。",
+   "options": [
+    "がたい",
+    "やすい",
+    "抜いた",
+    "かねない"
+   ],
+   "h": "e296c888",
+   "oh": [
+    "e296c888",
+    "35948b8e",
+    "f900da96",
+    "8e5df4db"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0324"
+   ]
+  },
+  {
+   "id": "C30-003-G0329-1",
+   "qid": "C30-003-G0329-1",
+   "type": "mcq",
+   "prompt": "한국어 「…한 이래로 / …한 뒤로 쭉」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜を通じて / 〜を通して",
+    "〜て以来",
+    "〜か〜ないかのうちに",
+    "〜次第"
+   ],
+   "h": "93f507d9",
+   "oh": [
+    "ca13bd1b",
+    "93f507d9",
+    "b39f6f07",
+    "9098b9c6"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0329"
+   ]
+  },
+  {
+   "id": "C30-003-G0326",
+   "qid": "C30-003-G0326",
+   "type": "mcq",
+   "prompt": "離れて暮らす妹が無事に着いたか、心配（　）。",
+   "options": [
+    "に違いない",
+    "するほかない",
+    "でならない",
+    "に過ぎない"
+   ],
+   "h": "514679d9",
+   "oh": [
+    "722e8795",
+    "1c324f75",
+    "514679d9",
+    "54f4a700"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0326"
+   ]
+  },
+  {
+   "id": "C30-003-G0326-1",
+   "qid": "C30-003-G0326-1",
+   "type": "mcq",
+   "prompt": "한국어 「너무 …해서 견딜 수 없다 / …한 마음이 가시지 않는다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ものか",
+    "〜てならない",
+    "〜ものがある",
+    "〜あまり（に）"
+   ],
+   "h": "a3e2151c",
+   "oh": [
+    "9034b4ac",
+    "a3e2151c",
+    "d525a5fe",
+    "6bad4239"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0326"
+   ]
+  },
+  {
+   "id": "C30-003-G0063",
+   "qid": "C30-003-G0063",
+   "type": "mcq",
+   "prompt": "「这杯茶太烫了，喝不了。」请选择「熱い」接「すぎる」的形式。\nこのお茶は（　）、飲めません。",
+   "options": [
+    "熱いすぎて",
+    "熱すぎて",
+    "熱くすぎて",
+    "熱さすぎて"
+   ],
+   "h": "be35497f",
+   "oh": [
+    "bd315c03",
+    "be35497f",
+    "35d57bd4",
+    "c88b540a"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0063"
+   ]
+  },
+  {
+   "id": "C30-003-G0324-2",
+   "qid": "C30-003-G0324-2",
+   "type": "mcq",
+   "prompt": "请选择「〜がたい」所用句型的主要含义。",
+   "options": [
+    "经过…之后最终…",
+    "难以…（感情或判断）",
+    "有…的风险",
+    "令人…的是"
+   ],
+   "h": "3ca5cb62",
+   "oh": [
+    "3d67e7d4",
+    "3ca5cb62",
+    "e3e09ccf",
+    "bed37c52"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0324"
+   ]
+  },
+  {
+   "id": "C30-003-G0023-2",
+   "qid": "C30-003-G0023-2",
+   "type": "mcq",
+   "prompt": "请选择「辞书形／普通形」所用句型的主要含义。",
+   "options": [
+    "动词ない形（简体否定）",
+    "动词辞书形（简体非过去）与简体形",
+    "动词て形（连接/中顿/请求基础）",
+    "动词た形（简体过去）"
+   ],
+   "h": "d8e64e9d",
+   "oh": [
+    "e273d8ee",
+    "d8e64e9d",
+    "7a23ce01",
+    "1c02ffe9"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0023"
+   ]
+  },
+  {
+   "id": "C30-003-G0324-1",
+   "qid": "C30-003-G0324-1",
+   "type": "mcq",
+   "prompt": "한국어 「…하기 어렵다 / 도무지 …할 수 없다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜おそれがある",
+    "〜末（に）",
+    "〜がたい",
+    "〜ことに（は）"
+   ],
+   "h": "976009ae",
+   "oh": [
+    "a98e64a9",
+    "808af2f0",
+    "976009ae",
+    "8217d8bf"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0324"
+   ]
+  },
+  {
+   "id": "C30-003-G0020",
+   "qid": "C30-003-G0020",
+   "type": "mcq",
+   "prompt": "「请写下名字。」请选择「書く」的て形。\n名前を（　）ください。",
+   "options": [
+    "書きて",
+    "書って",
+    "書いて",
+    "書んで"
+   ],
+   "h": "9bcaa4cd",
+   "oh": [
+    "99a98ac8",
+    "7a1c5fbe",
+    "9bcaa4cd",
+    "9b935501"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0020"
+   ]
+  },
+  {
+   "id": "C30-003-G0062-1",
+   "qid": "C30-003-G0062-1",
+   "type": "mcq",
+   "prompt": "한국어 「-기 쉽다 / -기 어렵다」에 해당하는 일본어 문형은?",
+   "options": [
+    "～たことが ある",
+    "V ます形(去ます) + やすい / にくい",
+    "〜し",
+    "〜てくれる"
+   ],
+   "h": "5fe961d2",
+   "oh": [
+    "ad75dd94",
+    "5fe961d2",
+    "6235d524",
+    "cc6a63d5"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0062"
+   ]
+  },
+  {
+   "id": "C30-003-G0322",
+   "qid": "C30-003-G0322",
+   "type": "mcq",
+   "prompt": "誰もいない会議室の照明が朝からつけ（　）だ。",
+   "options": [
+    "切るべき",
+    "っぱなし",
+    "がち",
+    "やすい"
+   ],
+   "h": "743c95fa",
+   "oh": [
+    "b8e0025",
+    "743c95fa",
+    "6f6f77fe",
+    "35948b8e"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0322"
+   ]
+  },
+  {
+   "id": "C30-003-G0354",
+   "qid": "C30-003-G0354",
+   "type": "mcq",
+   "prompt": "近所の人が道具を貸してくれたおかげで、買わ（　）。",
+   "options": [
+    "ずに済んだ",
+    "ずにはいられなかった",
+    "なければならなかった",
+    "ずじまいで困った"
+   ],
+   "h": "306c45a5",
+   "oh": [
+    "306c45a5",
+    "ee37a5ed",
+    "762f385c",
+    "97887a24"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0354"
+   ]
+  },
+  {
+   "id": "C30-003-G0323-2",
+   "qid": "C30-003-G0323-2",
+   "type": "mcq",
+   "prompt": "请选择「〜抜く」所用句型的主要含义。",
+   "options": [
+    "只不过是…",
+    "坚持…到底",
+    "…当然，连…也…",
+    "有某种…之处"
+   ],
+   "h": "88d57b1",
+   "oh": [
+    "bc9c6a4c",
+    "88d57b1",
+    "7797d1c5",
+    "7f364e58"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0323"
    ]
   },
   {
@@ -663,28 +1934,403 @@
    ]
   },
   {
-   "id": "C30-003-G0020",
-   "qid": "C30-003-G0020",
+   "id": "C30-003-G0021-2",
+   "qid": "C30-003-G0021-2",
    "type": "mcq",
-   "prompt": "「请写下名字。」请选择「書く」的て形。\n名前を（　）ください。",
+   "prompt": "请选择「た形（普通过去）」所用句型的主要含义。",
    "options": [
-    "書きて",
-    "書って",
-    "書いて",
-    "書んで"
+    "动词辞书形（简体非过去）与简体形",
+    "动词ない形（简体否定）",
+    "动词て形（连接/中顿/请求基础）",
+    "动词た形（简体过去）"
    ],
-   "h": "9bcaa4cd",
+   "h": "1c02ffe9",
    "oh": [
-    "99a98ac8",
-    "7a1c5fbe",
-    "9bcaa4cd",
-    "9b935501"
+    "d8e64e9d",
+    "e273d8ee",
+    "7a23ce01",
+    "1c02ffe9"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0021"
+   ]
+  },
+  {
+   "id": "C30-003-G0320-2",
+   "qid": "C30-003-G0320-2",
+   "type": "mcq",
+   "prompt": "选择语序正确的一句：やめられない／悪いと／夜更かしが／分かりつつも",
+   "options": [
+    "悪いと分かりつつも夜更かしがやめられない。",
+    "分かりつつも悪いとやめられない夜更かしが。",
+    "悪いと夜更かしが分かりつつもやめられない。",
+    "夜更かしがやめられない分かりつつも悪いと。"
+   ],
+   "h": "56ac916e",
+   "oh": [
+    "56ac916e",
+    "7107bc60",
+    "231d9bd0",
+    "68348f0e"
    ],
    "day": 3,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
-    "G0020"
+    "G0320"
+   ]
+  },
+  {
+   "id": "C30-003-G0022-1",
+   "qid": "C30-003-G0022-1",
+   "type": "mcq",
+   "prompt": "한국어 「안 / -지 않다」에 해당하는 일본어 문형은?",
+   "options": [
+    "ない形（普通否定）",
+    "ます形（丁寧体）",
+    "辞书形／普通形",
+    "た形（普通过去）"
+   ],
+   "h": "e8bf8a68",
+   "oh": [
+    "e8bf8a68",
+    "5ed3a6e6",
+    "c2ffaf14",
+    "6ddf8c35"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0022"
+   ]
+  },
+  {
+   "id": "C30-003-G0326-2",
+   "qid": "C30-003-G0326-2",
+   "type": "mcq",
+   "prompt": "请选择「〜てならない」所用句型的主要含义。",
+   "options": [
+    "由于过于…而…",
+    "有某种…之处",
+    "…得不得了（自发感受）",
+    "绝不会…"
+   ],
+   "h": "b98dc566",
+   "oh": [
+    "1c43cf21",
+    "7f364e58",
+    "b98dc566",
+    "9d63b5b"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0326"
+   ]
+  },
+  {
+   "id": "C30-003-G0017",
+   "qid": "C30-003-G0017",
+   "type": "mcq",
+   "prompt": "きのうは寒かったですが、今日は（　）。\n「今天不冷。」请选择非过去否定形式。",
+   "options": [
+    "寒くなかったです",
+    "寒くありませんでした",
+    "冷たかったです",
+    "寒くないです"
+   ],
+   "h": "3c07ac7c",
+   "oh": [
+    "d349e0eb",
+    "c7ef40a5",
+    "b4d6f322",
+    "3c07ac7c"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0017"
+   ]
+  },
+  {
+   "id": "C30-003-G0329",
+   "qid": "C30-003-G0329",
+   "type": "mcq",
+   "prompt": "この町に引っ越し（　）、毎朝同じ店でパンを買っている。",
+   "options": [
+    "て以来",
+    "てまで",
+    "たばかりに",
+    "たところで"
+   ],
+   "h": "90e3fa83",
+   "oh": [
+    "90e3fa83",
+    "34c31166",
+    "de2e0860",
+    "b772d907"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0329"
+   ]
+  },
+  {
+   "id": "C30-003-G0018-1",
+   "qid": "C30-003-G0018-1",
+   "type": "mcq",
+   "prompt": "한국어 「-지 않다 / -았·었- / -고」에 해당하는 일본어 문형은?",
+   "options": [
+    "ない形（普通否定）",
+    "ます形（丁寧体）",
+    "な形容词 否定／过去／で",
+    "て形"
+   ],
+   "h": "132a4ea8",
+   "oh": [
+    "e8bf8a68",
+    "5ed3a6e6",
+    "132a4ea8",
+    "8e4d2321"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0018"
+   ]
+  },
+  {
+   "id": "C30-003-G0354-1",
+   "qid": "C30-003-G0354-1",
+   "type": "mcq",
+   "prompt": "한국어 「…하지 않아도 됐다 / …하지 않고 넘어갈 수 있었다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜てはいられない",
+    "〜ずに済む / 〜ないで済む",
+    "〜ことなく",
+    "〜ものか"
+   ],
+   "h": "e8512be6",
+   "oh": [
+    "92c7907f",
+    "e8512be6",
+    "95b2ad53",
+    "9034b4ac"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0354"
+   ]
+  },
+  {
+   "id": "C30-003-G0323-1",
+   "qid": "C30-003-G0323-1",
+   "type": "mcq",
+   "prompt": "한국어 「끝까지 …해 내다 / 끝까지 …하다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜に過ぎない",
+    "〜抜く",
+    "〜はもちろん / 〜はもとより",
+    "〜ものがある"
+   ],
+   "h": "3fd8737e",
+   "oh": [
+    "26ab12f2",
+    "3fd8737e",
+    "2a332ebb",
+    "d525a5fe"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0323"
+   ]
+  },
+  {
+   "id": "C30-003-G0301",
+   "qid": "C30-003-G0301",
+   "type": "mcq",
+   "prompt": "彼女は最後まで一言も話す（　）、静かにうなずくだけだった。",
+   "options": [
+    "かのように",
+    "ことなく",
+    "ばかりに",
+    "どころか"
+   ],
+   "h": "f02fe249",
+   "oh": [
+    "ef4c1b2f",
+    "f02fe249",
+    "eae22bbb",
+    "f5fdffd9"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0301"
+   ]
+  },
+  {
+   "id": "C30-003-G0322-2",
+   "qid": "C30-003-G0322-2",
+   "type": "mcq",
+   "prompt": "请选择「〜っぱなし」所用句型的主要含义。",
+   "options": [
+    "在…指导或条件下",
+    "不顾…",
+    "放着不管；一直…",
+    "再这样…的话就糟了"
+   ],
+   "h": "91fc5f28",
+   "oh": [
+    "ad9fd142",
+    "13904340",
+    "91fc5f28",
+    "e13018e5"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0322"
+   ]
+  },
+  {
+   "id": "C30-003-G0024-2",
+   "qid": "C30-003-G0024-2",
+   "type": "mcq",
+   "prompt": "请选择「可能形」所用句型的主要含义。",
+   "options": [
+    "如果…／一…就…（条件形总览）",
+    "能／会…（动词可能形）",
+    "（命令）做！",
+    "被迫做…"
+   ],
+   "h": "beb41409",
+   "oh": [
+    "a5bed444",
+    "beb41409",
+    "95428124",
+    "793643b7"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0024"
+   ]
+  },
+  {
+   "id": "C30-003-G0019-2",
+   "qid": "C30-003-G0019-2",
+   "type": "mcq",
+   "prompt": "请选择「ます形（丁寧体）」所用句型的主要含义。",
+   "options": [
+    "动词た形（简体过去）",
+    "动词て形（连接/中顿/请求基础）",
+    "动词礼貌形：ます／ません／ました／ませんでした",
+    "动词辞书形（简体非过去）与简体形"
+   ],
+   "h": "4c656ab",
+   "oh": [
+    "1c02ffe9",
+    "7a23ce01",
+    "4c656ab",
+    "d8e64e9d"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0019"
+   ]
+  },
+  {
+   "id": "C30-003-G0320-1",
+   "qid": "C30-003-G0320-1",
+   "type": "mcq",
+   "prompt": "한국어 「하면서 / 하면서도」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ことは〜が",
+    "〜を踏まえて",
+    "〜といっても",
+    "〜つつ / 〜つつも"
+   ],
+   "h": "5c533efe",
+   "oh": [
+    "b7ed3efd",
+    "7f48d114",
+    "573100c4",
+    "5c533efe"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0320"
+   ]
+  },
+  {
+   "id": "C30-003-G0322-1",
+   "qid": "C30-003-G0322-1",
+   "type": "mcq",
+   "prompt": "한국어 「…한 채로 두다 / 줄곧 …하다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜っぱなし",
+    "〜のもとで / 〜のもとに",
+    "〜もかまわず",
+    "〜ようでは"
+   ],
+   "h": "f5045a9c",
+   "oh": [
+    "f5045a9c",
+    "c01078e0",
+    "aa0f021f",
+    "e6f85913"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0322"
+   ]
+  },
+  {
+   "id": "C30-003-G0022",
+   "qid": "C30-003-G0022",
+   "type": "mcq",
+   "prompt": "「今晚不买东西。」请选择「買う」的普通体非过去否定。\n今夜は何も（　）。",
+   "options": [
+    "買わなかった",
+    "買あない",
+    "買えない",
+    "買わない"
+   ],
+   "h": "9980b805",
+   "oh": [
+    "5325385a",
+    "b824acb2",
+    "c73f6efc",
+    "9980b805"
+   ],
+   "day": 3,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0022"
    ]
   }
  ],

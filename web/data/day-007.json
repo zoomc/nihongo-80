@@ -441,6 +441,130 @@
    "ko_pron": ""
   },
   {
+   "id": "G0070",
+   "pattern": "普通形 + に 違いない",
+   "meaning_zh": "一定是…；肯定…（强烈推断）",
+   "connection": "動詞・い形 普通形 / 名詞・な形 词干（＋である 可省）+ に違いない；礼貌体 に違いありません",
+   "usage": "基于证据的高置信推断，语气比 かもしれない（G0045）强、比 はず（G0053）更带主观断定",
+   "register_note": "に違いない 偏书面断定，口语也用；礼貌体为 に違いありません。",
+   "examples": [
+    {
+     "ja": "彼はもう帰ったに違いありません。",
+     "zh": "他肯定已经回去了。",
+     "vocab_ids": [
+      "V0074",
+      "V0122"
+     ],
+     "ko": "그는 이미 돌아갔을 게 틀림없어요."
+    },
+    {
+     "ja": "この値段は安すぎる。セールに違いない。",
+     "zh": "这价格太便宜，肯定是促销。",
+     "vocab_ids": [
+      "V0125",
+      "V0126"
+     ],
+     "ko": "이 가격은 너무 싸. 틀림없이 세일이야."
+    }
+   ],
+   "prerequisites": [
+    "G0023",
+    "G0053",
+    "G0045"
+   ],
+   "compare": [
+    {
+     "id": "G0053",
+     "diff": "はずだ 是「按理应该（逻辑推断，可能落空）」；に違いない 是「必定」"
+    },
+    {
+     "id": "G0045",
+     "diff": "かもしれない 只是「也许」低置信；に違いない 是高置信，方向相反"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "彼は学生だに違いない。",
+     "why": "名词接 に違いない 一般不用 だ：学生に違いない。",
+     "fix": "彼は学生に違いない。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N3",
+   "tags": [
+    "inference",
+    "plain-form",
+    "certainty"
+   ],
+   "source_ids": [
+    "S000"
+   ],
+   "review_status": "needs_review",
+   "provenance": "self_reviewed",
+   "ko_equiv": "-(으)ㄹ 것이 틀림없다",
+   "ko_diff": "韩语用틀림없다、분명하다表强推断，语气偏书面；日常更多用것 같다，弱于に違いない。",
+   "ko_pron": ""
+  },
+  {
+   "id": "G0097",
+   "pattern": "〜わけだ",
+   "meaning_zh": "难怪…；也就是说…",
+   "connection": "普通形 + わけだ；ナ形容词 + な + わけだ；名词 + という + わけだ",
+   "usage": "由已知事实推出结论，常与「どうりで」呼应。",
+   "register_note": "口语书面皆可；正式文书多说「〜ということだ」。",
+   "examples": [
+    {
+     "ja": "三年も中国に住んでいたんですか。だから中国語が上手なわけですね。",
+     "zh": "在中国住了三年啊。难怪你中文这么好。",
+     "ko": "중국에서 삼 년이나 사셨어요? 그래서 중국어를 잘하시는군요."
+    },
+    {
+     "ja": "窓が全部開いている。どうりで寒いわけだ。",
+     "zh": "窗户全开着。难怪这么冷。",
+     "ko": "창문이 다 열려 있네. 어쩐지 춥더라."
+    },
+    {
+     "ja": "この本は三百ページだから、一日に二十ページ読めば、十五日で読み終わるわけだ。",
+     "zh": "这本书三百页，一天读二十页的话，也就是十五天读完。",
+     "ko": "삼백 쪽짜리 책이니 하루에 스무 쪽씩 읽으면 십오 일 만에 다 읽는 셈이다."
+    }
+   ],
+   "prerequisites": [
+    "G0023",
+    "G0059"
+   ],
+   "compare": [
+    {
+     "id": "G0098",
+     "diff": "わけではない 是否定推论，わけだ 是肯定推论，方向相反。"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "窓が全部開いている。どうりで寒いわけだです。",
+     "why": "わけだ 本身已带断定，客气说法整体是 わけです，不再叠 です。",
+     "fix": "…寒いわけですね。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N3",
+   "ko_equiv": "어쩐지 …더라 / 그러니까 …라는 말이다",
+   "ko_diff": "「暖气没开，难怪冷」可想成 어쩐지 춥더라。做逻辑推算时可说 그러니까 …라는 말이다。わけだ 比单纯的 -는 셈이다 涵盖的语境更广。",
+   "notes": "",
+   "tags": [
+    "reason",
+    "result",
+    "conjecture"
+   ],
+   "source_ids": [
+    "S900"
+   ],
+   "review_status": "ai_draft",
+   "provenance": "OpenJLPT CC-BY-SA-4.0",
+   "license": "CC-BY-SA-4.0",
+   "ko_pron": "〜와케다"
+  },
+  {
    "id": "G0118",
    "pattern": "〜によると / 〜によれば",
    "meaning_zh": "据…说",
@@ -495,107 +619,410 @@
    "provenance": "OpenJLPT CC-BY-SA-4.0",
    "license": "CC-BY-SA-4.0",
    "ko_pron": "〜니요루토 / 〜니요레바"
+  },
+  {
+   "id": "G0280",
+   "pattern": "〜にほかならない",
+   "pattern_kana": "〜にほかならない",
+   "meaning_zh": "正是…；无非是…",
+   "connection": "名词 + にほかならない",
+   "usage": "强调判断，明确归因。",
+   "register_note": "常见于较正式的论述。",
+   "examples": [
+    {
+     "ja": "今回の成果は、皆が努力を続けた結果にほかならない。",
+     "zh": "这次的成果正是大家持续努力的结果。",
+     "ko": "이번 성과는 모두가 꾸준히 노력한 결과에 다름 아니다."
+    },
+    {
+     "ja": "この反応は、市民の関心の高さを示すものにほかならない。",
+     "zh": "这一反应正说明了市民的高度关注。",
+     "ko": "이런 반응이야말로 시민의 관심이 높다는 증거다."
+    }
+   ],
+   "prerequisites": [
+    "G0009"
+   ],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "結果をほかならない。",
+     "why": "にほかならない 前面用 に，不用 を。",
+     "fix": "結果にほかならない。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N2",
+   "tags": [
+    "bridge",
+    "written"
+   ],
+   "source_ids": [],
+   "review_status": "ai_draft",
+   "provenance": "ai_draft",
+   "ko_equiv": "에 다름 아니다 / 바로 …이다",
+   "ko_diff": "可对应「~에 다름 아니다」。用在句末强调真正的性质或原因，语气强于普通的「だ」。",
+   "ko_pron": "〜니호카나라나이"
+  },
+  {
+   "id": "G0292",
+   "pattern": "〜かのようだ",
+   "pattern_kana": "",
+   "meaning_zh": "仿佛…似的",
+   "ko_equiv": "마치 …인 것처럼 / 마치 …한 듯이",
+   "connection": "动词普通形／い形容词＋かのようだ；名词／な形容词＋であるかのようだ",
+   "usage": "",
+   "ko_diff": "名词接「であるかのように」，动词直接用普通形。修饰动作用「かのように」，修饰名词用「かのような」。",
+   "examples": [
+    {
+     "ja": "彼はまるで何も知らないかのような顔をしていた。",
+     "en": "He wore a look as if he knew nothing at all.",
+     "zh": "他摆出一副仿佛什么都不知道的表情。",
+     "ko": "그는 마치 아무것도 모르는 듯한 표정을 짓고 있었다."
+    },
+    {
+     "ja": "三月なのに、真冬に戻ったかのような寒さだ。",
+     "en": "It's March, yet it's so cold it feels as if we'd gone back to midwinter.",
+     "zh": "都三月了，却冷得像回到了隆冬。",
+     "ko": "삼월인데도 한겨울로 돌아간 듯 춥다."
+    }
+   ],
+   "tags": [
+    "appearance",
+    "written"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "本物だかのように見える",
+     "why": "名词接 かのようだ 一般用 である：本物であるかのようだ。",
+     "fix": "本物であるかのように見える",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ka-no-you-da",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜카노요우다"
+  },
+  {
+   "id": "G0298",
+   "pattern": "〜ものがある",
+   "pattern_kana": "",
+   "meaning_zh": "有某种…之处",
+   "ko_equiv": "…한 데가 있다 / …한 면이 있다",
+   "connection": "动词普通形／い形容词＋ものがある；な形容词＋な＋ものがある",
+   "usage": "",
+   "ko_diff": "用来评价某种可感受到却难以量化的性质。「つらいものがある」可当一句温和但实打实的感想。",
+   "examples": [
+    {
+     "ja": "この画家の初期の作品には、見る人の心を強く打つものがある。",
+     "en": "There is something in this painter's early works that deeply moves the viewer.",
+     "zh": "这位画家的早期作品有一种强烈打动观众的力量。",
+     "ko": "이 화가의 초기 작품에는 보는 이의 마음을 강하게 울리는 무언가가 있다."
+    },
+    {
+     "ja": "毎日二時間かけて通勤するのは、正直つらいものがある。",
+     "en": "Honestly, commuting two hours every day is pretty tough.",
+     "zh": "每天花两个小时通勤，说实话确实有些吃不消。",
+     "ko": "매일 두 시간씩 걸려 출근하는 건 솔직히 꽤 힘든 면이 있다."
+    }
+   ],
+   "tags": [
+    "emotion",
+    "emphasis"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "不安だものがある",
+     "why": "な形容词修饰 もの 用 な：不安なものがある。",
+     "fix": "不安なものがある",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "mono-ga-aru",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜모노가아루"
+  },
+  {
+   "id": "G0299",
+   "pattern": "〜ことに（は）",
+   "pattern_kana": "",
+   "meaning_zh": "令人…的是",
+   "ko_equiv": "놀랍게도 / 안타깝게도",
+   "connection": "表示感受的动词た形／い形容词＋ことに；な形容词＋な＋ことに",
+   "usage": "",
+   "ko_diff": "句首用来先说自己的感受。常见形态是 驚いたことに／うれしいことに／残念なことに，后面才说引起感受的事实。",
+   "examples": [
+    {
+     "ja": "驚いたことに、彼は会社を辞めてパン屋を開いたそうだ。",
+     "en": "Surprisingly, I heard he quit his company and opened a bakery.",
+     "zh": "令人惊讶的是，听说他辞职开了一家面包店。",
+     "ko": "놀랍게도 그는 회사를 그만두고 빵집을 열었다고 한다."
+    },
+    {
+     "ja": "残念なことに、その美しい建物は来月取り壊されることになった。",
+     "en": "Sadly, it has been decided that the beautiful building will be torn down next month.",
+     "zh": "遗憾的是，那座美丽的建筑定于下个月拆除。",
+     "ko": "안타깝게도 그 아름다운 건물은 다음 달에 철거될 예정이다."
+    }
+   ],
+   "tags": [
+    "emotion",
+    "written"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "残念だことに、試合は中止になった",
+     "why": "な形容词修饰 こと 用 な：残念なことに。",
+     "fix": "残念なことに、試合は中止になった",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "koto-ni-wa",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜코토니"
+  },
+  {
+   "id": "G0300",
+   "pattern": "〜ことだから",
+   "pattern_kana": "",
+   "meaning_zh": "以某人的为人来看",
+   "ko_equiv": "그 사람이라면 틀림없이 / 그 사람 성격상",
+   "connection": "名词 + の + ことだから",
+   "usage": "",
+   "ko_diff": "先提双方了解的人，再按其个性推测。「彼のことだから」和「彼がしたことだから」的结构不同。",
+   "examples": [
+    {
+     "ja": "几帳面な彼のことだから、書類はもう準備してあるだろう。",
+     "en": "Knowing how meticulous he is, he's probably got the documents ready already.",
+     "zh": "他做事那么仔细，文件应该已经备好了。",
+     "ko": "꼼꼼한 그 사람이라면 서류는 벌써 준비해 두었을 것이다."
+    },
+    {
+     "ja": "あの子のことだから、きっとどこかで寄り道をしているんだよ。",
+     "en": "Knowing that kid, I bet they've stopped off somewhere on the way.",
+     "zh": "那孩子一向那样，肯定又半路绕到哪儿去了。",
+     "ko": "그 애 성격에 분명 어디 들렀다 오느라 늦는 거야."
+    }
+   ],
+   "tags": [
+    "reason",
+    "conjecture"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "彼ことだから、約束は守るだろう",
+     "why": "人物名词和 こと 之间要加 の：彼のことだから。",
+     "fix": "彼のことだから、約束は守るだろう",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "koto-dakara",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜코토다카라"
+  },
+  {
+   "id": "G0302",
+   "pattern": "〜ことから",
+   "pattern_kana": "",
+   "meaning_zh": "从…这一事实推断",
+   "ko_equiv": "…한 사실로 보아 / …한 데서",
+   "connection": "动词普通形／い形容词＋ことから；な形容词＋な／である＋ことから；名词＋である＋ことから",
+   "usage": "",
+   "ko_diff": "把观察到的事实作为命名或推断理由。名词性判断可用「名词＋である＋ことから」。",
+   "examples": [
+    {
+     "ja": "この坂は、昔から桜の名所であることから「桜坂」と呼ばれている。",
+     "en": "This slope is called 'Sakura-zaka' because it has long been a famous spot for cherry blossoms.",
+     "zh": "这道坡自古就以樱花闻名，因此得名“樱坂”。",
+     "ko": "이 비탈길은 예부터 벚꽃 명소였다는 데서 사쿠라자카라는 이름이 붙었다."
+    },
+    {
+     "ja": "現場に靴の跡が残っていたことから、犯人は外から侵入したと考えられる。",
+     "en": "Given the footprints left at the scene, the culprit is thought to have entered from outside.",
+     "zh": "现场留有鞋印，据此推断嫌疑人是从外面进入的。",
+     "ko": "현장에 신발 자국이 남아 있는 점으로 보아 범인은 외부에서 침입한 것으로 보인다."
+    }
+   ],
+   "tags": [
+    "reason",
+    "written"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "名所だことから、そう呼ばれている",
+     "why": "名词下判断再接 ことから，用 である：名所であることから。",
+     "fix": "名所であることから、そう呼ばれている",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "koto-kara",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜코토카라"
+  },
+  {
+   "id": "G0330",
+   "pattern": "〜に過ぎない",
+   "pattern_kana": "〜にすぎない",
+   "meaning_zh": "只不过是…",
+   "ko_equiv": "에 불과하다 / …했을 뿐이다",
+   "connection": "动词普通形 / 名词 + に過ぎない",
+   "usage": "",
+   "ko_diff": "压低某件事的分量或意义。名词可直接接「に」，动词也可用普通形。",
+   "examples": [
+    {
+     "ja": "それは単なるうわさに過ぎない。",
+     "en": "That's nothing more than a rumor.",
+     "zh": "那只不过是传闻。",
+     "ko": "그것은 그저 소문에 불과하다."
+    },
+    {
+     "ja": "私は自分の仕事をしたに過ぎません。",
+     "en": "I was merely doing my job.",
+     "zh": "我只是做了自己分内的工作。",
+     "ko": "저는 제 일을 했을 뿐입니다."
+    }
+   ],
+   "tags": [
+    "limitation",
+    "emphasis",
+    "formal"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "うわさが過ぎない。",
+     "why": "に過ぎない 是固定搭配，前面用 に，不用 が。",
+     "fix": "うわさに過ぎない。",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ni-suginai",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜니스기나이"
+  },
+  {
+   "id": "G0346",
+   "pattern": "〜とは限らない",
+   "pattern_kana": "〜とはかぎらない",
+   "meaning_zh": "未必…",
+   "ko_equiv": "…다고 단정할 수 없다 / 꼭 …인 것은 아니다",
+   "connection": "动词普通形／い形容词／な形容词词干（也可接だ）／名词（也可接だ）＋とは限らない",
+   "usage": "",
+   "ko_diff": "否定绝对判断，表示有例外的可能。例如「全員が賛成するとは限らない」保留有人不赞成的可能。",
+   "examples": [
+    {
+     "ja": "値段が高いからといって、品質がいいとは限らない。",
+     "en": "Just because something is expensive doesn't necessarily mean it's good quality.",
+     "zh": "价格高，品质未必就好。",
+     "ko": "값이 비싸다고 해서 품질이 꼭 좋은 것은 아니다."
+    },
+    {
+     "ja": "専門家の意見がいつも正しいとは限らない。",
+     "en": "Experts' opinions are not always right.",
+     "zh": "专家的意见也未必总是对的。",
+     "ko": "전문가의 의견이라고 해서 항상 옳은 것은 아니다."
+    }
+   ],
+   "tags": [
+    "negation",
+    "possibility"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "全員賛成しないとは限らない。",
+     "why": "“未必全员赞成”：否定放在 とは限らない 上，前面的动词用肯定形。",
+     "fix": "全員が賛成するとは限らない。",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "to-wa-kagiranai",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜토와카기라나이"
   }
  ],
  "questions": [
   {
-   "id": "C30-007-G0059",
-   "qid": "C30-007-G0059",
+   "id": "C30-007-G0302-2",
+   "qid": "C30-007-G0302-2",
    "type": "mcq",
-   "prompt": "「怎么迟到了？」请选择以解释原因的语气回答。\nすみません、電車が（　）。",
+   "prompt": "请选择「〜ことから」所用句型的主要含义。",
    "options": [
-    "遅れますか",
-    "遅れそうです",
-    "遅れたんです",
-    "遅れたです"
+    "仿佛…似的",
+    "不论…；不限…",
+    "正在逐渐…",
+    "从…这一事实推断"
    ],
-   "h": "eef614ee",
+   "h": "77e51f52",
    "oh": [
-    "e19f277a",
-    "1c384b3b",
-    "eef614ee",
-    "274d2ab1"
+    "3ce488e3",
+    "ce9fc456",
+    "48f84cdc",
+    "77e51f52"
    ],
    "day": 7,
    "group": "grammar",
-   "capability": "usage",
+   "capability": "meaning",
    "knowledge_ids": [
-    "G0059"
+    "G0302"
    ]
   },
   {
-   "id": "C30-007-G0118",
-   "qid": "C30-007-G0118",
+   "id": "C30-007-G0300",
+   "qid": "C30-007-G0300",
    "type": "mcq",
-   "prompt": "「据天气预报，明天会下雪。」请选择标出资讯来源的形式。\n天気予報（　）、明日は雪だそうです。",
+   "prompt": "慎重な姉（　）、出発前にもう一度予定を確かめるだろう。",
    "options": [
-    "に先立って",
-    "につれて",
-    "によると",
-    "にとって"
+    "であるにもかかわらず",
+    "を除いて",
+    "をはじめ",
+    "のことだから"
    ],
-   "h": "118ad70d",
+   "h": "de08c3d2",
    "oh": [
-    "b290202e",
-    "b636697c",
-    "118ad70d",
-    "fe7a947b"
+    "2ff0e234",
+    "c96bf3d9",
+    "b46d2439",
+    "de08c3d2"
    ],
    "day": 7,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
-    "G0118"
-   ]
-  },
-  {
-   "id": "C30-007-G0044",
-   "qid": "C30-007-G0044",
-   "type": "mcq",
-   "prompt": "「这张布摸起来像纸。」请选择「紙」接「ようだ」的形式。\nこの布の手触りは（　）。",
-   "options": [
-    "紙ようです",
-    "紙だようです",
-    "紙のようです",
-    "紙なようです"
-   ],
-   "h": "ed18bf68",
-   "oh": [
-    "b248eb0e",
-    "9888a656",
-    "ed18bf68",
-    "f9d6aac4"
-   ],
-   "day": 7,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
-    "G0044"
-   ]
-  },
-  {
-   "id": "C30-007-G0053",
-   "qid": "C30-007-G0053",
-   "type": "mcq",
-   "prompt": "「他下午三点确实已经离开，因此按理说到了。」请选择基于已知事实的预期结论。\n午後三時に出たなら、もう着いている（　）。",
-   "options": [
-    "はずです",
-    "にしては早すぎます",
-    "わけではありません",
-    "かどうか分かりません"
-   ],
-   "h": "ce796578",
-   "oh": [
-    "ce796578",
-    "f12eb00d",
-    "c35d053d",
-    "c94b533f"
-   ],
-   "day": 7,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
-    "G0053"
+    "G0300"
    ]
   },
   {
@@ -624,28 +1051,1153 @@
    ]
   },
   {
-   "id": "C30-007-G0045",
-   "qid": "C30-007-G0045",
+   "id": "C30-007-G0045-2",
+   "qid": "C30-007-G0045-2",
    "type": "mcq",
-   "prompt": "「说不定是雪。」请选择名词接「かもしれません」的形式。\n外は（　）。",
+   "prompt": "请选择「～かもしれない / ～でしょう」所用句型的主要含义。",
    "options": [
-    "雪でかもしれません",
-    "雪なかもしれません",
-    "雪だかもしれません",
-    "雪かもしれません"
+    "好像…；像…一样（口语推量/比喻）",
+    "也许…／大概…吧",
+    "好像…／似乎…（推测）",
+    "（命令）做！"
    ],
-   "h": "46bf7f8d",
+   "h": "a1bb3b97",
    "oh": [
-    "f01e344",
-    "bbc5ac15",
-    "ef77619b",
-    "46bf7f8d"
+    "babc69f8",
+    "a1bb3b97",
+    "535e5bf6",
+    "95428124"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0045"
+   ]
+  },
+  {
+   "id": "C30-007-G0292",
+   "qid": "C30-007-G0292",
+   "type": "mcq",
+   "prompt": "初対面のはずなのに、二人は昔から知り合い（　）話し始めた。",
+   "options": [
+    "であるからには",
+    "であるおそれがあって",
+    "になったとたんに",
+    "であるかのように"
+   ],
+   "h": "40c5186f",
+   "oh": [
+    "d120b3b",
+    "e5e556a3",
+    "b0362b21",
+    "40c5186f"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0292"
+   ]
+  },
+  {
+   "id": "C30-007-G0302-1",
+   "qid": "C30-007-G0302-1",
+   "type": "mcq",
+   "prompt": "한국어 「…한 사실로 보아 / …한 데서」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜かのようだ",
+    "〜を問わず",
+    "〜つつある",
+    "〜ことから"
+   ],
+   "h": "4f33fed8",
+   "oh": [
+    "dc24c390",
+    "7d5a5b9",
+    "6c98d240",
+    "4f33fed8"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0302"
+   ]
+  },
+  {
+   "id": "C30-007-G0045-1",
+   "qid": "C30-007-G0045-1",
+   "type": "mcq",
+   "prompt": "한국어 「-(으)ㄹ지도 모르다 / -겠다」에 해당하는 일본어 문형은?",
+   "options": [
+    "～かもしれない / ～でしょう",
+    "名詞/な形词干 + みたい(だ/な/に)",
+    "～ようだ / ～らしい",
+    "〜え / 〜ろ"
+   ],
+   "h": "f5472dfb",
+   "oh": [
+    "f5472dfb",
+    "e3bfc1dd",
+    "edb0c5c0",
+    "f56caee5"
    ],
    "day": 7,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
     "G0045"
+   ]
+  },
+  {
+   "id": "C30-007-G0070-1",
+   "qid": "C30-007-G0070-1",
+   "type": "mcq",
+   "prompt": "한국어 「-(으)ㄹ 것이 틀림없다」에 해당하는 일본어 문형은?",
+   "options": [
+    "V辞書形/Vない形 + ことに する / なる",
+    "普通形 + はずがない",
+    "普通形 + に 違いない",
+    "普通形 + わりに(は) / N + に しては"
+   ],
+   "h": "1153b2a0",
+   "oh": [
+    "3a86abb9",
+    "c49585a3",
+    "1153b2a0",
+    "ba641e43"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0070"
+   ]
+  },
+  {
+   "id": "C30-007-G0053-2",
+   "qid": "C30-007-G0053-2",
+   "type": "mcq",
+   "prompt": "请选择「～はずだ / ～わけではない」所用句型的主要含义。",
+   "options": [
+    "应该…／并不是…",
+    "不可能…；绝不会…",
+    "不可能…／不能…（わけにはいかない）",
+    "不可能…；不会…"
+   ],
+   "h": "7161d625",
+   "oh": [
+    "7161d625",
+    "d4779515",
+    "a7dcf4a9",
+    "f41d393a"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0053"
+   ]
+  },
+  {
+   "id": "C30-007-G0292-2",
+   "qid": "C30-007-G0292-2",
+   "type": "mcq",
+   "prompt": "请选择「〜かのようだ」所用句型的主要含义。",
+   "options": [
+    "以…为契机；从…起发生转变",
+    "仿佛…似的",
+    "值…之际；在…时",
+    "在…之前先…"
+   ],
+   "h": "3ce488e3",
+   "oh": [
+    "fb0119f9",
+    "3ce488e3",
+    "abca4620",
+    "3b5e9f89"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0292"
+   ]
+  },
+  {
+   "id": "C30-007-G0302",
+   "qid": "C30-007-G0302",
+   "type": "mcq",
+   "prompt": "雪の上に新しい足跡が残っていた（　）、誰かがここを通ったと考えられる。",
+   "options": [
+    "ものなら",
+    "に先立ち",
+    "ことから",
+    "どころか"
+   ],
+   "h": "96b53812",
+   "oh": [
+    "b200ded8",
+    "89d786e2",
+    "96b53812",
+    "f5fdffd9"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0302"
+   ]
+  },
+  {
+   "id": "C30-007-G0058-1",
+   "qid": "C30-007-G0058-1",
+   "type": "mcq",
+   "prompt": "한국어 「-는지 / -(으)ㄴ지」에 해당하는 일본어 문형은?",
+   "options": [
+    "普通形 + か どうか",
+    "〜だろう",
+    "〜ために",
+    "普通形 + んです / のだ"
+   ],
+   "h": "74f0370d",
+   "oh": [
+    "74f0370d",
+    "794ada6",
+    "3b26d014",
+    "98ffc34a"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0058"
+   ]
+  },
+  {
+   "id": "C30-007-G0059-1",
+   "qid": "C30-007-G0059-1",
+   "type": "mcq",
+   "prompt": "한국어 「-거든요 / -는데요 / -잖아요」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ていく",
+    "普通形 + んです / のだ",
+    "普通形 + か どうか",
+    "〜すぎる"
+   ],
+   "h": "98ffc34a",
+   "oh": [
+    "f8e26142",
+    "98ffc34a",
+    "74f0370d",
+    "3a2c9c09"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0059"
+   ]
+  },
+  {
+   "id": "C30-007-G0044-2",
+   "qid": "C30-007-G0044-2",
+   "type": "mcq",
+   "prompt": "请选择「～ようだ / ～らしい」所用句型的主要含义。",
+   "options": [
+    "也许…／大概…吧",
+    "好像…／似乎…（推测）",
+    "…来；一直…到现在；开始…",
+    "我认为…"
+   ],
+   "h": "535e5bf6",
+   "oh": [
+    "a1bb3b97",
+    "535e5bf6",
+    "834ce429",
+    "671e9bb4"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0044"
+   ]
+  },
+  {
+   "id": "C30-007-G0299-1",
+   "qid": "C30-007-G0299-1",
+   "type": "mcq",
+   "prompt": "한국어 「놀랍게도 / 안타깝게도」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜がたい",
+    "〜ことに（は）",
+    "〜に際して",
+    "〜ものか"
+   ],
+   "h": "8217d8bf",
+   "oh": [
+    "976009ae",
+    "8217d8bf",
+    "b93b3d3c",
+    "9034b4ac"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0299"
+   ]
+  },
+  {
+   "id": "C30-007-G0330-2",
+   "qid": "C30-007-G0330-2",
+   "type": "mcq",
+   "prompt": "请选择「〜に過ぎない」所用句型的主要含义。",
+   "options": [
+    "即便…；无论…还是…",
+    "偏偏…；唯独…不会",
+    "只不过是…",
+    "仅限于…"
+   ],
+   "h": "bc9c6a4c",
+   "oh": [
+    "81cda485",
+    "ed335ca8",
+    "bc9c6a4c",
+    "682b39c8"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0330"
+   ]
+  },
+  {
+   "id": "C30-007-G0346-1",
+   "qid": "C30-007-G0346-1",
+   "type": "mcq",
+   "prompt": "한국어 「…다고 단정할 수 없다 / 꼭 …인 것은 아니다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜どころではない",
+    "〜ものか",
+    "〜まい",
+    "〜とは限らない"
+   ],
+   "h": "9f656423",
+   "oh": [
+    "49aaa82a",
+    "9034b4ac",
+    "30b080e1",
+    "9f656423"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0346"
+   ]
+  },
+  {
+   "id": "C30-007-G0298",
+   "qid": "C30-007-G0298",
+   "type": "mcq",
+   "prompt": "彼の演奏は、技術だけでは説明できない、人の心を打つ（　）。",
+   "options": [
+    "ものがある",
+    "どころではない",
+    "かのようだ",
+    "に限らない"
+   ],
+   "h": "6f809bc",
+   "oh": [
+    "6f809bc",
+    "c02bd530",
+    "f84c295a",
+    "a570e3bb"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0298"
+   ]
+  },
+  {
+   "id": "C30-007-G0058-2",
+   "qid": "C30-007-G0058-2",
+   "type": "mcq",
+   "prompt": "请选择「普通形 + か どうか」所用句型的主要含义。",
+   "options": [
+    "是否…；…还是不…",
+    "大概…吧",
+    "为了…；因为…",
+    "（是）因为…；其实是…（说明/强调语气）"
+   ],
+   "h": "edbc22c1",
+   "oh": [
+    "edbc22c1",
+    "c608c99f",
+    "6323c4a2",
+    "fde1e3c5"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0058"
+   ]
+  },
+  {
+   "id": "C30-007-G0070",
+   "qid": "C30-007-G0070",
+   "type": "mcq",
+   "prompt": "「灯亮着，里面一定有人。」请选择有根据的强烈推断。\n明かりがついている。中に誰かいる（　）。",
+   "options": [
+    "に違いない",
+    "わけにはいかない",
+    "とは限らない",
+    "ことにしている"
+   ],
+   "h": "722e8795",
+   "oh": [
+    "722e8795",
+    "ece35360",
+    "bf50550d",
+    "8e8fc1f3"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0070"
+   ]
+  },
+  {
+   "id": "C30-007-G0118-2",
+   "qid": "C30-007-G0118-2",
+   "type": "mcq",
+   "prompt": "请选择「〜によると / 〜によれば」所用句型的主要含义。",
+   "options": [
+    "据说…；也就是说…",
+    "据…说",
+    "说是…；所谓…",
+    "听说…；好像说…"
+   ],
+   "h": "cd179173",
+   "oh": [
+    "699c026b",
+    "cd179173",
+    "72524cec",
+    "aaf72ae0"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0118"
+   ]
+  },
+  {
+   "id": "C30-007-G0346",
+   "qid": "C30-007-G0346",
+   "type": "mcq",
+   "prompt": "地図に載っている道が、今も通れる（　）。工事で閉鎖されている場合もある。",
+   "options": [
+    "とは限らない",
+    "にほかならない",
+    "に越したことはない",
+    "に違いない"
+   ],
+   "h": "bf50550d",
+   "oh": [
+    "bf50550d",
+    "14031ed3",
+    "50355a20",
+    "722e8795"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0346"
+   ]
+  },
+  {
+   "id": "C30-007-G0053",
+   "qid": "C30-007-G0053",
+   "type": "mcq",
+   "prompt": "「他下午三点确实已经离开，因此按理说到了。」请选择基于已知事实的预期结论。\n午後三時に出たなら、もう着いている（　）。",
+   "options": [
+    "はずです",
+    "にしては早すぎます",
+    "わけではありません",
+    "かどうか分かりません"
+   ],
+   "h": "ce796578",
+   "oh": [
+    "ce796578",
+    "f12eb00d",
+    "c35d053d",
+    "c94b533f"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0053"
+   ]
+  },
+  {
+   "id": "C30-007-G0097",
+   "qid": "C30-007-G0097",
+   "type": "mcq",
+   "prompt": "「原来暖气没开，难怪这么冷。」请选择听到前因后恍然理解的句末。\n暖房がついていなかったんですね。どうりで寒い（　）。",
+   "options": [
+    "わけだ",
+    "かもしれない",
+    "ことになる",
+    "はずがない"
+   ],
+   "h": "d923a527",
+   "oh": [
+    "d923a527",
+    "f4db971d",
+    "b3ea489c",
+    "bec02fae"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0097"
+   ]
+  },
+  {
+   "id": "C30-007-G0300-2",
+   "qid": "C30-007-G0300-2",
+   "type": "mcq",
+   "prompt": "选择能表达「他那么细心，文件大概已备好」的一句：もう用意しているだろう／彼のことだから／書類は／几帳面な",
+   "options": [
+    "もう用意しているだろう几帳面な書類は彼のことだから。",
+    "彼のことだから書類は几帳面なもう用意しているだろう。",
+    "几帳面な彼のことだから書類はもう用意しているだろう。",
+    "書類は几帳面なもう用意しているだろう彼のことだから。"
+   ],
+   "h": "c7f0b078",
+   "oh": [
+    "3b6dce92",
+    "8abf0a58",
+    "c7f0b078",
+    "7f1ab070"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0300"
+   ]
+  },
+  {
+   "id": "C30-007-G0036-1",
+   "qid": "C30-007-G0036-1",
+   "type": "mcq",
+   "prompt": "한국어 「-다고 생각하다 / -라고 말하다」에 해당하는 일본어 문형은?",
+   "options": [
+    "～と 思う / ～と 言う",
+    "N が V(他動詞)て ある",
+    "〜と思う",
+    "〜ていく"
+   ],
+   "h": "cd36a729",
+   "oh": [
+    "cd36a729",
+    "9e490e2",
+    "d5304ece",
+    "f8e26142"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0036"
+   ]
+  },
+  {
+   "id": "C30-007-G0059",
+   "qid": "C30-007-G0059",
+   "type": "mcq",
+   "prompt": "「怎么迟到了？」请选择以解释原因的语气回答。\nすみません、電車が（　）。",
+   "options": [
+    "遅れますか",
+    "遅れそうです",
+    "遅れたんです",
+    "遅れたです"
+   ],
+   "h": "eef614ee",
+   "oh": [
+    "e19f277a",
+    "1c384b3b",
+    "eef614ee",
+    "274d2ab1"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0059"
+   ]
+  },
+  {
+   "id": "C30-007-G0118-1",
+   "qid": "C30-007-G0118-1",
+   "type": "mcq",
+   "prompt": "한국어 「-에 따르면」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜によると / 〜によれば",
+    "〜って",
+    "〜ということだ",
+    "〜とか（hearsay）"
+   ],
+   "h": "589b8d97",
+   "oh": [
+    "589b8d97",
+    "ed44340a",
+    "66741298",
+    "f15a17e8"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0118"
+   ]
+  },
+  {
+   "id": "C30-007-G0346-2",
+   "qid": "C30-007-G0346-2",
+   "type": "mcq",
+   "prompt": "请选择「〜とは限らない」所用句型的主要含义。",
+   "options": [
+    "未必…",
+    "根本顾不上…",
+    "绝不会…",
+    "决不…；大概不会…"
+   ],
+   "h": "de7ee84e",
+   "oh": [
+    "de7ee84e",
+    "82a81b29",
+    "9d63b5b",
+    "de4a02ae"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0346"
+   ]
+  },
+  {
+   "id": "C30-007-G0280-1",
+   "qid": "C30-007-G0280-1",
+   "type": "mcq",
+   "prompt": "한국어 「에 다름 아니다 / 바로 …이다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜に即して",
+    "〜に応じて",
+    "〜をめぐって",
+    "〜にほかならない"
+   ],
+   "h": "f44bdc11",
+   "oh": [
+    "2066bb44",
+    "71ecf2d6",
+    "2a963417",
+    "f44bdc11"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0280"
+   ]
+  },
+  {
+   "id": "C30-007-G0280",
+   "qid": "C30-007-G0280",
+   "type": "mcq",
+   "prompt": "今回の成功は、仲間が毎日努力した結果（　）。",
+   "options": [
+    "をめぐっている",
+    "を問わない",
+    "にほかならない",
+    "に応じている"
+   ],
+   "h": "14031ed3",
+   "oh": [
+    "93de0a04",
+    "dfc4486d",
+    "14031ed3",
+    "876f42cd"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0280"
+   ]
+  },
+  {
+   "id": "C30-007-G0044-1",
+   "qid": "C30-007-G0044-1",
+   "type": "mcq",
+   "prompt": "한국어 「-(으)ㄴ 것 같다 / -(으)ㄴ 모양이다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜てくる",
+    "～かもしれない / ～でしょう",
+    "～ようだ / ～らしい",
+    "〜と思う"
+   ],
+   "h": "edb0c5c0",
+   "oh": [
+    "f4bb33e9",
+    "f5472dfb",
+    "edb0c5c0",
+    "d5304ece"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0044"
+   ]
+  },
+  {
+   "id": "C30-007-G0300-1",
+   "qid": "C30-007-G0300-1",
+   "type": "mcq",
+   "prompt": "한국어 「그 사람이라면 틀림없이 / 그 사람 성격상」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ことだから",
+    "〜ことから",
+    "〜以上（は）",
+    "〜につき"
+   ],
+   "h": "ae40cf98",
+   "oh": [
+    "ae40cf98",
+    "4f33fed8",
+    "6157de4",
+    "cdf570c3"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0300"
+   ]
+  },
+  {
+   "id": "C30-007-G0298-2",
+   "qid": "C30-007-G0298-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ものがある」所用句型的主要含义。",
+   "options": [
+    "唯有…才…",
+    "忍不住…",
+    "绝不会…",
+    "有某种…之处"
+   ],
+   "h": "7f364e58",
+   "oh": [
+    "dc47a982",
+    "4c539c46",
+    "9d63b5b",
+    "7f364e58"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0298"
+   ]
+  },
+  {
+   "id": "C30-007-G0299",
+   "qid": "C30-007-G0299",
+   "type": "mcq",
+   "prompt": "うれしい（　）、応募した作品が最優秀賞に選ばれた。",
+   "options": [
+    "ことにはならず",
+    "ことに",
+    "ことなく",
+    "ことから"
+   ],
+   "h": "2795580f",
+   "oh": [
+    "7363761d",
+    "2795580f",
+    "f02fe249",
+    "96b53812"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0299"
+   ]
+  },
+  {
+   "id": "C30-007-G0058",
+   "qid": "C30-007-G0058",
+   "type": "mcq",
+   "prompt": "「我不知道明天有没有会议。」请选择把是非疑问嵌入句子的形式。\n明日、会議が（　）、分かりません。",
+   "options": [
+    "あったところ",
+    "あるはずで",
+    "あるかどうか",
+    "あるために"
+   ],
+   "h": "ef834c29",
+   "oh": [
+    "6def6d5",
+    "5c1e0808",
+    "ef834c29",
+    "c252c573"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0058"
+   ]
+  },
+  {
+   "id": "C30-007-G0330",
+   "qid": "C30-007-G0330",
+   "type": "mcq",
+   "prompt": "まだ何も決まっていない。これは検討中の一案（　）。",
+   "options": [
+    "に過ぎない",
+    "を兼ねている",
+    "に限らない",
+    "に限っている"
+   ],
+   "h": "54f4a700",
+   "oh": [
+    "54f4a700",
+    "59eeda59",
+    "a570e3bb",
+    "e544faea"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0330"
+   ]
+  },
+  {
+   "id": "C30-007-G0097-2",
+   "qid": "C30-007-G0097-2",
+   "type": "mcq",
+   "prompt": "请选择「〜わけだ」所用句型的主要含义。",
+   "options": [
+    "难怪…；也就是说…",
+    "多亏…；托…的福",
+    "都怪…；因为…",
+    "由…；由于…；因…而异"
+   ],
+   "h": "98b9e285",
+   "oh": [
+    "98b9e285",
+    "90862f16",
+    "ae961413",
+    "aa6bb417"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0097"
+   ]
+  },
+  {
+   "id": "C30-007-G0118",
+   "qid": "C30-007-G0118",
+   "type": "mcq",
+   "prompt": "「据天气预报，明天会下雪。」请选择标出资讯来源的形式。\n天気予報（　）、明日は雪だそうです。",
+   "options": [
+    "に先立って",
+    "につれて",
+    "によると",
+    "にとって"
+   ],
+   "h": "118ad70d",
+   "oh": [
+    "b290202e",
+    "b636697c",
+    "118ad70d",
+    "fe7a947b"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0118"
+   ]
+  },
+  {
+   "id": "C30-007-G0043-2",
+   "qid": "C30-007-G0043-2",
+   "type": "mcq",
+   "prompt": "请选择「～そうです（样态／传闻）」所用句型的主要含义。",
+   "options": [
+    "（第三人称）显得…；表现出…",
+    "好像…；像…一样",
+    "好像…；据说…",
+    "看起来…／听说…"
+   ],
+   "h": "59e5d92d",
+   "oh": [
+    "de8ea081",
+    "2fc68a26",
+    "3f84481a",
+    "59e5d92d"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0043"
+   ]
+  },
+  {
+   "id": "C30-007-G0036-2",
+   "qid": "C30-007-G0036-2",
+   "type": "mcq",
+   "prompt": "请选择「～と 思う / ～と 言う」所用句型的主要含义。",
+   "options": [
+    "…去；从现在起继续…",
+    "觉得…／说「…」",
+    "我认为…",
+    "（人为地）已经…着；事先做好了…"
+   ],
+   "h": "590dd0d3",
+   "oh": [
+    "5531fe22",
+    "590dd0d3",
+    "671e9bb4",
+    "35d20238"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0036"
+   ]
+  },
+  {
+   "id": "C30-007-G0053-1",
+   "qid": "C30-007-G0053-1",
+   "type": "mcq",
+   "prompt": "한국어 「-(으)ㄹ 것이다 / -는 것은 아니다」에 해당하는 일본어 문형은?",
+   "options": [
+    "～はずだ / ～わけではない",
+    "普通形 + わけが ない / V辞書形 + わけには いかない",
+    "〜わけがない",
+    "〜はずがない"
+   ],
+   "h": "ab157b41",
+   "oh": [
+    "ab157b41",
+    "8395be1d",
+    "7e96c46f",
+    "947ce2bc"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0053"
+   ]
+  },
+  {
+   "id": "C30-007-G0280-2",
+   "qid": "C30-007-G0280-2",
+   "type": "mcq",
+   "prompt": "请选择「〜にほかならない」所用句型的主要含义。",
+   "options": [
+    "根据…灵活调整",
+    "依据…；切合…",
+    "正是…；无非是…",
+    "围绕…展开争论或讨论"
+   ],
+   "h": "4c350623",
+   "oh": [
+    "911ea5f7",
+    "986262cc",
+    "4c350623",
+    "3b444df2"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0280"
+   ]
+  },
+  {
+   "id": "C30-007-G0330-1",
+   "qid": "C30-007-G0330-1",
+   "type": "mcq",
+   "prompt": "한국어 「에 불과하다 / …했을 뿐이다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜にしろ / 〜にせよ",
+    "〜に限って",
+    "〜に限り",
+    "〜に過ぎない"
+   ],
+   "h": "26ab12f2",
+   "oh": [
+    "6d8388ab",
+    "45575c2d",
+    "d3cb9dbe",
+    "26ab12f2"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0330"
+   ]
+  },
+  {
+   "id": "C30-007-G0298-1",
+   "qid": "C30-007-G0298-1",
+   "type": "mcq",
+   "prompt": "한국어 「…한 데가 있다 / …한 면이 있다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜ものがある",
+    "〜てこそ",
+    "〜ずにはいられない",
+    "〜ものか"
+   ],
+   "h": "d525a5fe",
+   "oh": [
+    "d525a5fe",
+    "e6a6d2f3",
+    "64c49700",
+    "9034b4ac"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0298"
+   ]
+  },
+  {
+   "id": "C30-007-G0070-2",
+   "qid": "C30-007-G0070-2",
+   "type": "mcq",
+   "prompt": "请选择「普通形 + に 違いない」所用句型的主要含义。",
+   "options": [
+    "一定是…；肯定…（强烈推断）",
+    "不可能…；理应不会…",
+    "（相较…）却…；按…来说倒是…",
+    "（自己）决定…／（结果）定为…、将要…"
+   ],
+   "h": "42d08ea4",
+   "oh": [
+    "42d08ea4",
+    "83c1aa1c",
+    "1931fcef",
+    "ccb70769"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0070"
+   ]
+  },
+  {
+   "id": "C30-007-G0044",
+   "qid": "C30-007-G0044",
+   "type": "mcq",
+   "prompt": "「这张布摸起来像纸。」请选择「紙」接「ようだ」的形式。\nこの布の手触りは（　）。",
+   "options": [
+    "紙ようです",
+    "紙だようです",
+    "紙のようです",
+    "紙なようです"
+   ],
+   "h": "ed18bf68",
+   "oh": [
+    "b248eb0e",
+    "9888a656",
+    "ed18bf68",
+    "f9d6aac4"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0044"
+   ]
+  },
+  {
+   "id": "C30-007-G0292-1",
+   "qid": "C30-007-G0292-1",
+   "type": "mcq",
+   "prompt": "한국어 「마치 …인 것처럼 / 마치 …한 듯이」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜に先立って",
+    "〜に際して",
+    "〜かのようだ",
+    "〜を契機に"
+   ],
+   "h": "dc24c390",
+   "oh": [
+    "a84122d8",
+    "b93b3d3c",
+    "dc24c390",
+    "ae988d38"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0292"
+   ]
+  },
+  {
+   "id": "C30-007-G0043-1",
+   "qid": "C30-007-G0043-1",
+   "type": "mcq",
+   "prompt": "한국어 「…할 것 같다（겉으로 보기에）／…다고 하다（전해 들은 말）」에 해당하는 일본어 문형은?",
+   "options": [
+    "～そうです（样态／传闻）",
+    "〜らしい（hearsay/conjecture）",
+    "〜みたい",
+    "〜がる"
+   ],
+   "h": "1bde2641",
+   "oh": [
+    "1bde2641",
+    "271cfb7a",
+    "ae2842f7",
+    "e9c171da"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0043"
    ]
   },
   {
@@ -674,28 +2226,103 @@
    ]
   },
   {
-   "id": "C30-007-G0058",
-   "qid": "C30-007-G0058",
+   "id": "C30-007-G0299-2",
+   "qid": "C30-007-G0299-2",
    "type": "mcq",
-   "prompt": "「我不知道明天有没有会议。」请选择把是非疑问嵌入句子的形式。\n明日、会議が（　）、分かりません。",
+   "prompt": "请选择「〜ことに（は）」所用句型的主要含义。",
    "options": [
-    "あったところ",
-    "あるはずで",
-    "あるかどうか",
-    "あるために"
+    "值…之际；在…时",
+    "难以…（感情或判断）",
+    "绝不会…",
+    "令人…的是"
    ],
-   "h": "ef834c29",
+   "h": "bed37c52",
    "oh": [
-    "6def6d5",
-    "5c1e0808",
-    "ef834c29",
-    "c252c573"
+    "abca4620",
+    "3ca5cb62",
+    "9d63b5b",
+    "bed37c52"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0299"
+   ]
+  },
+  {
+   "id": "C30-007-G0097-1",
+   "qid": "C30-007-G0097-1",
+   "type": "mcq",
+   "prompt": "한국어 「어쩐지 …더라 / 그러니까 …라는 말이다」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜おかげで",
+    "〜わけだ",
+    "〜せいで",
+    "〜によって / 〜による"
+   ],
+   "h": "6a1b7d15",
+   "oh": [
+    "8d4cda9b",
+    "6a1b7d15",
+    "6c3267b1",
+    "283477c2"
    ],
    "day": 7,
    "group": "grammar",
    "capability": "usage",
    "knowledge_ids": [
-    "G0058"
+    "G0097"
+   ]
+  },
+  {
+   "id": "C30-007-G0045",
+   "qid": "C30-007-G0045",
+   "type": "mcq",
+   "prompt": "「说不定是雪。」请选择名词接「かもしれません」的形式。\n外は（　）。",
+   "options": [
+    "雪でかもしれません",
+    "雪なかもしれません",
+    "雪だかもしれません",
+    "雪かもしれません"
+   ],
+   "h": "46bf7f8d",
+   "oh": [
+    "f01e344",
+    "bbc5ac15",
+    "ef77619b",
+    "46bf7f8d"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0045"
+   ]
+  },
+  {
+   "id": "C30-007-G0059-2",
+   "qid": "C30-007-G0059-2",
+   "type": "mcq",
+   "prompt": "请选择「普通形 + んです / のだ」所用句型的主要含义。",
+   "options": [
+    "过于…；…过头",
+    "（是）因为…；其实是…（说明/强调语气）",
+    "是否…；…还是不…",
+    "…去；从现在起继续…"
+   ],
+   "h": "fde1e3c5",
+   "oh": [
+    "60403ee0",
+    "fde1e3c5",
+    "edbc22c1",
+    "5531fe22"
+   ],
+   "day": 7,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0059"
    ]
   }
  ],

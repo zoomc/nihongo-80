@@ -136,6 +136,16 @@ function showAll(btn){
  PEEK=state;
 }
 var QUESTIONS=$$('.q'), RESULTS={}, RATINGS={}, RETRY=null, STARTED=Date.now();
+var questionIndex=null;
+function activeQuestions(){
+ return RETRY?QUESTIONS.filter(function(q){return RETRY.ids.includes(q.dataset.qid)}):QUESTIONS;
+}
+function moveQuestion(delta){
+ questionIndex=Math.max(0,Math.min(activeQuestions().length,questionIndex+delta));
+ renderQuestions();
+ var q=activeQuestions()[questionIndex];
+ (q?$('.prompt',q):$('#qscore'))?.focus({preventScroll:true});
+}
 var TRANSCRIPT=$('#listenTranscript'), SEEN_TRANSCRIPT=false;
 if(TRANSCRIPT)TRANSCRIPT.addEventListener('toggle',function(){if(TRANSCRIPT.open)SEEN_TRANSCRIPT=true});
 function saveLocal(){
@@ -184,21 +194,31 @@ function renderQuestion(q,r){
  fb.textContent=r?(r.correct?'答对了。':'答错了，正确项已标绿。'+(q.dataset.explanation?' '+q.dataset.explanation:'')):'';
 }
 function renderQuestions(){
- var results=activeResults(), visible=0;
- QUESTIONS.forEach(function(q){
-  q.hidden=!!RETRY&&!RETRY.ids.includes(q.dataset.qid);
-  if(q.hidden)return;
-  $('.q-number',q).textContent=++visible+'. ';
-  renderQuestion(q,results[q.dataset.qid]);
- });
- var listening=$('#lessonListening');if(listening)listening.hidden=!!RETRY&&!$('.q:not([hidden])',listening);
+ if(!QUESTIONS.length)return;
+ var results=activeResults(), visible=activeQuestions();
+ if(questionIndex===null||questionIndex>visible.length){
+  questionIndex=visible.findIndex(function(q){return !results[q.dataset.qid]});
+  if(questionIndex===-1)questionIndex=visible.length;
+ }
+ var current=visible[questionIndex];
+ QUESTIONS.forEach(function(q){q.hidden=q!==current});
+ if(current){
+  $('.q-number',current).textContent=(questionIndex+1)+' / '+visible.length+' · ';
+  renderQuestion(current,results[current.dataset.qid]);
+ }
+ $('#questionSteps').hidden=!current;
+ $('#practiceSummary').hidden=!!current;
+ $('#prevQuestion').disabled=questionIndex===0;
+ $('#nextQuestion').disabled=!current||!results[current.dataset.qid];
+ $('#nextQuestion').textContent=questionIndex===visible.length-1?'查看结果':'下一题';
  updateScore();
 }
 function updateScore(){
  var el=$('#qscore'), button=$('#retryWrong');
  if(!el||!button)return;
  var wrong=wrongIds().length, done=Object.keys(activeResults()).length;
- var total=RETRY?RETRY.ids.length:QUESTIONS.length;
+ var total=activeQuestions().length;
+ $('#practiceProgress').max=total;$('#practiceProgress').value=done;
  el.textContent=(RETRY?'错题重练 · ':'')+'已答 '+done+' / '+total+'　答对 '+(done-wrong)
   +(RETRY&&done===total&&!wrong?' · 本轮错题已全部答对':'');
  button.disabled=!wrong||(!!RETRY&&done<total);
@@ -207,7 +227,7 @@ function updateScore(){
 }
 function startRetry(){
  var ids=wrongIds();if(!ids.length)return;
- RETRY={ids:ids,results:{}};
+ RETRY={ids:ids,results:{}};questionIndex=0;
  STARTED=Date.now();
  QUESTIONS.forEach(function(q){
   if(!ids.includes(q.dataset.qid))return;
@@ -220,9 +240,14 @@ function startRetry(){
  saveLocal();renderQuestions();$('#qscore').focus();
 }
 var retryButton=$('#retryWrong'), allQuestionsButton=$('#showAllQuestions');
-if(retryButton)retryButton.addEventListener('click',startRetry);
+if(retryButton){
+ retryButton.addEventListener('click',startRetry);
+ $('#prevQuestion').addEventListener('click',function(){moveQuestion(-1)});
+ $('#nextQuestion').addEventListener('click',function(){moveQuestion(1)});
+ $('#backToQuestion').addEventListener('click',function(){moveQuestion(-1)});
+}
 if(allQuestionsButton)allQuestionsButton.addEventListener('click',function(){
- RETRY=null;saveLocal();renderQuestions();$('#qscore').focus();
+ RETRY=null;questionIndex=null;saveLocal();renderQuestions();$('#qscore').focus();
 });
 on(root,'change',function(e){
  var input=e.target, lab=input.closest('.q .opt');
@@ -232,7 +257,7 @@ on(root,'change',function(e){
  var result={qid:id,answer:answer,correct:fnv(answer)===q.dataset.h,
   hinted:id.startsWith('L-')&&(SEEN_TRANSCRIPT||!!TRANSCRIPT?.open),revealed:false,seconds:Math.min(86400,Math.round((Date.now()-STARTED)/1000))};
  activeResults()[id]=result;
- renderQuestion(q,result);saveLocal();updateScore();
+ saveLocal();renderQuestions();
  if(!RETRY)updateReviewLink();
 });
 function speak(text,btn){
@@ -273,7 +298,7 @@ function updateReviewLink(){
 updateReviewLink();
 on(window,'nh80-learning-change',function(event){
  if(event.detail.type==='remote'&&event.detail.keys.some(function(key){return key.startsWith('lesson:'+DAY+':')})){
-  restore();updateReviewLink();
+  questionIndex=null;restore();updateReviewLink();
  }
 });
 var f=$('#finish');

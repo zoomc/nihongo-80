@@ -438,9 +438,600 @@
    "ko_equiv": "조용하다 → 조용한 방",
    "ko_diff": "用 조용해요 对照 静かです，用 조용한 방 对照 静かな部屋。な 只在 静か 直接修饰名词时出现。",
    "ko_pron": ""
+  },
+  {
+   "id": "G0266",
+   "pattern": "〜か（question）",
+   "meaning_zh": "…吗？（疑问）",
+   "connection": "句子（礼貌体／普通体）+ か",
+   "usage": "在句末加か构成疑问，实际语调会随语境、句型和说话方式变化。",
+   "register_note": "口语与书面通用；普通体疑问多用升调，不加 か。",
+   "examples": [
+    {
+     "ja": "これはあなたのかばんですか。",
+     "zh": "这是你的包吗？",
+     "ko": "이거 당신 가방이에요?"
+    },
+    {
+     "ja": "朝ご飯を食べましたか。",
+     "zh": "你吃早饭了吗？",
+     "ko": "아침밥 먹었어요?"
+    },
+    {
+     "ja": "トイレはどこですか。",
+     "zh": "洗手间在哪里？",
+     "ko": "화장실은 어디예요?"
+    }
+   ],
+   "prerequisites": [],
+   "compare": [
+    {
+     "id": "G0244",
+     "diff": "か 构成直接疑问，かどうか 是嵌入疑问"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "朝ご飯を食べましたかです。",
+     "why": "疑问助词 か 后不能再加 です",
+     "fix": "朝ご飯を食べましたか。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "ko_equiv": "-까? / -니?",
+   "ko_diff": "역이에요? 可用语调问问题。日语礼貌体教材句常用 駅ですか；普通体常问 駅？ 或 駅なの？，直接用 か 会因语气而显得较硬。",
+   "notes": "",
+   "tags": [
+    "particle",
+    "question"
+   ],
+   "source_ids": [
+    "S900"
+   ],
+   "review_status": "needs_review",
+   "provenance": "OpenJLPT CC-BY-SA-4.0",
+   "license": "CC-BY-SA-4.0",
+   "ko_pron": "〜카"
+  },
+  {
+   "id": "G0267",
+   "pattern": "〜ね",
+   "meaning_zh": "…吧；…啊（寻求认同）",
+   "connection": "句子 + ね",
+   "usage": "用于确认对方也有同感，或缓和语气、寻求同意。",
+   "register_note": "口语；正式书面语少用。",
+   "examples": [
+    {
+     "ja": "今日は暑いですね。",
+     "zh": "今天真热啊。",
+     "ko": "오늘 덥네요."
+    },
+    {
+     "ja": "このケーキ、おいしいですね。",
+     "zh": "这个蛋糕很好吃吧。",
+     "ko": "이 케이크 맛있네요."
+    },
+    {
+     "ja": "明日のテストは10時からですね。",
+     "zh": "明天的考试是十点开始吧？",
+     "ko": "내일 시험은 열 시부터죠?"
+    }
+   ],
+   "prerequisites": [],
+   "compare": [
+    {
+     "id": "G0268",
+     "diff": "ね 寻求同意，よ 提供新信息"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "明日のテストは10時からだねです。",
+     "why": "ね 放在结尾，后面不能再加 です。",
+     "fix": "明日のテストは10時からですね。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "ko_equiv": "-죠? / -네요",
+   "ko_diff": "따뜻하죠? 对照 暖かいですね；따뜻하네요 对照发现后感叹的 暖かいですね。ね 也可只缓和语气，需听实际语调。",
+   "notes": "",
+   "tags": [
+    "particle"
+   ],
+   "source_ids": [
+    "S900"
+   ],
+   "review_status": "ai_draft",
+   "provenance": "OpenJLPT CC-BY-SA-4.0",
+   "license": "CC-BY-SA-4.0",
+   "ko_pron": "〜네"
+  },
+  {
+   "id": "G0268",
+   "pattern": "〜よ",
+   "meaning_zh": "…哦；…呀（告知、强调）",
+   "connection": "句子 + よ",
+   "usage": "用于告诉对方不知道的信息，或强调自己的判断，语气较强。",
+   "register_note": "口语；对上级使用需注意语气。",
+   "examples": [
+    {
+     "ja": "このラーメンはとてもおいしいですよ。",
+     "zh": "这拉面很好吃哦。",
+     "ko": "이 라멘 정말 맛있어요. (추천하며 알려 줌)"
+    },
+    {
+     "ja": "かさを忘れていますよ。",
+     "zh": "你忘了带伞哦。",
+     "ko": "우산 두고 가시네요."
+    },
+    {
+     "ja": "明日はテストがありますよ。",
+     "zh": "明天有考试哦。",
+     "ko": "내일 시험 있어요. (상대에게 알려 줌)"
+    }
+   ],
+   "prerequisites": [],
+   "compare": [
+    {
+     "id": "G0267",
+     "diff": "よ 提供新信息，ね 寻求同意"
+    }
+   ],
+   "common_errors": [
+    {
+     "wrong": "このラーメンはとてもおいしいよです。",
+     "why": "よ 放在结尾，后面不能加 です。",
+     "fix": "このラーメンはとてもおいしいですよ。",
+     "learner": "zh"
+    }
+   ],
+   "jlpt": "N5",
+   "ko_equiv": "-요 / -거든요",
+   "ko_diff": "韩语 -요 是礼貌尾，不专门表告知；日语 よ 明确提示新信息，韩语需靠 -거든요 或语调表达。",
+   "notes": "",
+   "tags": [
+    "particle",
+    "emphasis"
+   ],
+   "source_ids": [
+    "S900"
+   ],
+   "review_status": "ai_draft",
+   "provenance": "OpenJLPT CC-BY-SA-4.0",
+   "license": "CC-BY-SA-4.0",
+   "ko_pron": "〜요"
+  },
+  {
+   "id": "G0288",
+   "pattern": "〜に沿って",
+   "pattern_kana": "〜にそって",
+   "meaning_zh": "沿着…；遵循…",
+   "ko_equiv": "을/를 따라",
+   "connection": "名词 + に沿って / 名词 + に沿った + 名词",
+   "usage": "",
+   "ko_diff": "韩语用 을/를，日语说 川に沿って／方針に沿って。抽象用法也强调沿既定路线或方针推进。",
+   "examples": [
+    {
+     "ja": "川に沿って桜並木が二キロほど続いている。",
+     "en": "A row of cherry trees stretches for about two kilometers along the river.",
+     "zh": "河边的樱花树列绵延约两公里。",
+     "ko": "강을 따라 벚나무 가로수 길이 이 킬로미터쯤 이어져 있다."
+    },
+    {
+     "ja": "マニュアルに沿って作業を進めてください。",
+     "en": "Please proceed with the work according to the manual.",
+     "zh": "请按操作手册开展作业。",
+     "ko": "매뉴얼에 따라 작업을 진행해 주세요."
+    }
+   ],
+   "tags": [
+    "relation",
+    "manner"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "川を沿って歩く",
+     "why": "に沿って 前面用 に，表示“沿着、遵循”，不用 を。",
+     "fix": "川に沿って歩く",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ni-sotte",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜니소떼"
+  },
+  {
+   "id": "G0289",
+   "pattern": "〜に加えて",
+   "pattern_kana": "〜にくわえて",
+   "meaning_zh": "再加上…",
+   "ko_equiv": "에 더해 / 뿐만 아니라",
+   "connection": "名词 + に加えて",
+   "usage": "",
+   "ko_diff": "两项落在同一个结论里，后一项往往还有「も」。可把「A에 더해 B도」直接映射成「Aに加えてBも」。",
+   "examples": [
+    {
+     "ja": "今年は猛暑に加えて雨不足が続き、野菜の価格が高騰している。",
+     "en": "This year, on top of the extreme heat, there has been a prolonged lack of rain, and vegetable prices have soared.",
+     "zh": "今年除了酷暑，还持续少雨，蔬菜价格因此飙升。",
+     "ko": "올해는 폭염에 더해 가뭄까지 이어져 채소 값이 치솟고 있다."
+    },
+    {
+     "ja": "この仕事には、語学力に加えて交渉力も必要だ。",
+     "en": "This job requires negotiating skills in addition to language ability.",
+     "zh": "这份工作除了语言能力，还需要谈判能力。",
+     "ko": "이 일에는 외국어 실력뿐만 아니라 협상 능력도 필요하다."
+    }
+   ],
+   "tags": [
+    "addition",
+    "formal"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "交通費を加えて、宿泊費も支給される",
+     "why": "に加えて 前面用 に，表示“在…之上再加”，不用 を。",
+     "fix": "交通費に加えて、宿泊費も支給される",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ni-kuwaete",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜니쿠와에테"
+  },
+  {
+   "id": "G0290",
+   "pattern": "〜を通じて / 〜を通して",
+   "pattern_kana": "〜をつうじて / 〜をとおして",
+   "meaning_zh": "通过…；贯穿…",
+   "ko_equiv": "을/를 통해 / 내내",
+   "connection": "名词 + を通じて / 名词 + を通して",
+   "usage": "",
+   "ko_diff": "媒介对应 을/를 통해，时间范围对应 내내，例如 一年を通じて。两种日语形式在不少语境里可互换。",
+   "examples": [
+    {
+     "ja": "共通の友人を通じて、今の妻と知り合った。",
+     "en": "I got to know my wife through a mutual friend.",
+     "zh": "我是通过共同的朋友认识现在的妻子的。",
+     "ko": "공통으로 아는 친구를 통해 지금의 아내를 만났다."
+    },
+    {
+     "ja": "ボランティア活動を通して、地域の人々とのつながりが深まった。",
+     "en": "Through volunteer work, my ties with people in the community grew stronger.",
+     "zh": "通过志愿活动，我和当地居民联系得更紧密了。",
+     "ko": "봉사 활동을 통해 지역 주민들과 더 가까워졌다."
+    }
+   ],
+   "tags": [
+    "means",
+    "time"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "友人に通じて出会った",
+     "why": "引出中介用 を通じて（通过…），不用 に。",
+     "fix": "友人を通じて出会った",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "o-tsuujite-o-tooshite",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜오쓰우지테 / 〜오토오시테"
+  },
+  {
+   "id": "G0291",
+   "pattern": "〜を除いて",
+   "pattern_kana": "〜をのぞいて",
+   "meaning_zh": "除…之外",
+   "ko_equiv": "을/를 제외하고",
+   "connection": "名词 + を除いて / 名词 + を除き / 名词 + を除く + 名词",
+   "usage": "",
+   "ko_diff": "被排除的项目接「を」，前半句 Xを除いて 带出例外，后半句概括余下的范围。",
+   "examples": [
+    {
+     "ja": "年末年始を除いて、図書館は毎日開いている。",
+     "en": "The library is open every day except during the New Year holidays.",
+     "zh": "除了年底和新年假期，图书馆每天开放。",
+     "ko": "연말연시를 제외하고 도서관은 매일 문을 연다."
+    },
+    {
+     "ja": "一部の地域を除き、明日は全国的に晴れるでしょう。",
+     "en": "Except for some areas, it will be sunny nationwide tomorrow.",
+     "zh": "除个别地区外，预计明天全国晴朗。",
+     "ko": "일부 지역을 제외하면 내일은 전국이 맑겠습니다."
+    }
+   ],
+   "tags": [
+    "exclusion",
+    "formal"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "日曜日に除いて開店する",
+     "why": "を除いて 前面用 を，表示“除…之外”，不用 に。",
+     "fix": "日曜日を除いて開店する",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "o-nozoite",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜오노조이테"
+  },
+  {
+   "id": "G0317",
+   "pattern": "〜はもちろん / 〜はもとより",
+   "pattern_kana": "",
+   "meaning_zh": "…当然，连…也…",
+   "ko_equiv": "은/는 물론 / 은/는 두말할 것도 없고",
+   "connection": "名词 + はもちろん / 名词 + はもとより",
+   "usage": "",
+   "ko_diff": "将 A 作为理所当然，再补出 B。「はもとより」多用于书面语，「はもちろん」口语书面都常见。",
+   "examples": [
+    {
+     "ja": "この公園は、週末はもちろん平日も家族連れでにぎわう。",
+     "en": "This park is busy with families on weekdays, not to mention weekends.",
+     "zh": "这个公园周末自不必说，平日也有不少举家来游玩的人。",
+     "ko": "이 공원은 주말은 물론 평일에도 가족 단위 방문객으로 붐빈다."
+    },
+    {
+     "ja": "この料理教室では、基本の調理法はもとより、盛り付けのコツまで教えてもらえる。",
+     "en": "At this cooking class, they teach you not only basic techniques but even tips on presentation.",
+     "zh": "这门烹饪课不仅教基本做法，连摆盘的诀窍也教。",
+     "ko": "이 요리 교실에서는 기본 조리법뿐 아니라 음식을 보기 좋게 담는 요령까지 배울 수 있다."
+    }
+   ],
+   "tags": [
+    "addition",
+    "emphasis"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "週末をもちろん、平日もにぎわう",
+     "why": "はもちろん 用 は 提出已知项，不用 を。",
+     "fix": "週末はもちろん、平日もにぎわう",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "wa-mochiron-wa-motoyori",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜하모치론 / 〜하모토요리"
+  },
+  {
+   "id": "G0331",
+   "pattern": "〜に限らず",
+   "pattern_kana": "〜にかぎらず",
+   "meaning_zh": "不限于…",
+   "ko_equiv": "…에 한하지 않고 / …뿐만 아니라",
+   "connection": "名词 + に限らず",
+   "usage": "",
+   "ko_diff": "从 A 扩展到 A 以外。若写成「Aに限り」则把范围反过来限定在 A 内。",
+   "examples": [
+    {
+     "ja": "この遊園地は、子どもに限らず大人にも人気がある。",
+     "en": "This amusement park is popular not only with children but with adults as well.",
+     "zh": "这个游乐园不仅孩子喜欢，大人也喜欢。",
+     "ko": "이 놀이공원은 어린이뿐 아니라 어른들에게도 인기가 좋다."
+    },
+    {
+     "ja": "日本に限らず、多くの先進国が少子化の問題を抱えている。",
+     "en": "Not just Japan but many developed countries face a falling birthrate.",
+     "zh": "少子化问题不限于日本，许多发达国家也面临这个问题。",
+     "ko": "일본뿐만 아니라 많은 선진국이 저출산 문제를 겪고 있다."
+    }
+   ],
+   "tags": [
+    "range",
+    "addition"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "学生に限り、社会人も参加できる",
+     "why": "还有别的群体也能参加，用 に限らず；に限り 是“只限”。",
+     "fix": "学生に限らず、社会人も参加できる",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "ni-kagirazu",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜니카기라즈"
+  },
+  {
+   "id": "G0342",
+   "pattern": "〜をはじめ",
+   "pattern_kana": "",
+   "meaning_zh": "以…为代表，包括…",
+   "ko_equiv": "…을/를 비롯해",
+   "connection": "名词 + をはじめ / 名词 + をはじめとして / 名词 + をはじめとする + 名词",
+   "usage": "",
+   "ko_diff": "与韩语一样先举代表，后面说明更广的一组。「をはじめとする」修饰名词时整体连用。",
+   "examples": [
+    {
+     "ja": "京都には、金閣寺をはじめ、多くの有名な寺がある。",
+     "en": "Kyoto has many famous temples, including Kinkakuji.",
+     "zh": "京都有许多著名寺庙，金阁寺就是其中一个代表。",
+     "ko": "교토에는 금각사를 비롯해 유명한 절이 많다."
+    },
+    {
+     "ja": "社長をはじめとして、社員全員がこの計画に賛成した。",
+     "en": "Everyone in the company, starting with the president, agreed to this plan.",
+     "zh": "包括社长在内，全体职员都赞成这项计划。",
+     "ko": "사장을 비롯해 직원 전원이 이 계획에 찬성했다."
+    }
+   ],
+   "tags": [
+    "example",
+    "addition"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "金閣寺にはじめ、多くの寺がある",
+     "why": "举出的代表项用 を：金閣寺をはじめ。",
+     "fix": "金閣寺をはじめ、多くの寺がある",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "o-hajime",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜오하지메"
+  },
+  {
+   "id": "G0347",
+   "pattern": "〜といっても",
+   "pattern_kana": "",
+   "meaning_zh": "虽说…其实…",
+   "ko_equiv": "…라고 해도 / …기는 하지만",
+   "connection": "动词普通形／い形容词／な形容词词干／名词＋といっても",
+   "usage": "",
+   "ko_diff": "先承认一种说法，再缩小听者可能想象的范围。比单纯反驳更像“确实这么说，但具体只有这些”。",
+   "examples": [
+    {
+     "ja": "料理ができるといっても、簡単なものしか作れません。",
+     "en": "I say I can cook, but I can only make simple things.",
+     "zh": "虽说会做饭，我也只会做简单的菜。",
+     "ko": "요리를 할 줄 안다고 해도 간단한 것밖에 못 만든다."
+    },
+    {
+     "ja": "海外に住んでいたといっても、たった半年のことだ。",
+     "en": "I did live abroad, but only for six months.",
+     "zh": "虽说在国外住过，其实只住了半年。",
+     "ko": "해외에 살았다고 해도 고작 반년이었다."
+    }
+   ],
+   "tags": [
+    "concession",
+    "limitation"
+   ],
+   "jlpt": "N2",
+   "prerequisites": [],
+   "compare": [],
+   "common_errors": [
+    {
+     "wrong": "海外に住んでいたと言われても。",
+     "why": "と言われても 是“即使被人这么说”，不是“虽说…”。",
+     "fix": "海外に住んでいたといっても。",
+     "learner": "ko"
+    }
+   ],
+   "source_ids": [],
+   "source_ref": "to-itte-mo",
+   "review_status": "ai_draft",
+   "provenance": "openjlpt_adapted",
+   "ko_pron": "〜토이떼모"
   }
  ],
  "questions": [
+  {
+   "id": "C30-001-G0266-1",
+   "qid": "C30-001-G0266-1",
+   "type": "mcq",
+   "prompt": "한국어 「-까? / -니?」에 해당하는 일본어 문형은?",
+   "options": [
+    "N は N ではありません / じゃない",
+    "〜か（question）",
+    "N は N です",
+    "N は N でした"
+   ],
+   "h": "fc70c027",
+   "oh": [
+    "d849b800",
+    "fc70c027",
+    "9120c0c8",
+    "4d3f8547"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0266"
+   ]
+  },
+  {
+   "id": "C30-001-G0347-2",
+   "qid": "C30-001-G0347-2",
+   "type": "mcq",
+   "prompt": "请选择「〜といっても」所用句型的主要含义。",
+   "options": [
+    "尽管…仍然…",
+    "即便…；无论…还是…",
+    "虽说…其实…",
+    "仅限于…"
+   ],
+   "h": "b5692b9c",
+   "oh": [
+    "9421efce",
+    "81cda485",
+    "b5692b9c",
+    "682b39c8"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0347"
+   ]
+  },
+  {
+   "id": "C30-001-G0016-1",
+   "qid": "C30-001-G0016-1",
+   "type": "mcq",
+   "prompt": "한국어 「조용하다 → 조용한 방」에 해당하는 일본어 문형은?",
+   "options": [
+    "な形容词（～です）",
+    "N は N です",
+    "N は N ではありません / じゃない",
+    "N は N でした"
+   ],
+   "h": "31979a14",
+   "oh": [
+    "31979a14",
+    "9120c0c8",
+    "d849b800",
+    "4d3f8547"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0016"
+   ]
+  },
   {
    "id": "C30-001-G0004",
    "qid": "C30-001-G0004",
@@ -464,6 +1055,206 @@
    "capability": "usage",
    "knowledge_ids": [
     "G0004"
+   ]
+  },
+  {
+   "id": "C30-001-G0001-2",
+   "qid": "C30-001-G0001-2",
+   "type": "mcq",
+   "prompt": "请选择「これは本です。」的中文意思。",
+   "options": [
+    "这是书。",
+    "那曾经是书。",
+    "这是书吗？",
+    "这不是书。"
+   ],
+   "h": "3fc79685",
+   "oh": [
+    "3fc79685",
+    "a30f3102",
+    "a97c4fcb",
+    "894f1264"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0001"
+   ]
+  },
+  {
+   "id": "C30-001-G0002-2",
+   "qid": "C30-001-G0002-2",
+   "type": "mcq",
+   "prompt": "请选择「私は先生ではありません。」的中文意思。",
+   "options": [
+    "我以前不是老师。",
+    "我以前是老师。",
+    "我是老师。",
+    "我不是老师。"
+   ],
+   "h": "b3476675",
+   "oh": [
+    "54522e1f",
+    "337781f4",
+    "ab6a556",
+    "b3476675"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0002"
+   ]
+  },
+  {
+   "id": "C30-001-G0289-2",
+   "qid": "C30-001-G0289-2",
+   "type": "mcq",
+   "prompt": "把四个片段排成一句话：交渉力も／語学力に／必要だ／加えて",
+   "options": [
+    "語学力に加えて交渉力も必要だ。",
+    "交渉力も必要だ加えて語学力に。",
+    "語学力に必要だ加えて交渉力も。",
+    "加えて語学力に必要だ交渉力も。"
+   ],
+   "h": "a8101c55",
+   "oh": [
+    "a8101c55",
+    "1a3bf2f9",
+    "a7f2b411",
+    "1d0b8c19"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0289"
+   ]
+  },
+  {
+   "id": "C30-001-G0317",
+   "qid": "C30-001-G0317",
+   "type": "mcq",
+   "prompt": "この窓口では、相談（　）、申請手続きも行えます。",
+   "options": [
+    "はもちろん",
+    "を除いて",
+    "に反して",
+    "に限って"
+   ],
+   "h": "29b3158f",
+   "oh": [
+    "29b3158f",
+    "c96bf3d9",
+    "132b5f70",
+    "ba2d2b23"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0317"
+   ]
+  },
+  {
+   "id": "C30-001-G0016-2",
+   "qid": "C30-001-G0016-2",
+   "type": "mcq",
+   "prompt": "请选择「な形容词（～です）」所用句型的主要含义。",
+   "options": [
+    "…（い形容词谓语）",
+    "不…／曾…／而…（な形变形）",
+    "不…／曾…／又…（い形变形）",
+    "…（な形容词谓语）"
+   ],
+   "h": "aaf59d58",
+   "oh": [
+    "17a64492",
+    "1fa7560b",
+    "b7413419",
+    "aaf59d58"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0016"
+   ]
+  },
+  {
+   "id": "C30-001-G0290",
+   "qid": "C30-001-G0290",
+   "type": "mcq",
+   "prompt": "直接会ったことはなく、共通の知人（　）連絡を取り合った。",
+   "options": [
+    "に限り",
+    "を除いて",
+    "に反して",
+    "を通じて"
+   ],
+   "h": "1063c7db",
+   "oh": [
+    "d821b50c",
+    "c96bf3d9",
+    "132b5f70",
+    "1063c7db"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0290"
+   ]
+  },
+  {
+   "id": "C30-001-G0342-2",
+   "qid": "C30-001-G0342-2",
+   "type": "mcq",
+   "prompt": "请选择「〜をはじめ」所用句型的主要含义。",
+   "options": [
+    "再加上…",
+    "以…为代表，包括…",
+    "不限于…",
+    "…当然，连…也…"
+   ],
+   "h": "8d09ab36",
+   "oh": [
+    "249c64e4",
+    "8d09ab36",
+    "6604f70",
+    "7797d1c5"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0342"
+   ]
+  },
+  {
+   "id": "C30-001-G0347-1",
+   "qid": "C30-001-G0347-1",
+   "type": "mcq",
+   "prompt": "한국어 「…라고 해도 / …기는 하지만」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜といっても",
+    "〜に先立って",
+    "〜をめぐって",
+    "〜を問わず"
+   ],
+   "h": "573100c4",
+   "oh": [
+    "573100c4",
+    "a84122d8",
+    "2a963417",
+    "7d5a5b9"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0347"
    ]
   },
   {
@@ -492,6 +1283,31 @@
    ]
   },
   {
+   "id": "C30-001-G0004-1",
+   "qid": "C30-001-G0004-1",
+   "type": "mcq",
+   "prompt": "한국어 「도」에 해당하는 일본어 문형은?",
+   "options": [
+    "N は N ではありません / じゃない",
+    "N は N です",
+    "N も",
+    "N は N でした"
+   ],
+   "h": "f731a5a9",
+   "oh": [
+    "d849b800",
+    "9120c0c8",
+    "f731a5a9",
+    "4d3f8547"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0004"
+   ]
+  },
+  {
    "id": "C30-001-G0002",
    "qid": "C30-001-G0002",
    "type": "mcq",
@@ -514,6 +1330,56 @@
    "capability": "usage",
    "knowledge_ids": [
     "G0002"
+   ]
+  },
+  {
+   "id": "C30-001-G0004-2",
+   "qid": "C30-001-G0004-2",
+   "type": "mcq",
+   "prompt": "请选择「N も」所用句型的主要含义。",
+   "options": [
+    "…也…",
+    "去／来／回…（目的地）",
+    "…是主语；提示新信息",
+    "到…为止；直到…"
+   ],
+   "h": "1aca9020",
+   "oh": [
+    "1aca9020",
+    "efed5858",
+    "cf8ceddb",
+    "e4ab3a72"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0004"
+   ]
+  },
+  {
+   "id": "C30-001-G0015-1",
+   "qid": "C30-001-G0015-1",
+   "type": "mcq",
+   "prompt": "한국어 「형용사 어간 + 다 / -아·어요」에 해당하는 일본어 문형은?",
+   "options": [
+    "N は N でした",
+    "N は N です",
+    "い形容词（～い です）",
+    "N は N ではありません / じゃない"
+   ],
+   "h": "eac29d70",
+   "oh": [
+    "4d3f8547",
+    "9120c0c8",
+    "eac29d70",
+    "d849b800"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0015"
    ]
   },
   {
@@ -542,6 +1408,156 @@
    ]
   },
   {
+   "id": "C30-001-G0288-1",
+   "qid": "C30-001-G0288-1",
+   "type": "mcq",
+   "prompt": "한국어 「을/를 따라」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜をめぐって",
+    "〜に先立って",
+    "〜を問わず",
+    "〜に沿って"
+   ],
+   "h": "245a9c14",
+   "oh": [
+    "2a963417",
+    "a84122d8",
+    "7d5a5b9",
+    "245a9c14"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0288"
+   ]
+  },
+  {
+   "id": "C30-001-G0331-1",
+   "qid": "C30-001-G0331-1",
+   "type": "mcq",
+   "prompt": "한국어 「…에 한하지 않고 / …뿐만 아니라」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜を問わず",
+    "〜に限らず",
+    "〜に先立って",
+    "〜をめぐって"
+   ],
+   "h": "47a075e3",
+   "oh": [
+    "7d5a5b9",
+    "47a075e3",
+    "a84122d8",
+    "2a963417"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0331"
+   ]
+  },
+  {
+   "id": "C30-001-G0331-2",
+   "qid": "C30-001-G0331-2",
+   "type": "mcq",
+   "prompt": "请选择「〜に限らず」所用句型的主要含义。",
+   "options": [
+    "历时…；遍及…",
+    "不限于…",
+    "再加上…",
+    "以…为代表，包括…"
+   ],
+   "h": "6604f70",
+   "oh": [
+    "98efdbdd",
+    "6604f70",
+    "249c64e4",
+    "8d09ab36"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0331"
+   ]
+  },
+  {
+   "id": "C30-001-G0266-2",
+   "qid": "C30-001-G0266-2",
+   "type": "mcq",
+   "prompt": "请选择「〜か（question）」所用句型的主要含义。",
+   "options": [
+    "在…／用…／因为…",
+    "从…到…",
+    "也…；（否定）也不…",
+    "…吗？（疑问）"
+   ],
+   "h": "dec652ad",
+   "oh": [
+    "f8d4a329",
+    "1a214d9b",
+    "9c6b2df0",
+    "dec652ad"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0266"
+   ]
+  },
+  {
+   "id": "C30-001-G0291-1",
+   "qid": "C30-001-G0291-1",
+   "type": "mcq",
+   "prompt": "한국어 「을/를 제외하고」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜を除いて",
+    "〜に先立って",
+    "〜をめぐって",
+    "〜を問わず"
+   ],
+   "h": "36ef9d07",
+   "oh": [
+    "36ef9d07",
+    "a84122d8",
+    "2a963417",
+    "7d5a5b9"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0291"
+   ]
+  },
+  {
+   "id": "C30-001-G0288",
+   "qid": "C30-001-G0288",
+   "type": "mcq",
+   "prompt": "道に迷わないように、川（　）駅まで歩いてください。",
+   "options": [
+    "に加えて",
+    "に沿って",
+    "をめぐって",
+    "に反して"
+   ],
+   "h": "f4d8e206",
+   "oh": [
+    "3fb33e6c",
+    "f4d8e206",
+    "ab3ea799",
+    "132b5f70"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0288"
+   ]
+  },
+  {
    "id": "C30-001-G0016",
    "qid": "C30-001-G0016",
    "type": "mcq",
@@ -564,31 +1580,6 @@
    "capability": "usage",
    "knowledge_ids": [
     "G0016"
-   ]
-  },
-  {
-   "id": "C30-001-G0001",
-   "qid": "C30-001-G0001",
-   "type": "mcq",
-   "prompt": "「这是书。」选出礼貌体句末。\nこれは本（　）。",
-   "options": [
-    "ではありません",
-    "です",
-    "でした",
-    "ではありませんでした"
-   ],
-   "h": "5fe0278d",
-   "oh": [
-    "309e8775",
-    "5fe0278d",
-    "bfd54d54",
-    "32006d24"
-   ],
-   "day": 1,
-   "group": "grammar",
-   "capability": "usage",
-   "knowledge_ids": [
-    "G0001"
    ]
   },
   {
@@ -617,6 +1608,406 @@
    ]
   },
   {
+   "id": "C30-001-G0267-2",
+   "qid": "C30-001-G0267-2",
+   "type": "mcq",
+   "prompt": "请选择「〜ね」所用句型的主要含义。",
+   "options": [
+    "从…到…",
+    "…（主语/新信息/存在主体/能力对象）",
+    "在…（做某事）",
+    "…吧；…啊（寻求认同）"
+   ],
+   "h": "631894c3",
+   "oh": [
+    "1a214d9b",
+    "800ca841",
+    "9f1fe8a3",
+    "631894c3"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0267"
+   ]
+  },
+  {
+   "id": "C30-001-G0288-2",
+   "qid": "C30-001-G0288-2",
+   "type": "mcq",
+   "prompt": "请选择「〜に沿って」所用句型的主要含义。",
+   "options": [
+    "省去…；撇开…",
+    "始终未做…",
+    "沿着…；遵循…",
+    "不顾…"
+   ],
+   "h": "7ceafab8",
+   "oh": [
+    "f016735d",
+    "53625b48",
+    "7ceafab8",
+    "13904340"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0288"
+   ]
+  },
+  {
+   "id": "C30-001-G0268-2",
+   "qid": "C30-001-G0268-2",
+   "type": "mcq",
+   "prompt": "请选择「〜よ」所用句型的主要含义。",
+   "options": [
+    "把…（标宾语）",
+    "…哦；…呀（告知、强调）",
+    "…是宾语；经过的场所",
+    "从…到…"
+   ],
+   "h": "e7cfda32",
+   "oh": [
+    "235aacc0",
+    "e7cfda32",
+    "d2e06564",
+    "1a214d9b"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0268"
+   ]
+  },
+  {
+   "id": "C30-001-G0317-1",
+   "qid": "C30-001-G0317-1",
+   "type": "mcq",
+   "prompt": "한국어 「은/는 물론 / 은/는 두말할 것도 없고」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜をめぐって",
+    "〜に先立って",
+    "〜を問わず",
+    "〜はもちろん / 〜はもとより"
+   ],
+   "h": "2a332ebb",
+   "oh": [
+    "2a963417",
+    "a84122d8",
+    "7d5a5b9",
+    "2a332ebb"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0317"
+   ]
+  },
+  {
+   "id": "C30-001-G0289-1",
+   "qid": "C30-001-G0289-1",
+   "type": "mcq",
+   "prompt": "한국어 「에 더해 / 뿐만 아니라」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜をめぐって",
+    "〜に先立って",
+    "〜に加えて",
+    "〜を問わず"
+   ],
+   "h": "53e3d5ea",
+   "oh": [
+    "2a963417",
+    "a84122d8",
+    "53e3d5ea",
+    "7d5a5b9"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0289"
+   ]
+  },
+  {
+   "id": "C30-001-G0290-1",
+   "qid": "C30-001-G0290-1",
+   "type": "mcq",
+   "prompt": "한국어 「을/를 통해 / 내내」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜に先立って",
+    "〜をめぐって",
+    "〜を問わず",
+    "〜を通じて / 〜を通して"
+   ],
+   "h": "ca13bd1b",
+   "oh": [
+    "a84122d8",
+    "2a963417",
+    "7d5a5b9",
+    "ca13bd1b"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0290"
+   ]
+  },
+  {
+   "id": "C30-001-G0015-2",
+   "qid": "C30-001-G0015-2",
+   "type": "mcq",
+   "prompt": "请选择「い形容词（～い です）」所用句型的主要含义。",
+   "options": [
+    "…（い形容词谓语）",
+    "不…／曾…／又…（い形变形）",
+    "不…／曾…／而…（な形变形）",
+    "…（な形容词谓语）"
+   ],
+   "h": "17a64492",
+   "oh": [
+    "17a64492",
+    "b7413419",
+    "1fa7560b",
+    "aaf59d58"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0015"
+   ]
+  },
+  {
+   "id": "C30-001-G0291",
+   "qid": "C30-001-G0291",
+   "type": "mcq",
+   "prompt": "工事で閉鎖中の二階（　）、どの階も通常どおり利用できます。",
+   "options": [
+    "を通じて",
+    "をはじめ",
+    "に限り",
+    "を除いて"
+   ],
+   "h": "c96bf3d9",
+   "oh": [
+    "1063c7db",
+    "b46d2439",
+    "d821b50c",
+    "c96bf3d9"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0291"
+   ]
+  },
+  {
+   "id": "C30-001-G0005-2",
+   "qid": "C30-001-G0005-2",
+   "type": "mcq",
+   "prompt": "请选择「これ / それ / あれ / どれ は N です」所用句型的主要含义。",
+   "options": [
+    "这/那/那是…",
+    "…的…",
+    "也…；（否定）也不…",
+    "…是主题；至于…"
+   ],
+   "h": "6fe352c9",
+   "oh": [
+    "6fe352c9",
+    "3fcba563",
+    "9c6b2df0",
+    "fd43ec1f"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0005"
+   ]
+  },
+  {
+   "id": "C30-001-G0006-2",
+   "qid": "C30-001-G0006-2",
+   "type": "mcq",
+   "prompt": "请选择「N の N」所用句型的主要含义。",
+   "options": [
+    "和…一起",
+    "…是宾语；经过的场所",
+    "…的…；所属/修饰",
+    "在／于／向…"
+   ],
+   "h": "49c98541",
+   "oh": [
+    "5a007d86",
+    "d2e06564",
+    "49c98541",
+    "fb7936b0"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0006"
+   ]
+  },
+  {
+   "id": "C30-001-G0317-2",
+   "qid": "C30-001-G0317-2",
+   "type": "mcq",
+   "prompt": "请选择「〜はもちろん / 〜はもとより」所用句型的主要含义。",
+   "options": [
+    "不愧是…；正因为…",
+    "…当然，连…也…",
+    "只不过是…",
+    "即使…也…"
+   ],
+   "h": "7797d1c5",
+   "oh": [
+    "6ea5f602",
+    "7797d1c5",
+    "bc9c6a4c",
+    "f4b0654a"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0317"
+   ]
+  },
+  {
+   "id": "C30-001-G0001",
+   "qid": "C30-001-G0001",
+   "type": "mcq",
+   "prompt": "「这是书。」选出礼貌体句末。\nこれは本（　）。",
+   "options": [
+    "ではありません",
+    "です",
+    "でした",
+    "ではありませんでした"
+   ],
+   "h": "5fe0278d",
+   "oh": [
+    "309e8775",
+    "5fe0278d",
+    "bfd54d54",
+    "32006d24"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0001"
+   ]
+  },
+  {
+   "id": "C30-001-G0267",
+   "qid": "C30-001-G0267",
+   "type": "mcq",
+   "prompt": "「今天挺暖和啊。」请选择向眼前同样感受到天气的人寻求认同的句末助词。\n今日は暖かいです（　）。",
+   "options": [
+    "を",
+    "に",
+    "よ",
+    "ね"
+   ],
+   "h": "e8255f78",
+   "oh": [
+    "9724dff5",
+    "ee2568ea",
+    "8d24d037",
+    "e8255f78"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0267"
+   ]
+  },
+  {
+   "id": "C30-001-G0291-2",
+   "qid": "C30-001-G0291-2",
+   "type": "mcq",
+   "prompt": "请选择「〜を除いて」所用句型的主要含义。",
+   "options": [
+    "除…之外",
+    "每…；因…（告示）",
+    "在…（正式场合或领域）",
+    "一…就立即…"
+   ],
+   "h": "56aadf1e",
+   "oh": [
+    "56aadf1e",
+    "6d280010",
+    "d4d5abe1",
+    "72aa5dea"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0291"
+   ]
+  },
+  {
+   "id": "C30-001-G0001-1",
+   "qid": "C30-001-G0001-1",
+   "type": "mcq",
+   "prompt": "한국어 「입니다／이에요·예요」에 해당하는 일본어 문형은?",
+   "options": [
+    "N も",
+    "N は N ではありません / じゃない",
+    "N は N です",
+    "N は N でした"
+   ],
+   "h": "9120c0c8",
+   "oh": [
+    "f731a5a9",
+    "d849b800",
+    "9120c0c8",
+    "4d3f8547"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0001"
+   ]
+  },
+  {
+   "id": "C30-001-G0342-1",
+   "qid": "C30-001-G0342-1",
+   "type": "mcq",
+   "prompt": "한국어 「…을/를 비롯해」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜に先立って",
+    "〜を問わず",
+    "〜をめぐって",
+    "〜をはじめ"
+   ],
+   "h": "f0521e87",
+   "oh": [
+    "a84122d8",
+    "7d5a5b9",
+    "2a963417",
+    "f0521e87"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0342"
+   ]
+  },
+  {
    "id": "C30-001-G0003",
    "qid": "C30-001-G0003",
    "type": "mcq",
@@ -633,6 +2024,356 @@
     "32006d24",
     "5fe0278d",
     "bfd54d54"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0003"
+   ]
+  },
+  {
+   "id": "C30-001-G0005-1",
+   "qid": "C30-001-G0005-1",
+   "type": "mcq",
+   "prompt": "한국어 「이것 / 그것 / 저것 / 어느 것」에 해당하는 일본어 문형은?",
+   "options": [
+    "N は N です",
+    "N は N でした",
+    "N は N ではありません / じゃない",
+    "これ / それ / あれ / どれ は N です"
+   ],
+   "h": "d55ed6e6",
+   "oh": [
+    "9120c0c8",
+    "4d3f8547",
+    "d849b800",
+    "d55ed6e6"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0005"
+   ]
+  },
+  {
+   "id": "C30-001-G0266",
+   "qid": "C30-001-G0266",
+   "type": "mcq",
+   "prompt": "「这是车站吗？」请选择放在礼貌体后表示疑问的助词。\nここは駅です（　）。",
+   "options": [
+    "と",
+    "か",
+    "が",
+    "を"
+   ],
+   "h": "ce25368a",
+   "oh": [
+    "ed256757",
+    "ce25368a",
+    "c9252eab",
+    "9724dff5"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0266"
+   ]
+  },
+  {
+   "id": "C30-001-G0290-2",
+   "qid": "C30-001-G0290-2",
+   "type": "mcq",
+   "prompt": "请选择「〜を通じて / 〜を通して」所用句型的主要含义。",
+   "options": [
+    "历时…；遍及…",
+    "刚…就…",
+    "自…以来",
+    "通过…；贯穿…"
+   ],
+   "h": "89d7985f",
+   "oh": [
+    "98efdbdd",
+    "3fc91356",
+    "f9054c1b",
+    "89d7985f"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "meaning",
+   "knowledge_ids": [
+    "G0290"
+   ]
+  },
+  {
+   "id": "C30-001-G0268",
+   "qid": "C30-001-G0268",
+   "type": "mcq",
+   "prompt": "「告诉你，下一站就是新宿。」请选择向对方提示新信息的句末助词。\n次は新宿です（　）。",
+   "options": [
+    "の",
+    "よ",
+    "を",
+    "に"
+   ],
+   "h": "8d24d037",
+   "oh": [
+    "eb256431",
+    "8d24d037",
+    "9724dff5",
+    "ee2568ea"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0268"
+   ]
+  },
+  {
+   "id": "C30-001-G0267-1",
+   "qid": "C30-001-G0267-1",
+   "type": "mcq",
+   "prompt": "한국어 「-죠? / -네요」에 해당하는 일본어 문형은?",
+   "options": [
+    "N は N ではありません / じゃない",
+    "N は N です",
+    "〜ね",
+    "N は N でした"
+   ],
+   "h": "8c361742",
+   "oh": [
+    "d849b800",
+    "9120c0c8",
+    "8c361742",
+    "4d3f8547"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0267"
+   ]
+  },
+  {
+   "id": "C30-001-G0268-1",
+   "qid": "C30-001-G0268-1",
+   "type": "mcq",
+   "prompt": "한국어 「-요 / -거든요」에 해당하는 일본어 문형은?",
+   "options": [
+    "〜よ",
+    "N は N ではありません / じゃない",
+    "N は N です",
+    "N は N でした"
+   ],
+   "h": "a934b1e9",
+   "oh": [
+    "a934b1e9",
+    "d849b800",
+    "9120c0c8",
+    "4d3f8547"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0268"
+   ]
+  },
+  {
+   "id": "C30-001-G0003-1",
+   "qid": "C30-001-G0003-1",
+   "type": "mcq",
+   "prompt": "한국어 「이었습니다 / 였습니다」에 해당하는 일본어 문형은?",
+   "options": [
+    "N は N でした",
+    "N は N です",
+    "N も",
+    "N は N ではありません / じゃない"
+   ],
+   "h": "4d3f8547",
+   "oh": [
+    "4d3f8547",
+    "9120c0c8",
+    "f731a5a9",
+    "d849b800"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0003"
+   ]
+  },
+  {
+   "id": "C30-001-G0006-1",
+   "qid": "C30-001-G0006-1",
+   "type": "mcq",
+   "prompt": "한국어 「N의 N」에 해당하는 일본어 문형은?",
+   "options": [
+    "N は N でした",
+    "N の N",
+    "N は N です",
+    "N は N ではありません / じゃない"
+   ],
+   "h": "b33c259",
+   "oh": [
+    "4d3f8547",
+    "b33c259",
+    "9120c0c8",
+    "d849b800"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0006"
+   ]
+  },
+  {
+   "id": "C30-001-G0002-1",
+   "qid": "C30-001-G0002-1",
+   "type": "mcq",
+   "prompt": "한국어 「이/가 아닙니다」에 해당하는 일본어 문형은?",
+   "options": [
+    "N も",
+    "N は N でした",
+    "N は N です",
+    "N は N ではありません / じゃない"
+   ],
+   "h": "d849b800",
+   "oh": [
+    "f731a5a9",
+    "4d3f8547",
+    "9120c0c8",
+    "d849b800"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0002"
+   ]
+  },
+  {
+   "id": "C30-001-G0331",
+   "qid": "C30-001-G0331",
+   "type": "mcq",
+   "prompt": "学生だけでなく誰でも使える施設です。学生（　）、社会人にも開放しています。",
+   "options": [
+    "を除いて",
+    "に反して",
+    "に限り",
+    "に限らず"
+   ],
+   "h": "94cba54d",
+   "oh": [
+    "c96bf3d9",
+    "132b5f70",
+    "d821b50c",
+    "94cba54d"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0331"
+   ]
+  },
+  {
+   "id": "C30-001-G0342",
+   "qid": "C30-001-G0342",
+   "type": "mcq",
+   "prompt": "この美術館の目玉は地元の画家の作品です。その作品（　）、近隣の県から集めた絵画も展示されています。",
+   "options": [
+    "を除いて",
+    "に反して",
+    "に限り",
+    "をはじめ"
+   ],
+   "h": "b46d2439",
+   "oh": [
+    "c96bf3d9",
+    "132b5f70",
+    "d821b50c",
+    "b46d2439"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0342"
+   ]
+  },
+  {
+   "id": "C30-001-G0347",
+   "qid": "C30-001-G0347",
+   "type": "mcq",
+   "prompt": "駅に近い（　）、歩くと十五分はかかります。",
+   "options": [
+    "かのように",
+    "に限って",
+    "といっても",
+    "からこそ"
+   ],
+   "h": "70f664be",
+   "oh": [
+    "ef4c1b2f",
+    "ba2d2b23",
+    "70f664be",
+    "dd2adab9"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0347"
+   ]
+  },
+  {
+   "id": "C30-001-G0289",
+   "qid": "C30-001-G0289",
+   "type": "mcq",
+   "prompt": "この店では、現金（　）電子マネーも使えます。",
+   "options": [
+    "に加えて",
+    "に反して",
+    "に先立って",
+    "を除いて"
+   ],
+   "h": "3fb33e6c",
+   "oh": [
+    "3fb33e6c",
+    "132b5f70",
+    "b290202e",
+    "c96bf3d9"
+   ],
+   "day": 1,
+   "group": "grammar",
+   "capability": "usage",
+   "knowledge_ids": [
+    "G0289"
+   ]
+  },
+  {
+   "id": "C30-001-G0003-2",
+   "qid": "C30-001-G0003-2",
+   "type": "mcq",
+   "prompt": "请选择「先週は休みでした。」的中文意思。",
+   "options": [
+    "上周没有休息。",
+    "上周休息。",
+    "下周休息。",
+    "这周休息。"
+   ],
+   "h": "4bd77717",
+   "oh": [
+    "d8e1c5d5",
+    "4bd77717",
+    "c2869444",
+    "a51dcbf6"
    ],
    "day": 1,
    "group": "grammar",

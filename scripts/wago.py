@@ -1,10 +1,102 @@
 """Validate manually edited wago drills and embed the course data."""
 
+from collections import defaultdict
 import json
 import re
 
 
-def build_wago_html(words, catalog, practice_source):
+# Godan stem endings for negative and conjunctive forms. The common
+# non-regular spellings and honorific stems already have editorial forms.
+GODAN = dict(zip("うくぐすつぬぶむる", zip("わかがさたなばまら",
+                                          ("って", "いて", "いで", "して", "って",
+                                           "んで", "んで", "んで", "って"))))
+
+
+def regular_forms(word):
+    word_class = word["verb"]
+    ja = word["kanji"]
+    ko = re.split(r" / |[（(]", word["ko"], maxsplit=1)[0].strip()
+    if not ko.endswith("다"):
+        raise ValueError(f"Expected Korean dictionary form: {word['id']}")
+    stem = ja[:-1]
+    if word_class == "一段动词":
+        neg, conjunctive = stem, stem + "て"
+    elif word_class == "五段动词":
+        negative_ending, te = GODAN[word["kana"][-1]]
+        neg, conjunctive = stem + negative_ending, stem + te
+    else:
+        raise ValueError(f"Missing editorial forms for an irregular verb: {word['id']}")
+    ko_stem = ko[:-1]
+    past = conjunctive[:-1] + ("だ" if conjunctive.endswith("で") else "た")
+    return [
+        [ko_stem + "지 않다", neg + "ない", "普通否定"],
+        [ko_stem + "지 않았다", neg + "なかった", "普通否定过去"],
+        [ko_stem + "고 나서", past + "後で", "用 た形连接后续动作"],
+        [ko_stem + "기 전에", ja + "前に", "辞书形接「前に」"],
+    ]
+
+
+def editorial_rows(source):
+    return [line.split("\t") for line in source.splitlines() if line and not line.startswith("#")]
+
+
+def enrich_cards(words, homophone_source, relation_source, usage_source):
+    readings = defaultdict(list)
+    spellings = defaultdict(list)
+    for word in words:
+        readings[word["kana"]].append(word)
+        spellings[word["kanji"]].append(word)
+        spellings[f"{word['kanji']}（{word['kana']}）"].append(word)
+        if word.get("verb") and not word.get("forms"):
+            word["forms"] = regular_forms(word)
+
+    homophones = dict(editorial_rows(homophone_source))
+    if set(homophones) != {kana for kana, entries in readings.items() if len(entries) > 1}:
+        raise ValueError("Homophone contexts must cover each shared reading")
+    for kana, contexts in homophones.items():
+        entries = readings[kana]
+        for word, context in zip(entries, contexts.split("｜"), strict=True):
+            word["homophone"] = context
+            stem_context = context.split("／", 1)[0]
+            if kana != "ある" and word["kanji"] in stem_context:
+                masked = stem_context.replace(word["kanji"], "（　）")
+                if masked.count("（　）") == 1:
+                    word["homophone_prompt"] = masked
+        for word in entries:
+            word["homophones"] = [
+                [other["kanji"], other["ko"], other["homophone"]]
+                for other in entries if other is not word
+            ]
+
+    for labels, note in editorial_rows(relation_source):
+        entries = []
+        for label in labels.split(","):
+            matches = spellings[label]
+            if len(matches) != 1:
+                raise ValueError(f"Missing or ambiguous related word: {label}")
+            entries.append(matches[0])
+        for word in entries:
+            related = [[other["kanji"], other["kana"], other["ko"]]
+                       for other in entries if other is not word]
+            word.setdefault("related", []).append([related, note])
+
+
+    seen = set()
+    for line in usage_source.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        for entry in line.split("｜"):
+            label, usage = entry.split("＝", 1)
+            if label in seen or len(spellings[label]) != 1 or not usage:
+                raise ValueError(f"Invalid or repeated Wago usage: {label}")
+            seen.add(label)
+            spellings[label][0]["usage"] = usage.split("／", 1)
+    for word in words:
+        if not any(word.get(key) for key in ("forms", "usage", "homophones", "related", "contrasts", "hook")):
+            raise ValueError(f"Wago card has no study material beyond the gloss: {word['id']}")
+
+
+def build_wago_html(words, catalog, practice_source, homophone_source, relation_source, usage_source):
     required = {"id", "kana", "pitch", "kanji", "zh", "ko"}
     optional = {"distractors", "verb", "forms", "contrasts", "hook", "quiz_sentence", "quiz_note", "quiz_choices"}
     if not words or len(words) % 10 or len(words) > 1500:
@@ -61,6 +153,7 @@ def build_wago_html(words, catalog, practice_source):
     readings = sorted({word["kana"] for word in words})
     reading_choices = {kana: closest_readings(kana, readings) for kana in readings}
     practice = read_practice(practice_source, groups, words)
+    enrich_cards(words, homophone_source, relation_source, usage_source)
     return ('<div class="wago" data-wago>'
             '<h1 tabindex="-1">和语高强度速背</h1>'
             '<div data-wago-view role="status">正在打开词组…</div>'

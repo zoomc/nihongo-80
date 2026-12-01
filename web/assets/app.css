@@ -284,15 +284,15 @@ main>h1:focus{outline:none}
 
 /* Shared study layout */
 :root {
-  --bg:#fcf5ef; --surface:#fffaf6; --ink:#3b2822; --muted:#6e5048; --line:#e6d3c8;
-  --accent:#963e31; --accent-ink:#fffaf6; --quiet:#f6e6dd; --ja:#794258; --ko:#76501f;
-  --cover:#f2c5b0; --cover-ink:#452720; --cover-mark:#8b4b3c;
+  --bg:#fff9eb; --surface:#fffdf6; --ink:#422b1e; --muted:#705043; --line:#eddbc0;
+  --accent:#a53c25; --accent-ink:#fffdf6; --quiet:#fff0d5; --ja:#79434e; --ko:#785018;
+  --cover:#ffdda0; --cover-ink:#542e1c; --cover-mark:#9d4b31;
 }
 @media (prefers-color-scheme:dark) {
   :root {
-    --bg:#241916; --surface:#30221e; --ink:#f7e8df; --muted:#d3b4a6; --line:#594035;
-    --accent:#ffb297; --accent-ink:#40241c; --quiet:#493028; --ja:#f0afc5; --ko:#f2c37f;
-    --cover:#553228; --cover-ink:#fff1e8; --cover-mark:#e7a48c;
+    --bg:#2d2019; --surface:#38271f; --ink:#fff0df; --muted:#dfbeaa; --line:#654735;
+    --accent:#ffc48f; --accent-ink:#462718; --quiet:#523626; --ja:#f2b5bf; --ko:#ffce88;
+    --cover:#70472e; --cover-ink:#fff7e7; --cover-mark:#ffd199;
   }
 }
 html{accent-color:var(--accent);scroll-padding-top:18px}
@@ -345,7 +345,19 @@ section.lesson-content{padding:clamp(14px,3vw,30px)}
 .situation-item .small,.lesson-content .grammar-note{font-size:.92rem}
 .practice-entry{width:min(100%,26rem);display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-weight:700;margin-block:1.1rem}
 .practice-entry span{font-variant-numeric:tabular-nums;font-weight:500}
-.daily-learn>.practice-entry{margin-bottom:2.5rem}
+.lesson-practice-links{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:1.1rem 0 2.5rem}
+.lesson-practice-links .practice-entry{margin:0}
+.lesson-practice-links .btn{text-decoration:none}
+.response-audio{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin:.8rem 0}
+.response-audio details{flex:1 1 9rem}
+.response-audio details[open]{flex-basis:100%}
+.response-audio summary{padding:.5rem .25rem}
+.response-audio .speak,.response-practice .fb .speak{padding:.45rem .72rem;min-height:44px;border:1px solid var(--line);border-radius:8px;font-size:.9rem}
+.response-practice .extra-practice{margin-top:0}
+.response-practice .fb .speak{display:block;margin-top:.5rem}
+.response-meaning,.response-note{display:block;color:var(--ink);margin-top:.3rem}
+.response-meaning{color:var(--ko)}
+
 .practice-shell{max-width:730px;margin-inline:auto}
 .practice-shell h1{line-height:1.3;font-size:1.75rem;margin:.4rem 0 1.4rem}
 .practice-shell h1 span{display:block;color:var(--muted);font-size:.96rem;margin-top:.4rem;font-weight:500}

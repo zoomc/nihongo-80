@@ -62,7 +62,7 @@
         option.classList.toggle('wrong', Boolean(choice) && option === choice && !correct);
         option.classList.toggle('correct', Boolean(choice) && option === answer);
       }
-      feedback.querySelector('strong').textContent = correct ? '答对了。' : '正确选项是 ' + answer.textContent + '。';
+      feedback.querySelector('strong').textContent = correct ? '答对了。' : '正确选项为「' + answer.textContent + '」';
       feedback.classList.toggle('ok', correct);
       feedback.classList.toggle('bad', !correct);
       feedback.hidden = !choice;

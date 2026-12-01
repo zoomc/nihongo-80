@@ -723,7 +723,7 @@ function sessionResponse(account: string, code: string, maxAge = 31536000): Resp
   return response;
 }
 
-const LEARNING_ITEM = /^(?:wago:(?:group|direction|(?:done|round):(?:[0-9]|[1-4][0-9])|miss:(?:W[0-9]{3,4}(?::(?:read|same))?|[CLN][0-9]{2}:(?:grammar|related)))|lesson:(?:[1-9]|[12][0-9]|30):(?:q:C30-[0-9]{3}-(?:G[0-9]{4}(?:-[12])?|S[0-9]{2})|retry|ratings)|review:[VGK][0-9]{4}|rating:[VGK][0-9]{4}|replay:[A-Za-z0-9_-]{1,80}|extra:(?:D(?:0[1-9]|[12][0-9]|30)|F0[1-5]|T(?:0[1-9]|1[01])):[1-3])$/;
+const LEARNING_ITEM = /^(?:wago:(?:group|direction|(?:done|round):(?:[0-9]|[1-4][0-9])|miss:(?:W[0-9]{3,4}(?::(?:read|same))?|[CLN][0-9]{2}:(?:grammar|related)))|lesson:(?:[1-9]|[12][0-9]|30):(?:q:C30-[0-9]{3}-(?:G[0-9]{4}(?:-[12])?|S[0-9]{2})|retry|ratings)|review:[VGK][0-9]{4}|rating:[VGK][0-9]{4}|replay:[A-Za-z0-9_-]{1,80}|extra:(?:D(?:0[1-9]|[12][0-9]|30)|F0[1-5]|T(?:0[1-9]|1[01])):[1-4]|extra:R(?:0[1-9]|[12][0-9]|30):[1-2])$/;
 
 function validLearningValue(key: string, value: unknown): boolean {
   if (key === "wago:group") return typeof value === "number" && strictInt(value, 0, 49) !== null;

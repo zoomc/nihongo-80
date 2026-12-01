@@ -874,13 +874,40 @@ def read_page_practice():
     return result
 
 
+def read_live_response():
+    rows = {}
+    source = SEED / "live-response.tsv"
+    for line in source.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        day, fields = line.split("\t")
+        title, incoming, korean, task, answer, wrong1, wrong2, note = fields.split("｜")
+        if not all((title, incoming, korean, task, answer, wrong1, wrong2, note)) or answer in incoming:
+            raise ValueError(f"Incomplete or answer-revealing live response for Day {day}")
+        rows.setdefault(int(day), []).append(
+            (title, task, answer, wrong1, wrong2, note, incoming, korean))
+    if set(rows) != set(range(1, 31)) or any(not 1 <= len(qs) <= 2 for qs in rows.values()):
+        raise ValueError("Every course day requires one or two live response questions")
+    return rows
+
+
 def page_practice_html(key, questions):
     import random
 
     items = []
-    for number, (kind, prompt, answer, wrong1, wrong2, note) in enumerate(questions, 1):
+    for number, (kind, prompt, answer, wrong1, wrong2, note, *audio) in enumerate(questions, 1):
         options = [answer, wrong1, wrong2]
-        if len(set(options)) != 3 or not all((kind, prompt, *options, note)):
+        listening = ""
+        feedback = esc(note)
+        if audio:
+            incoming, korean = audio
+            listening = (
+                f'<div class="response-audio">{speak_button(incoming, "播放对方来话")}'
+                f'<details><summary>查看日语文字稿</summary><p lang="ja">{esc(incoming)}</p></details></div>')
+            feedback = (f'<span class="response-meaning" lang="ko">{esc(korean)}</span>'
+                        f'<span class="response-note">{esc(note)}</span>'
+                        + speak_button(answer, "听回应示例"))
+        if len(set(options)) != 3 or not all((kind, prompt, *options, note)) or answer in prompt:
             raise ValueError(f"Invalid practice question: {key}-{number}")
         random.Random(f"{key}-{number}").shuffle(options)
         buttons = "".join(
@@ -888,9 +915,9 @@ def page_practice_html(key, questions):
             f'lang="ja">{esc(choice)}</button>' for choice in options)
         items.append(
             f'<div class="extra-question" hidden data-extra-question="{key}:{number}"><p tabindex="-1" id="extra-{key}-{number}">'
-            f'<strong>{esc(kind)}</strong> · {esc(prompt)}</p>'
+            f'<strong>{esc(kind)}</strong> · {esc(prompt)}</p>{listening}'
             f'<div class="extra-options" role="group" aria-labelledby="extra-{key}-{number}">{buttons}</div>'
-            f'<p class="fb" data-extra-feedback role="status" hidden><strong></strong>{esc(note)}</p></div>')
+            f'<div class="fb" data-extra-feedback role="status" hidden><strong></strong>{feedback}</div></div>')
     return ('<div class="extra-practice">'
             '<p class="practice-position" data-extra-position aria-live="polite"></p>'
             + "".join(items) +
@@ -1007,10 +1034,12 @@ def day_learning(day, content, count):
         f'<h1 tabindex="-1" class="lesson"><b>Day {n:02d}</b> {title}</h1>'
         f'<section class="card lesson-content" id="grammar"><h2>{day["blocks"][0]["type"]}'
         f'<span class="count">{15 if n > 10 else len(day["new_grammar_ids"])} {target}</span></h2>{content}</section>'
-        + practice_link(f"/practice-{n:03d}.html", count), "learn")
+        + '<nav class="lesson-practice-links" aria-label="本课练习">'
+        + practice_link(f"/practice-{n:03d}.html", count)
+        + f'<a class="btn" href="/practice-{n:03d}.html#live-response">练现场听答</a></nav>', "learn")
 
 
-def day_practice(day, questions_html, page_meta, supplementary_html):
+def day_practice(day, questions_html, page_meta, supplementary_html, live_html):
     n = day["day"]
     return day_page(day, '<div class="practice-shell">'
         + practice_heading(day["theme"], f"/day-{n:03d}.html", f"Day {n:02d} · 练习")
@@ -1026,6 +1055,9 @@ def day_practice(day, questions_html, page_meta, supplementary_html):
           '<button class="btn" id="showAllQuestions" type="button" hidden>返回全部练习</button></div>'
           '<div class="foot"><button class="btn primary" id="finish" type="button">完成</button>'
           '<span class="status" id="finishStatus" role="status" aria-live="polite"></span></div></div></section>'
+          '<section class="card response-practice" id="live-response" tabindex="-1">'
+          '<h2>现场听答</h2><p class="small">听对方说完，先自己说一句，再选择回应。可用文字稿辅助。</p>'
+          + live_html + '</section>'
           '<details class="oral-practice"><summary>读法与用法补充题</summary>' + supplementary_html + '</details></div>',
         "practice", page_meta)
 
@@ -1047,8 +1079,8 @@ def study_page(title, body, day=0, unit=None):
 
 
 APP_HEAD = (
-    '<meta name="theme-color" content="#fcf5ef" media="(prefers-color-scheme: light)">'
-    '<meta name="theme-color" content="#241916" media="(prefers-color-scheme: dark)">'
+    '<meta name="theme-color" content="#fff9eb" media="(prefers-color-scheme: light)">'
+    '<meta name="theme-color" content="#2d2019" media="(prefers-color-scheme: dark)">'
     '<meta name="nh80-version" content="__APP_RELEASE__">'
     '<link rel="manifest" href="/app.webmanifest"><link rel="icon" href="/assets/icon-192.png">'
     '<link rel="apple-touch-icon" href="/assets/icon-180.png">'
@@ -1118,6 +1150,7 @@ def main(daily_by_day=None):
 
     scenes = situations()
     page_practice = read_page_practice()
+    live_response = read_live_response()
     cur = json.loads((ROOT / "curriculum/curriculum.json").read_text(encoding="utf-8"))
     vocab = {x["id"]: x for x in read("vocabulary.jsonl")}
     grammar = {x["id"]: x for x in read("grammar.jsonl")}
@@ -1161,7 +1194,7 @@ def main(daily_by_day=None):
     manifest = {
         "id": "/", "name": "Nihongo 30", "short_name": "Nihongo",
         "lang": "zh-CN", "start_url": "/", "scope": "/", "display": "standalone",
-        "background_color": "#fcf5ef", "theme_color": "#fcf5ef",
+        "background_color": "#fff9eb", "theme_color": "#fff9eb",
         "icons": [{"src": "/assets/icon-%d.png" % size, "sizes": "%dx%d" % (size, size),
                    "type": "image/png"} for size in (192, 512)],
     }
@@ -1224,7 +1257,8 @@ def main(daily_by_day=None):
         practice_key = f"D{n:02}"
         page = day_learning(d, content, page_meta["total"])
         practice_page = day_practice(d, build_questions_html(lesson_questions, explanations=explanations),
-                                     page_meta, page_practice_html(practice_key, page_practice[practice_key]))
+                                     page_meta, page_practice_html(practice_key, page_practice[practice_key]),
+                                     page_practice_html(f"R{n:02}", live_response[n]))
         (OUT / f"day-{n:03d}.html").write_text(page, encoding="utf-8")
         (OUT / f"practice-{n:03d}.html").write_text(practice_page, encoding="utf-8")
         lesson_revision.update((page + practice_page).encode())
@@ -1245,7 +1279,7 @@ def main(daily_by_day=None):
         '<a href="resources.html">打开官方听力、阅读与样题</a></html>', encoding="utf-8")
     (OUT / "manifest.webmanifest").write_text(json.dumps({
         "name": "Nihongo 30", "short_name": "Nihongo", "start_url": "/", "display": "standalone",
-        "background_color": "#fcf5ef", "theme_color": "#fcf5ef",
+        "background_color": "#fff9eb", "theme_color": "#fff9eb",
         "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}]},
         ensure_ascii=False), encoding="utf-8")
 
@@ -1275,7 +1309,7 @@ def main(daily_by_day=None):
               '<a href="review.html">语法复习与错题</a></nav></section>')
     links += ('<section class="card"><h2>学习资源</h2><nav class="home-resources" aria-label="学习资源">'
               '<a href="resources.html">官方学习资源</a><a href="n2.html">JLPT 样题</a><a href="listening.html">真人听力</a>'
-              '<a href="library.html">听读资料</a></nav></section>')
+              '<a href="library.html">听读资料</a><a href="resources.html#japan-life">生活与就业指南</a></nav></section>')
     home = ('<header class="course-cover"><div><h1 tabindex="-1">日语三十课</h1>'
             '<p>从韩语出发，练到日本生活、社交与软件现场。</p>'
             + start_link + '</div><span class="course-cover-mark" lang="ja" aria-hidden="true">日<br>本<br>語</span></header>'
@@ -1315,6 +1349,11 @@ def main(daily_by_day=None):
                         for x in rejected) + '</ul></details>')
     (OUT / "listening.html").write_text(app_page("真人听力", lhtml), encoding="utf-8")
 
+    japan_life = ('<section class="card" id="japan-life" tabindex="-1"><h2>赴日生活与工作</h2>'
+                  '<p>练办事时的问答，请用实际城市、日期和材料替换题目里的信息。'
+                  '手续和工作条件以受理机关、雇主或管理方的最新答复为准。</p>'
+                  '<div class="home-resources"><a href="https://www.irodori.jpf.go.jp/en/about.html">国际交流基金《いろどり》</a>'
+                  '<a href="https://www.moj.go.jp/isa/support/portal/daily.html">出入国在留管理厅生活与就业指南（日、韩、中）</a></div></section>')
     rhtml = ('<h1>N3 学习资源</h1>' + honesty +
              '<p><a href="review.html">错题与个人复习集</a> · '
              '<a href="listening.html">真人听力与可播放的开放音频</a> · '
@@ -1330,6 +1369,7 @@ def main(daily_by_day=None):
                '韩语词典字段来自韩国国立国语院 한국어기초사전（CC BY-SA 2.0 KR）；'
                '汉字韩语字音补充来自 KANJIDIC2（CC BY-SA 4.0）与 Unicode Unihan。'
                '原创文本合成音频：Kokoro-82M（Apache-2.0）+ UniDic 3.1.0。</p>')
+    rhtml += japan_life
     (OUT / "resources.html").write_text(app_page("官方学习资源", rhtml), encoding="utf-8")
 
     library = '<h1>原创听读资料</h1><p class="small">按级别选一篇。先理解大意，再看译文。</p>'

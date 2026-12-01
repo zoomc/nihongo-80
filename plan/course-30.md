@@ -13,3 +13,11 @@ Day 011–020 练问路、购物、用餐、住房、就医、办事、寒暄和
 - 对照进行与结果状态，核对动词决定的语义差异。 [韩国国立国语院韩国语基础词典](https://krdict.korean.go.kr/jpn/dicSearch/SearchView?ParaWordNo=62595) · [韩日进行与结果状态对照研究](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002983687)
 - 用交互任务验证迁移，参考日本文化厅对听力与口头互动的区分。 [日本语教育参照框架](https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/nihongo_sansyo_hoi/wg_02/pdf/93733601_05.pdf)
 - 软件现场按需求、设计、开发、测试和运行组织，参考 IPA 软件工程角色范围。 [IPA 数字技能标准](https://www.ipa.go.jp/jinzai/skill-standard/dss/download.html)
+
+## 现场听答与出发前自测
+
+30 天练习页都设「现场听答」，共 45 个来话。先听日语，试说一句回应，再做三选一。设备可以朗读来话与回应，文字稿可打开，韩语大意和辨析在答后显示。重点覆盖听错地点或时间、识别前提与边界、接电话、交涉约定和记录待办。
+
+- 生活主题加练改站台、票种、退货、套餐收费、过敏原、入住公用服务、退房、看病、紧急电话、搬家手续、通知截止与避难广播。
+- 工作主题加练面试、客户现场权限、请假和勤怠、工资单、会议决议、验收边界、兼容性、复现、回退判断、故障对外更新、报价范围与交接路径。
+- 按真实任务自测时，替换日期、地址或联系人，在不看选项的情况下复述「对方要求、下一步、由谁做」。涉及期限、费用或安全时，再练一句确认。网站单选记录用于回顾，口头回应自行比较范例。 [国際交流基金《いろどり》](https://www.irodori.jpf.go.jp/en/about.html) · [出入国在留管理厅生活与就业指南](https://www.moj.go.jp/isa/support/portal/daily.html)

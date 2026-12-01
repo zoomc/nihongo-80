@@ -59,9 +59,9 @@ function usageBox(word) {
 
 function listRow(word, direction, shared) {
   const id = `wago-${escapeHTML(word.id)}`;
-  const drop = word.pitch === '⓪'
+  const drop = word.pitch.split('・').map(mark => mark === '⓪'
     ? '平板型，无音调核'
-    : `第 ${'⓪①②③④⑤⑥⑦⑧⑨⑩'.indexOf(word.pitch)} 拍后降调`;
+    : `第 ${'⓪①②③④⑤⑥⑦⑧⑨⑩'.indexOf(mark)} 拍后降调`).join('；');
   const pitch = word.pitch ? `<span class="wago-pitch" title="${drop}">${word.pitch}</span>` : '';
   const meaning = `<span lang="ko">${escapeHTML(word.ko)}</span><span class="wago-translation">${escapeHTML(word.zh)}</span>`;
   const cue = shared ? `<span lang="ko">${escapeHTML(word.ko)}</span>${pitch}`
@@ -173,7 +173,7 @@ export function mountWago(root, signal) {
         <button type="button" class="btn" data-wago-action="group" data-group="${group - 1}" ${group === 0 ? 'disabled' : ''}>上一组</button>
         <button type="button" class="btn" data-wago-action="group" data-group="${group + 1}" ${group === groups.length - 1 ? 'disabled' : ''}>下一组</button>
       </nav>
-      <p class="wago-meta">数字标出东京式音调在哪一拍后下降，⓪ 为平板型。
+      <p class="wago-meta">数字标出东京式音调在哪一拍后下降，⓪ 为平板型，并列数字表示读法有不同音调。
         <a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/">查音调与录音</a></p>`;
     if (focus) focusHeading();
   }

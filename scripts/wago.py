@@ -127,7 +127,7 @@ def build_wago_html(words, catalog, practice_source, homophone_source, relation_
                 or any(not isinstance(word[key], str) or not word[key].strip()
                        for key in required - {"pitch"})
                 or not re.fullmatch(r"[ぁ-ゖー]+", word["kana"])
-                or not re.fullmatch(r"[⓪①②③④⑤⑥⑦⑧⑨⑩]?", word["pitch"])
+                or not re.fullmatch(r"(?:[⓪①②③④⑤⑥⑦⑧⑨⑩](?:・[⓪①②③④⑤⑥⑦⑧⑨⑩]){0,3})?", word["pitch"])
                 or len(word.get("hook", "")) > 30
                 or (sentence is not None and (sentence.count("（　）") != 1
                     or any(spelling in sentence for spelling in [word["kanji"], *(by_id[k]["kanji"] for k in distractors)])))

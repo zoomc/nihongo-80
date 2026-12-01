@@ -26,7 +26,7 @@
 - 主条目用词而非例句。用自然韩语做提示，中文给核心义。动词注明五段、一段或不规则，提供常用变形表；中文说明这一格的语体或功能。尊敬语与礼貌体分开说明。
 - 只有能帮助回忆或辨别时才加构词钩子或易混词。同音、近义、自动／他动都要说清差别，避免猜测词源。
 - 每个词至少练读法与辨义或语境各一次。每个学习组另有六道活用和关联词题，存在可清楚区分的同音词则再加语境选词。常见搭配、同音场景和关联词编入 `wago-usage.tsv`、`wago-homophones.tsv` 和 `wago-related.tsv`。答错显示释义、搭配或解析。
-- 音调可核实时才填。活用以《いろどり》的分类为准，尤其检查「行く／来る」和「切る／着る」这类例外与分化。多义词的韩语变形优先统一在一项常用义上。
+- 音调可核实时才填。原为空的项目以 UniDic 2.1.2 的辞书形、读音与词类核对，有多个参考读法时并列标示。活用以《いろどり》的分类为准，尤其检查「行く／来る」和「切る／着る」这类例外与分化。多义词的韩语变形优先统一在一项常用义上。
 
 ## 来源
 
@@ -34,6 +34,7 @@
 - [日本語教育語彙表 Ver.1.1](https://jhlee.sakura.ne.jp/JEV/)
 - [国立国语研究所《分類語彙表》](https://clrd.ninjal.ac.jp/goihyo.html)
 - [EDRDG JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project)
+- [国立国语研究所 UniDic](https://clrd.ninjal.ac.jp/unidic/)
 - [东京大学 OJAD](https://www.gavo.t.u-tokyo.ac.jp/ojad/pages/usage_search)
 - [日本国际交流基金《いろどり》入门词汇表和音调](https://www.irodori.jpf.go.jp/assets/data/wordlist_X.pdf)
 - [日本国际交流基金《いろどり》初级语法工作表](https://www2.jpfbj.cn/irodori/resources/pdf/lxc_cj1.pdf)

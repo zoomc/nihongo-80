@@ -20,7 +20,7 @@ main>h1:focus{outline:none}
 .flash-controls{display:flex;gap:10px;margin-top:14px}
 .flash-controls .btn,.flash-flip{flex:1;min-height:48px}
 .flash-flip{width:100%;margin-top:14px}
-@media(prefers-color-scheme:dark){.app-nav~.wrap .btn.primary{color:#171614}}
+
 .account-panel{max-width:792px;margin:4px auto 0;padding:0 14px;font-size:14px}
 .account-panel summary{width:max-content;min-height:38px;cursor:pointer;color:var(--accent)}
 .account-panel form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
@@ -51,7 +51,7 @@ main>h1:focus{outline:none}
 .form-check summary{cursor:pointer;min-height:28px}
 .form-check p{margin:.4rem 0 0}
 
-.wago{--wago-ja:#244c57;--wago-note:#456657;max-width:660px;margin:0 auto}
+.wago{max-width:660px;margin:0 auto}
 .wago h1{font-size:clamp(27px,6vw,36px);line-height:1.22;margin:6px 0 16px;text-wrap:balance}
 .wago h2{margin:0;line-height:1.3}
 .wago button{min-height:44px}
@@ -113,7 +113,7 @@ main>h1:focus{outline:none}
 .wago-actions .primary{flex:1 1 230px;font-weight:700}
 .wago-pager{margin-top:14px}
 .wago-quiz-progress{width:100%;height:6px;accent-color:var(--accent);display:block}
-@media(prefers-color-scheme:dark){.wago{--wago-ja:#a4ccd4;--wago-note:#abc5ad}}
+
 .extra-practice{margin-top:24px;border-top:1px solid var(--line)}
 .extra-practice-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .extra-question{margin:14px 0 18px}
@@ -136,15 +136,15 @@ main>h1:focus{outline:none}
 
 /* Shared study layout */
 :root {
-  --bg:#f3f2e9; --surface:#fffefa; --ink:#182d2a; --muted:#4c605c; --line:#d5ddd2;
-  --accent:#205847; --quiet:#e5eee5; --ja:#254c69; --ko:#705018; --note-bg:#f0ebe0;
-  --cover:#163d35; --cover-ink:#fff9e7; --cover-mark:#94b9a4;
+  --bg:#fcf5ef; --surface:#fffaf6; --ink:#3b2822; --muted:#6e5048; --line:#e6d3c8;
+  --accent:#963e31; --accent-ink:#fffaf6; --quiet:#f6e6dd; --ja:#794258; --ko:#76501f;
+  --cover:#f2c5b0; --cover-ink:#452720; --cover-mark:#8b4b3c;
 }
 @media (prefers-color-scheme:dark) {
   :root {
-    --bg:#141b19; --surface:#1e2925; --ink:#e9f0e8; --muted:#b4c5bd; --line:#384a42;
-    --accent:#a5d8ba; --quiet:#283e34; --ja:#b5d0ef; --ko:#f6cf8b; --note-bg:#34312a;
-    --cover:#264a3e; --cover-ink:#fff9e7; --cover-mark:#9ec6af;
+    --bg:#241916; --surface:#30221e; --ink:#f7e8df; --muted:#d3b4a6; --line:#594035;
+    --accent:#ffb297; --accent-ink:#40241c; --quiet:#493028; --ja:#f0afc5; --ko:#f2c37f;
+    --cover:#553228; --cover-ink:#fff1e8; --cover-mark:#e7a48c;
   }
 }
 html{accent-color:var(--accent);scroll-padding-top:18px}
@@ -167,8 +167,8 @@ h1.lesson b{display:block;margin-bottom:.4rem;color:var(--accent);font-size:1rem
 .course-cover p{color:var(--cover-ink);margin:.85rem 0 1.35rem;max-width:29em}
 .course-cover-mark{font:600 3.1rem/.9 "Hiragino Mincho ProN","Yu Mincho",serif;color:var(--cover-mark);padding:.4rem 0 .4rem 1rem;border-inline-start:1px solid currentColor}
 .course-cover .home-start{margin:0;gap:10px;flex-wrap:wrap}
-.course-cover .home-start .btn.primary,.course-cover .home-start .btn{color:#163d35;background:#fff9e7;border-color:#fff9e7}
-.course-cover .home-start .btn:not(.primary){background:transparent;color:var(--cover-ink)}
+.course-cover .home-start .btn:not(.primary){background:transparent;color:var(--cover-ink);border-color:var(--cover-mark)}
+.course-cover .home-start .btn:not(.primary):hover{background:var(--quiet)}
 .course-cover a:focus-visible{outline-color:var(--cover-ink)}
 .course-directory-title{margin:1.65rem 0 .55rem;font-size:1.3rem}
 .course-tracks{display:grid;gap:12px;margin-bottom:1.4rem}
@@ -227,7 +227,7 @@ section.lesson-content{padding:clamp(14px,3vw,30px)}
 .lesson-content .pattern,.lesson-content .conn{color:var(--ja)}
 .study-deck,.study-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
 .study-choice,.study-bar button,.study-filters button,.study-rates button{min-height:44px;border-color:var(--line);color:var(--ink);background:var(--surface)}
-.study-filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.study-filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .study-muted{color:var(--muted)}
 .recall-prompt,.study-deck p{white-space:pre-line}
 .wago-related-set{padding:.35rem .65rem;background:var(--quiet);border-radius:8px;margin:.4rem 0}

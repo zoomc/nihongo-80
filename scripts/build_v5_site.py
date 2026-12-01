@@ -41,9 +41,9 @@ def esc(s):
 CSS = r"""
 [hidden]{display:none!important}
 :root{--bg:#fbfaf7;--surface:#fff;--ink:#1d1c1a;--muted:#6b6862;--line:#e4e0d8;
---accent:#b4472e;--ok:#2e7d4f;--bad:#b3261e;--radius:14px;--max:760px}
+--accent:#963e31;--accent-ink:#fffaf6;--ok:#2e7d4f;--bad:#b3261e;--radius:14px;--max:760px}
 @media (prefers-color-scheme:dark){:root{--bg:#171614;--surface:#201f1c;--ink:#efede7;
---muted:#a39e94;--line:#35322c;--accent:#e0704f;--ok:#6fbf8f;--bad:#f08a80}}
+--muted:#a39e94;--line:#35322c;--accent:#ffb297;--accent-ink:#40241c;--ok:#6fbf8f;--bad:#f08a80}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -58,7 +58,7 @@ h2{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
 h2 .count{font-size:12px;color:var(--muted);font-weight:400}
 .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;
 padding:9px 14px;font-size:15px;cursor:pointer}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .small{font-size:12px;color:var(--muted)}
 .review-link{display:inline-block;margin-bottom:8px;color:var(--accent)}
@@ -106,7 +106,7 @@ ruby rt{font-size:.55em;color:var(--muted);font-weight:400}
 .rates{display:flex;gap:6px;margin-top:6px}
 .rates button{font:inherit;font-size:11px;padding:3px 9px;border:1px solid var(--line);
 border-radius:999px;background:var(--surface);color:var(--muted);cursor:pointer}
-.rates button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.rates button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .pattern{font-size:21px;font-weight:700;overflow-wrap:anywhere}
 .grammar-transfer{margin:0 0 5px;font-size:1.13rem;line-height:1.5;overflow-wrap:anywhere}
 .grammar-example .ex-ja{font-weight:600}
@@ -1047,8 +1047,8 @@ def study_page(title, body, day=0, unit=None):
 
 
 APP_HEAD = (
-    '<meta name="theme-color" content="#f3f2e9" media="(prefers-color-scheme: light)">'
-    '<meta name="theme-color" content="#141b19" media="(prefers-color-scheme: dark)">'
+    '<meta name="theme-color" content="#fcf5ef" media="(prefers-color-scheme: light)">'
+    '<meta name="theme-color" content="#241916" media="(prefers-color-scheme: dark)">'
     '<meta name="nh80-version" content="__APP_RELEASE__">'
     '<link rel="manifest" href="/app.webmanifest"><link rel="icon" href="/assets/icon-192.png">'
     '<link rel="apple-touch-icon" href="/assets/icon-180.png">'
@@ -1161,7 +1161,7 @@ def main(daily_by_day=None):
     manifest = {
         "id": "/", "name": "Nihongo 30", "short_name": "Nihongo",
         "lang": "zh-CN", "start_url": "/", "scope": "/", "display": "standalone",
-        "background_color": "#f3f2e9", "theme_color": "#f3f2e9",
+        "background_color": "#fcf5ef", "theme_color": "#fcf5ef",
         "icons": [{"src": "/assets/icon-%d.png" % size, "sizes": "%dx%d" % (size, size),
                    "type": "image/png"} for size in (192, 512)],
     }
@@ -1245,7 +1245,7 @@ def main(daily_by_day=None):
         '<a href="resources.html">打开官方听力、阅读与样题</a></html>', encoding="utf-8")
     (OUT / "manifest.webmanifest").write_text(json.dumps({
         "name": "Nihongo 30", "short_name": "Nihongo", "start_url": "/", "display": "standalone",
-        "background_color": "#fbfaf7", "theme_color": "#b4472e",
+        "background_color": "#fcf5ef", "theme_color": "#fcf5ef",
         "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}]},
         ensure_ascii=False), encoding="utf-8")
 

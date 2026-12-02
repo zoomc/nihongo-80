@@ -148,6 +148,6 @@
     get: key => stored(key)?.value,
     put: (key, value) => putMany([[key, value]]),
     entries: namespace => entries(namespace).map(([key, record]) => [key.slice(namespace.length), record.value]),
-    lesson, exchange,
+    lesson, exchange, putMany,
   };
 })();

@@ -723,10 +723,11 @@ function sessionResponse(account: string, code: string, maxAge = 31536000): Resp
   return response;
 }
 
-const LEARNING_ITEM = /^(?:wago:(?:group|direction|(?:done|round):(?:[0-9]|[1-4][0-9]|5[01])|miss:(?:W[0-9]{3,4}(?::(?:read|same))?|[CLNS][0-9]{2}:(?:grammar|related)))|lesson:(?:[1-9]|[12][0-9]|30):(?:q:C30-[0-9]{3}-(?:G[0-9]{4}(?:-[12])?|S[0-9]{2})|retry|ratings)|review:[VGK][0-9]{4}|rating:[VGK][0-9]{4}|replay:[A-Za-z0-9_-]{1,80}|extra:(?:D(?:0[1-9]|[12][0-9]|30)|F0[1-5]|T(?:0[1-9]|1[01])):[1-4]|extra:R(?:0[1-9]|[12][0-9]|30):[1-2])$/;
+const LEARNING_ITEM = /^(?:wago:(?:group|direction|(?:done|round):(?:[0-9]|[1-4][0-9]|5[01])|miss:(?:W[0-9]{3,4}(?::(?:read|same|cue))?|[CLNS][0-9]{2}:(?:grammar|related)))|lesson:(?:[1-9]|[12][0-9]|30):(?:q:C30-[0-9]{3}-(?:G[0-9]{4}(?:-[12])?|S[0-9]{2})|retry|ratings)|review:[VGK][0-9]{4}|rating:[VGK][0-9]{4}|replay:[A-Za-z0-9_-]{1,80}|extra:(?:D(?:0[1-9]|[12][0-9]|30)|F0[1-5]|T(?:0[1-9]|1[01])):[1-4]|drill:(?:day:[0-9]{1,5}|card:W[0-9]{3,4})|scene:(?:1[1-9]|2[0-9]|30):(?:[1-9]|1[0-5])|terms:kana|extra:F0[1-5]:(?:[5-9]|10)|extra:R(?:0[1-9]|[12][0-9]|30):[1-2])$/;
 
 function validLearningValue(key: string, value: unknown): boolean {
   if (key === "wago:group") return typeof value === "number" && strictInt(value, 0, 51) !== null;
+  if (key === "terms:kana" || key.startsWith("scene:")) return typeof value === "boolean";
   if (key === "wago:direction") return value === "meaning" || value === "kana";
   if (key.startsWith("wago:miss:")) return typeof value === "boolean";
   if (key.startsWith("wago:done:")) return typeof value === "number" && strictInt(value, 1, 100000) !== null;
@@ -734,6 +735,24 @@ function validLearningValue(key: string, value: unknown): boolean {
   if (value === null) return key.startsWith("wago:round:") || key.endsWith(":retry");
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const fields = value as Record<string, unknown>;
+  if (key.startsWith("drill:day:")) {
+    const { regular, extra, answers } = fields;
+    if (!Array.isArray(regular) || regular.length > 50 || !Array.isArray(extra) || extra.length > 15) return false;
+    const ids = [...regular, ...extra];
+    return ids.length > 0 && ids.every(id => typeof id === "string" && /^W[0-9]{3,4}$/.test(id)) &&
+      new Set(ids).size === ids.length && Array.isArray(answers) && answers.length <= ids.length &&
+      answers.every(grade => grade === 1 || grade === 3 || grade === 4) &&
+      strictInt(fields.carry, 0, 2000) !== null;
+  }
+  if (key.startsWith("drill:card:")) {
+    if (strictInt(fields.day, 0, 100000) === null || strictInt(fields.due, 0, 100000) === null ||
+        typeof fields.missed !== "boolean" || !fields.card || typeof fields.card !== "object") return false;
+    const card = fields.card as Record<string, unknown>;
+    return typeof card.stability === "number" && Number.isFinite(card.stability) && card.stability >= 0 &&
+      typeof card.difficulty === "number" && Number.isFinite(card.difficulty) &&
+      typeof card.due === "string" && Number.isFinite(Date.parse(card.due)) &&
+      typeof card.last_review === "string" && Number.isFinite(Date.parse(card.last_review));
+  }
   if (key.startsWith("wago:round:")) {
     return Array.isArray(fields.ids) && (fields.ids.length === 36 || (fields.ids.length >= 66 && fields.ids.length <= 96)) &&
       fields.ids.every(id => typeof id === "string" && /^[A-Z][A-Za-z0-9:]{2,14}$/.test(id)) &&

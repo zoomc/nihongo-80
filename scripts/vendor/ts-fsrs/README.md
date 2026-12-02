@@ -1,0 +1,1 @@
+Browser scheduler from the MIT-licensed upstream ts-fsrs 5.2.3 npm release (FSRS-6). The ES module is the unmodified package dist/index.mjs. Source and package metadata are at https://registry.npmjs.org/ts-fsrs/5.2.3. See LICENSE.

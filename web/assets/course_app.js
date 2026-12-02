@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const route = /^\/(?:index\.html|(?:day|practice)-(?:00[1-9]|0[12]\d|030)\.html|practice-(?:f0[1-5]|t(?:0[1-9]|1[01]))\.html|(?:resources|listening|library|n2)\.html|review(?:-practice|-mistakes)?\.html|software-terms\.html|word-forms\.html|wago\.html)?$/;
+  const route = /^\/(?:index\.html|(?:day|practice)-(?:00[1-9]|0[12]\d|030)\.html|practice-(?:f0[1-5]|t(?:0[1-9]|1[01]))\.html|(?:resources|listening|library|n2)\.html|review(?:-practice|-mistakes)?\.html|software-terms\.html|word-forms\.html|wago(?:-review)?\.html)?$/;
   const main = () => document.querySelector('main');
   let active;
   let request;
@@ -40,7 +40,14 @@
     const root = main();
     const day = Number(document.body.dataset.day) || 0;
     const path = location.pathname;
-    const current = path.startsWith('/review') ? 'review' : path === '/wago.html' ? 'wago'
+    const anchor = location.hash.slice(1);
+    const revealAnchor = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    };
+    if (anchor) revealAnchor();
+    window.addEventListener('hashchange', revealAnchor, {signal});
+    const current = path.startsWith('/review') ? 'review' : path.startsWith('/wago') ? 'wago'
       : path === '/software-terms.html' || path.startsWith('/practice-t') ? 'terms' : 'course';
     document.querySelectorAll('.app-nav [data-tab]').forEach(link => {
       if (link.dataset.tab === current) link.setAttribute('aria-current', 'page');
@@ -52,6 +59,54 @@
     const companion = root.querySelector('.daily-learn .practice-entry, .daily-practice .back-link a');
     if (companion && navigator.serviceWorker?.controller && navigator.onLine) fetch(companion.href, {signal}).catch(() => {});
     window.mountLesson(root, day, window.__PAGE__ || {}, signal);
+    const kanaToggle = root.querySelector('[data-kana-toggle]');
+    function syncStudyControls() {
+      if (kanaToggle) {
+        const hidden = window.NHLearning.get('terms:kana') === true;
+        kanaToggle.textContent = hidden ? '显示假名' : '隐藏假名';
+        kanaToggle.setAttribute('aria-pressed', String(hidden));
+        for (const kana of root.querySelectorAll('[data-term-kana]')) kana.hidden = hidden;
+      }
+      for (const button of root.querySelectorAll('[data-scene-save]')) {
+        const saved = window.NHLearning.get('scene:' + button.dataset.sceneSave) === true;
+        button.textContent = saved ? '已加入复习' : '加入复习';
+        button.setAttribute('aria-pressed', String(saved));
+      }
+    }
+    const reviewCross = root.querySelector('#reviewCross');
+    const reviewSource = reviewCross ? JSON.parse(root.querySelector('#reviewSourceData').textContent) : null;
+    function renderCrossReview() {
+      if (!reviewCross) return;
+      const store = window.NHLearning;
+      const wrongWords = new Set(store.entries('drill:card:').filter(([, card]) => card?.missed).map(([id]) => id));
+      const hash = text => {
+        let h = 2166136261;
+        for (const c of text.normalize('NFKC').replace(/\s+/g, '')) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
+        return h.toString(16);
+      };
+      const extras = store.entries('extra:').flatMap(([key, choice]) => {
+        const row = reviewSource.extras[key];
+        return row && typeof choice === 'string' && hash(choice) !== row[2] ? [row] : [];
+      });
+      const sentences = store.entries('scene:').flatMap(([key, saved]) => saved && reviewSource.sentences[key] ? [reviewSource.sentences[key]] : []);
+      const link = (url, text) => Object.assign(document.createElement('a'), {href: '/' + url, textContent: text});
+      reviewCross.replaceChildren(link('wago-review.html', `和语每日复习 · ${wrongWords.size} 个待补考词`),
+        link('wago.html', '和语分组错题重练'));
+      for (const [title, rows] of [['专题错题', extras], ['收藏句子', sentences]]) {
+        const group = document.createElement('details');
+        const heading = Object.assign(document.createElement('summary'), {textContent: `${title}（${rows.length}）`});
+        const list = document.createElement('ul');
+        for (const [url, text] of rows) {
+          const item = document.createElement('li');
+          item.append(link(url, text));
+          list.append(item);
+        }
+        group.append(heading, list);
+        reviewCross.append(group);
+      }
+    }
+    syncStudyControls();
+    renderCrossReview();
     function showExtraAnswer(question, choice) {
       const feedback = question.querySelector('[data-extra-feedback]');
       const answer = question.querySelector('[data-extra-answer="true"]');
@@ -66,6 +121,7 @@
       feedback.classList.toggle('ok', correct);
       feedback.classList.toggle('bad', !correct);
       feedback.hidden = !choice;
+      question.querySelector('[data-extra-redo]').hidden = !choice || correct;
     }
     function restoreExtra() {
       for (const question of root.querySelectorAll('[data-extra-question]')) {
@@ -99,16 +155,51 @@
         showExtraStep(section, first < 0 ? questions.length : first);
       }
     }
+    function revealExtraAnchor() {
+      const target = document.getElementById(location.hash.slice(1))?.closest('[data-extra-question]');
+      if (!target) return;
+      const section = target.closest('.extra-practice');
+      const panel = section.closest('details');
+      if (panel) panel.open = true;
+      showExtraStep(section, [...section.querySelectorAll('[data-extra-question]')].indexOf(target));
+      target.scrollIntoView();
+    }
     restoreExtra();
     restoreExtraSteps();
+    revealExtraAnchor();
+    window.addEventListener('hashchange', revealExtraAnchor, {signal});
     window.addEventListener('nh80-learning-change', event => {
       if (event.detail.type !== 'remote') return;
+      syncStudyControls();
+      renderCrossReview();
       if (event.detail.keys.some(key => key.startsWith('extra:'))) {
         restoreExtra();
         restoreExtraSteps();
+        revealExtraAnchor();
       }
     }, {signal});
     root.addEventListener('click', event => {
+      if (event.target.closest('[data-kana-toggle]')) {
+        window.NHLearning.put('terms:kana', window.NHLearning.get('terms:kana') !== true);
+        syncStudyControls();
+        return;
+      }
+      const save = event.target.closest('[data-scene-save]');
+      if (save) {
+        const key = 'scene:' + save.dataset.sceneSave;
+        window.NHLearning.put(key, window.NHLearning.get(key) !== true);
+        syncStudyControls();
+        return;
+      }
+      const redo = event.target.closest('[data-extra-redo]');
+      if (redo) {
+        const question = redo.closest('[data-extra-question]');
+        window.NHLearning.put('extra:' + question.dataset.extraQuestion, null);
+        showExtraAnswer(question, null);
+        const section = question.closest('.extra-practice');
+        showExtraStep(section, Number(section.dataset.position), true);
+        return;
+      }
       const step = event.target.closest('[data-extra-prev], [data-extra-next]');
       if (step) {
         const section = step.closest('.extra-practice');
@@ -135,12 +226,27 @@
       const resetButton = question.closest('.extra-practice')?.querySelector('[data-extra-reset]');
       if (resetButton) resetButton.hidden = false;
       const section = question.closest('.extra-practice');
-      showExtraStep(section, Number(section.dataset.position));
+      const index = Number(section.dataset.position);
+      showExtraStep(section, index);
+      if (section.hasAttribute('data-quick') && choice.dataset.extraAnswer === 'true') {
+        setTimeout(() => {
+          if (!signal.aborted && Number(section.dataset.position) === index &&
+              !question.querySelector('[data-extra-feedback]').hidden) showExtraStep(section, index + 1, true);
+        }, 400);
+      }
     }, {signal});
     const wago = root.querySelector('[data-wago]');
     if (wago) {
       wagoScript ||= import('/assets/wago.js').catch(error => { wagoScript = null; throw error; });
-      wagoScript.then(module => {
+      wagoScript.then(async module => {
+        if (wago.hasAttribute('data-wago-daily')) {
+          const response = await fetch('/wago.html', {signal});
+          if (!response.ok) throw Error('词库无法加载');
+          const source = new DOMParser().parseFromString(await response.text(), 'text/html');
+          const data = source.querySelector('[data-wago-data]');
+          if (!data) throw Error('词库不存在');
+          wago.append(data);
+        }
         if (!signal.aborted) module.mountWago(wago, signal);
       }).catch(() => {
         if (!signal.aborted) wago.querySelector('[data-wago-view]').textContent = '暂时无法加载，请联网后刷新。';
@@ -159,6 +265,7 @@
 
   function position(url, focus) {
     const target = url.hash && document.getElementById(url.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
     if (target) target.scrollIntoView();
     else window.scrollTo(0, 0);
     if (focus) (target || main().querySelector('h1'))?.focus({preventScroll:true});

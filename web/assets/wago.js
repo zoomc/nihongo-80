@@ -1,3 +1,5 @@
+import { dailyQueue, Rating, reviewCard, studyDay } from './wago_review.mjs';
+
 const GROUP_SIZE = 30;
 const TOPIC_SIZE = 10;
 const groupRange = (first, end) => Array.from({length: end - first}, (_, i) => first + i);
@@ -122,6 +124,7 @@ export function mountWago(root, signal) {
   const storage = window.NHLearning;
   const view = root.querySelector('[data-wago-view]');
   const storedGroup = () => groups[storage.get('wago:group')] ? storage.get('wago:group') : STUDY_ORDER[0];
+  const daily = root.hasAttribute('data-wago-daily');
   const savedRound = () => storage.get('wago:round:' + group);
   const done = i => Number(storage.get('wago:done:' + i)) || 0;
   const missed = () => storage.entries('wago:miss:').filter(([id, wrong]) => wrong === true && question(id)).map(([id]) => id);
@@ -131,6 +134,69 @@ export function mountWago(root, signal) {
   let round = null;
   let advanceTimer;
   let answered = false;
+  let currentDay;
+  const ordered = STUDY_ORDER.flatMap(i => groups[i].map(word => ({id: word.id, group: i})));
+  const cardKey = id => 'drill:card:' + id;
+  const dayKey = day => 'drill:day:' + day;
+  const planFor = day => dailyQueue(ordered, new Set(STUDY_ORDER.filter(i => done(i))),
+    new Map(storage.entries('drill:card:')), new Set(missed().map(id => question(id).word.id)), day);
+
+  function renderDaily(focus = false) {
+    round = null;
+    clearTimeout(advanceTimer);
+    const day = studyDay();
+    const saved = storage.get(dayKey(day));
+    const plan = saved || planFor(day);
+    const count = plan.regular.length + plan.extra.length;
+    const answered = saved?.answers.length || 0;
+    view.innerHTML = `<section class="card daily-queue">
+      <div class="wago-toolbar"><h2 tabindex="-1">今日队列</h2>
+        <time>${new Date(day * 86400000).toISOString().slice(0,10)} · 日本时间</time></div>
+      <dl><div><dt>常规练习</dt><dd>${plan.regular.length} / 50</dd></div>
+          <div><dt>到期补考</dt><dd>${plan.extra.length} / 15</dd></div></dl>
+      ${plan.carry ? `<p class="small">另有 ${plan.carry} 个到期错词顺延。</p>` : ''}
+      ${saved ? `<p>已作答 ${answered} / ${count}，答对 ${saved.answers.filter(g => g > 1).length} 题</p>` : ''}
+      ${answered < count ? `<button class="btn primary" type="button" data-wago-action="daily">${answered ? '继续今日练习' : '开始今日练习'}</button>`
+        : `<p>${count ? '今天的练习已完成。' : '今天没有符合间隔要求的词。'}</p>`}
+    </section>`;
+    if (focus) focusHeading();
+  }
+
+  function dailyId(id, day) {
+    const word = byId.get(id);
+    const variants = [id + ':read', id + ':cue', id];
+    if (word.homophone_prompt) variants.push(id + ':same');
+    return variants[(day + Number(id.slice(1))) % variants.length];
+  }
+
+  async function startDaily(button) {
+    // Pull an existing plan before starting on a second bound device.
+    button.disabled = true;
+    if (navigator.onLine) {
+      let timer;
+      try {
+        await Promise.race([window.NHSync.start(), new Promise(resolve => { timer = setTimeout(resolve, 1500); })]);
+      } finally { clearTimeout(timer); }
+    }
+    if (signal.aborted) return;
+    currentDay = studyDay();
+    const stored = storage.get(dayKey(currentDay));
+    const plan = stored || {...planFor(currentDay), answers: []};
+    const ids = [...plan.regular, ...plan.extra];
+    if (!ids.length || plan.answers.length >= ids.length) return renderDaily();
+    if (!stored) storage.put(dayKey(currentDay), plan);
+    const questions = ids.map(id => question(dailyId(id, currentDay)));
+    for (const q of questions) q.options = shuffle(q.options);
+    round = {daily: true, plan, questions, index: plan.answers.length, correct: plan.answers.filter(g => g > 1).length};
+    renderQuestion();
+  }
+
+  function remember(word, grade, day = studyDay()) {
+    const key = cardKey(word.id);
+    const before = storage.get(key);
+    const after = reviewCard(before, day, grade);
+    return before !== after ? [key, after] : null;
+  }
 
   function focusHeading() {
     window.scrollTo(0, 0);
@@ -158,6 +224,7 @@ export function mountWago(root, signal) {
   }
 
   function renderList(focus = false) {
+    if (daily) return renderDaily(focus);
     round = null;
     clearTimeout(advanceTimer);
     const [tier] = TIERS.find(([, indices]) => indices.includes(group));
@@ -174,10 +241,14 @@ export function mountWago(root, signal) {
           <button type="button" class="btn" data-wago-action="direction">${direction === 'meaning' ? '切到假名提示' : '切到韩中提示'}</button>
         </div>
       </div>
+      <div class="wago-actions wago-entries">
+        <a class="btn primary" href="/wago-review.html">每日复习</a>
+        <button type="button" class="btn" data-wago-action="quick">10 题快测</button>
+        ${retryButton()}
+      </div>
       <ul class="wago-list">${listItems(groups[group], direction)}</ul>
       <div class="wago-actions">
         <button type="button" class="btn primary" data-wago-action="start">${pending ? `继续练习 · ${saved.index + 1} / ${saved.ids.length}` : `开始练习 · ${roundIds().length} 题`}</button>
-        ${retryButton()}
       </div>
       <nav class="wago-pager" aria-label="相邻词组">
         <button type="button" class="btn" data-wago-action="group" data-group="${STUDY_ORDER[position - 1] ?? -1}" ${position === 0 ? 'disabled' : ''}>上一组</button>
@@ -210,6 +281,7 @@ export function mountWago(root, signal) {
       return {id, word, kind: 'same', prompt: word.homophone_prompt, note: word.homophone,
         options: textOptions([word.kanji, ...word.homophones.map(([ja]) => ja)])};
     }
+    if (type === 'cue') return {id, word, kind: 'cue', options: textOptions([word.kana, ...readings[word.kana]])};
     if (type === 'read') return {id, word, kind: 'read', options: textOptions([word.kana, ...readings[word.kana]])};
     const index = (Number(word.id.slice(1)) - 1) % TOPIC_SIZE;
     return {
@@ -221,7 +293,7 @@ export function mountWago(root, signal) {
   }
 
   function saveRound(index = round.index) {
-    if (round.retry) return;
+    if (round.retry || round.daily || round.quick) return;
     storage.put('wago:round:' + group, {
       ids: round.questions.map(q => q.id), index, correct: round.correct, wrong: round.wrong,
     });
@@ -235,10 +307,17 @@ export function mountWago(root, signal) {
     return [...wordQuestions, ...groupQuestions];
   }
 
-  function start(retry = false) {
-    const saved = retry ? null : savedRound();
+  function start(retry = false, quick = false) {
+    const saved = retry || quick ? null : savedRound();
     const expected = roundIds();
     let ids = retry ? missed() : shuffle(expected);
+    if (quick) {
+      const authored = shuffle(practice.slice(group * 3, group * 3 + 3).flat()).slice(0, 3);
+      const seen = new Set(authored.map(q => q.word));
+      const words = shuffle(groups[group].filter(word => !seen.has(word.id))).slice(0, 10 - seen.size);
+      ids = shuffle([...new Map(authored.map(q => [q.word, q.id])).values(),
+        ...words.map((word, index) => index % 3 ? word.id + ':cue' : word.id)]);
+    }
     const resume = Array.isArray(saved?.ids) &&
       (saved.ids.length === 36 || (saved.ids.length >= 66 && saved.ids.length <= expected.length)) &&
       new Set(saved.ids).size === saved.ids.length &&
@@ -248,7 +327,7 @@ export function mountWago(root, signal) {
     if (!ids.length) return;
     const questions = ids.map(question);
     for (const q of questions) q.options = shuffle(q.options);
-    round = {questions, retry, index: resume ? saved.index : 0,
+    round = {questions, retry, quick, index: resume ? saved.index : 0,
       correct: resume ? saved.correct : 0, wrong: resume ? saved.wrong : null};
     saveRound();
     renderQuestion();
@@ -260,13 +339,13 @@ export function mountWago(root, signal) {
     const listening = kind === 'listen';
     const instruction = {
       context: '选出最合适的词', listen: '听发音，选中韩释义', meaning: '看假名，选中韩释义',
-      read: '选出这个词的读法', same: '按场景选出同音词', grammar: '选出正确的活用或接续', related: '选出符合语境的表达',
+      read: '选出这个词的读法', cue: '根据韩中释义选日语', same: '按场景选出同音词', grammar: '选出正确的活用或接续', related: '选出符合语境的表达',
     }[kind];
     const prompt = sentence
       ? `<p class="wago-sentence" ${kind === 'context' || kind === 'same' ? 'lang="ja"' : ''}>${escapeHTML(sentence)}</p>`
-      : kind === 'read'
+      : kind === 'read' || kind === 'cue'
         ? `<div class="wago-prompt">
-            ${word.kanji !== word.kana ? `<strong class="wago-kana" lang="ja">${escapeHTML(word.kanji)}</strong>` : ''}
+            ${kind === 'read' && word.kanji !== word.kana ? `<strong class="wago-kana" lang="ja">${escapeHTML(word.kanji)}</strong>` : ''}
             <span lang="ko">${escapeHTML(word.ko)}</span><span class="wago-translation">${escapeHTML(word.zh)}</span>
           </div>`
         : `<div class="wago-prompt">
@@ -276,8 +355,8 @@ export function mountWago(root, signal) {
         </div>`;
 
     view.innerHTML = `<div class="wago-toolbar">
-      <h2 tabindex="-1">${round.retry ? '错题重练' : '本组练习'} · ${round.index + 1} / ${round.questions.length}</h2>
-      <button type="button" class="btn" data-wago-action="back">返回词表</button>
+      <h2 tabindex="-1">${round.daily ? (round.index < round.plan.regular.length ? '常规练习' : '到期补考') : round.quick ? '10 题快测' : round.retry ? '错题重练' : '本组练习'} · ${round.index + 1} / ${round.questions.length}</h2>
+      <button type="button" class="btn" data-wago-action="back">${daily ? '返回今日队列' : '返回词表'}</button>
     </div>
     <progress class="wago-quiz-progress" max="${round.questions.length}" value="${round.index}" aria-label="本轮答题进度"></progress>
     <p class="wago-instruction">${instruction}</p>${prompt}
@@ -286,6 +365,7 @@ export function mountWago(root, signal) {
         data-word="${escapeHTML(option.id)}" data-correct="${option.correct}">${optionLabel(option, kind === 'context')}</button>`).join('')}
     </div>
     <div class="wago-feedback" role="status" aria-live="polite"></div>
+    ${round.daily || round.quick ? '<button type="button" class="btn wago-forgot" data-wago-action="forgot">忘了</button>' : ''}
     <button type="button" class="btn primary wago-next" data-wago-action="next" hidden>下一题</button>`;
     if (round.wrong) {
       const previous = [...view.querySelectorAll('.wago-option')].find(button => button.dataset.word === round.wrong);
@@ -296,6 +376,8 @@ export function mountWago(root, signal) {
 
   function showAnswer(button, correct) {
     answered = true;
+    const forgot = view.querySelector('.wago-forgot');
+    if (forgot) forgot.hidden = true;
     const {word, kind, note} = round.questions[round.index];
     for (const option of view.querySelectorAll('.wago-option')) {
       option.setAttribute('aria-disabled', 'true');
@@ -305,8 +387,8 @@ export function mountWago(root, signal) {
       }
     }
     if (correct) return;
-    button.classList.add('is-wrong');
-    button.insertAdjacentHTML('beforeend', '<span class="wago-answer-state">选错</span>');
+    button?.classList.add('is-wrong');
+    button?.insertAdjacentHTML('beforeend', '<span class="wago-answer-state">选错</span>');
     view.querySelector('.wago-feedback').innerHTML = `
       <strong lang="ja">${escapeHTML(word.kanji)}</strong> <span lang="ja">${escapeHTML(word.kana)}</span>
       ${kind === 'read' ? audioButton(word) : ''}
@@ -318,9 +400,24 @@ export function mountWago(root, signal) {
 
   function submit(button) {
     if (answered) return;
-    const {id} = round.questions[round.index];
-    const correct = button.dataset.correct === 'true';
-    storage.put('wago:miss:' + id, !correct);
+    const {id, word} = round.questions[round.index];
+    const correct = button?.dataset.correct === 'true';
+    const grade = correct ? Rating.Good : Rating.Again;
+    const changes = [];
+    if (round.daily) {
+      if (studyDay() !== currentDay) return renderDaily(true);
+      const latest = storage.get(dayKey(currentDay));
+      if (latest?.answers.length !== round.index || latest.regular.join() !== round.plan.regular.join() ||
+          latest.extra.join() !== round.plan.extra.join()) {
+        return renderDaily(true);
+      }
+      changes.push([dayKey(currentDay), {...latest, answers: [...latest.answers, grade]}]);
+    } else changes.push(['wago:miss:' + id, !correct]);
+    if (round.daily || round.quick || !correct) {
+      const update = remember(word, grade, round.daily ? currentDay : studyDay());
+      if (update) changes.push(update);
+    }
+    storage.putMany(changes);
     showAnswer(button, correct);
     if (correct) {
       round.correct++;
@@ -328,13 +425,13 @@ export function mountWago(root, signal) {
       else finishPractice();
       advanceTimer = setTimeout(next, 400);
     } else {
-      round.wrong = button.dataset.word;
+      round.wrong = button?.dataset.word;
       saveRound();
     }
   }
 
   function finishPractice() {
-    if (round.retry || round.finished) return;
+    if (round.retry || round.daily || round.quick || round.finished) return;
     round.finished = true;
     storage.put('wago:done:' + group, done(group) + 1);
     storage.put('wago:round:' + group, null);
@@ -348,12 +445,13 @@ export function mountWago(root, signal) {
       renderQuestion();
       return;
     }
+    if (round.daily) return renderDaily(true);
     finishPractice();
     const nextGroup = STUDY_ORDER[STUDY_ORDER.indexOf(group) + 1];
-    view.innerHTML = `<h2 tabindex="-1">${round.retry ? '错题重练结束' : '本组练习完成'}</h2>
+    view.innerHTML = `<h2 tabindex="-1">${round.quick ? '快测完成' : round.retry ? '错题重练结束' : '本组练习完成'}</h2>
       <p class="wago-result">答对 ${round.correct} / ${round.questions.length} 题</p>
       <div class="wago-actions">
-        ${nextGroup !== undefined ? `<button type="button" class="btn primary" data-wago-action="group" data-group="${nextGroup}">下一组</button>` : ''}
+        ${!round.quick && nextGroup !== undefined ? `<button type="button" class="btn primary" data-wago-action="group" data-group="${nextGroup}">下一组</button>` : ''}
         ${retryButton()}
         <button type="button" class="btn" data-wago-action="back">返回词表</button>
       </div>`;
@@ -363,7 +461,12 @@ export function mountWago(root, signal) {
   view.removeAttribute('role');
   renderList();
   window.addEventListener('nh80-learning-change', event => {
-    if (event.detail.type !== 'remote' || interacted || round || !event.detail.keys.some(key => key.startsWith('wago:'))) return;
+    if (event.detail.type !== 'remote' || round) return;
+    if (daily) {
+      if (!view.querySelector('[data-wago-action="daily"]:disabled') && event.detail.keys.some(key => key.startsWith('drill:'))) renderDaily();
+      return;
+    }
+    if (interacted || !event.detail.keys.some(key => key.startsWith('wago:'))) return;
     group = storedGroup();
     direction = storage.get('wago:direction') === 'kana' ? 'kana' : 'meaning';
     renderList();
@@ -393,6 +496,9 @@ export function mountWago(root, signal) {
         break;
       case 'group': selectGroup(Number(button.dataset.group)); break;
       case 'start': start(); break;
+      case 'quick': start(false, true); break;
+      case 'daily': startDaily(button).catch(() => renderDaily(true)); break;
+      case 'forgot': submit(null); break;
       case 'retry': start(true); break;
       case 'answer': submit(button); break;
       case 'next': next(); break;

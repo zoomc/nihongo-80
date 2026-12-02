@@ -1028,11 +1028,12 @@ def grammar_focus_html(grammar, days):
             seen.add(kid)
             ex = item["examples"][0]
             link = f'<a class="small" href="/day-{assigned[kid]:03d}.html">回看 Day {assigned[kid]:02d}</a>' if kid in assigned else ''
-            korean = f'<p lang="ko">{esc(ex["ko"])}</p>' if ex.get("ko") else ''
+            if not ex.get("ko"):
+                raise ValueError(f"Missing Korean focus example: {kid}")
             cards.append(f'<article class="focus-grammar"><h3><span lang="ja">{esc(item["pattern"])}</span>'
                          f'<small>{item["jlpt"]}</small></h3><p lang="ko" class="ko-cue">{esc(item["ko_equiv"])}</p>'
                          f'<p>{esc(item["meaning_zh"])}</p><p class="focus-connection">{esc(item["connection"])}</p>'
-                         f'<blockquote><p lang="ja">{esc(ex["ja"])}</p>{korean}'
+                         f'<blockquote><p lang="ko">{esc(ex["ko"])}</p><p lang="ja">{esc(ex["ja"])}</p>'
                          f'<p class="small">{esc(ex.get("zh", ""))}</p>{speak_button(ex["ja"])}</blockquote>'
                          f'<p>{esc(item.get("ko_diff") or item["usage"])}</p>{link}</article>')
         groups.append((title, contrast, "".join(cards)))
@@ -1140,7 +1141,7 @@ def study_page(title, body, day=0, unit=None):
 
 
 APP_HEAD = (
-    '<meta name="theme-color" content="#f3f6fb" media="(prefers-color-scheme: light)">'
+    '<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">'
     '<meta name="theme-color" content="#101827" media="(prefers-color-scheme: dark)">'
     '<meta name="nh80-version" content="__APP_RELEASE__">'
     '<link rel="manifest" href="/app.webmanifest"><link rel="icon" href="/assets/icon-192.png">'
@@ -1261,7 +1262,7 @@ def main(daily_by_day=None):
     manifest = {
         "id": "/", "name": "Nihongo 30", "short_name": "Nihongo",
         "lang": "zh-CN", "start_url": "/", "scope": "/", "display": "standalone",
-        "background_color": "#f3f6fb", "theme_color": "#f3f6fb",
+        "background_color": "#ffffff", "theme_color": "#ffffff",
         "icons": [{"src": "/assets/icon-%d.png" % size, "sizes": "%dx%d" % (size, size),
                    "type": "image/png"} for size in (192, 512)],
     }
@@ -1347,7 +1348,7 @@ def main(daily_by_day=None):
         '<a href="resources.html">打开官方听力、阅读与样题</a></html>', encoding="utf-8")
     (OUT / "manifest.webmanifest").write_text(json.dumps({
         "name": "Nihongo 30", "short_name": "Nihongo", "start_url": "/", "display": "standalone",
-        "background_color": "#f3f6fb", "theme_color": "#f3f6fb",
+        "background_color": "#ffffff", "theme_color": "#ffffff",
         "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}]},
         ensure_ascii=False), encoding="utf-8")
 

@@ -40,6 +40,21 @@ N2_BY_DAY = [
 ]
 
 
+# Shared Korean endings require concrete contexts and plausible neighboring forms.
+TRANSFER_QUESTIONS = {
+    "G0260": ("책, 잡지 등 몇 가지 예를 들어 보세요.\n机の上に本（　）雑誌があります。",
+              "や", ["か", "と", "だけ"], "「や」列举部分例子，对应「책이나 잡지 같은 것」。「と」会把这两样作为完整列举。"),
+    "G0261": ("커피나 홍차 중 하나면 좋겠다고 말해 보세요.\n飲み物はコーヒー（　）紅茶がいいです。",
+              "か", ["や", "と", "も"], "「か」提出二选一；「や」举例，可能还有其他选项。"),
+    "G0017": ("‘이 책은 비싸지 않아요.’에 해당하는 표현은?\nこの本は（　）。",
+              "高くないです", ["高かったです", "高くなかったです", "高いです"],
+              "「高い」的现在否定是「高くない」。过去否定才是「高くなかった」。"),
+    "G0018": ("‘여기는 조용하지 않아요.’에 해당하는 표현은?\nここは（　）。",
+              "静かではありません", ["静かでした", "静かではありませんでした", "静かです"],
+              "「静か」现在否定用「ではありません」；「ではありませんでした」是过去否定。"),
+}
+
+
 SCENE_GROUPS = (
     ("开口介绍", "听漏时怎么问", "换种表达、确认理解"),
     ("找路与找出口", "选车、换乘与买票", "过闸、下车与坐过站"),
@@ -97,6 +112,8 @@ def ordering():
 def scene_quiz(scene):
     core = list(scene["quiz"])
     core.append(scene["use_question"])
+    if len({row[1] for row in core}) != len(core):
+        raise ValueError(f"Repeated situation application answer: day {scene['day']}")
     items = scene["items"]
     # Compare expressions from the same scene. Every sentence gets its own
     # recall prompt without displaying the original Japanese in the stem.
@@ -154,6 +171,10 @@ def questions(day, grammar, situation=None):
                 item["pattern"], (g["pattern"] for g in grammar.values()
                                   if g["id"] != kid and g["jlpt"] == item["jlpt"]
                                   and g["ko_equiv"] != item["ko_equiv"]), "usage")
+        if kid in TRANSFER_QUESTIONS:
+            prompt, answer, distractors, explanation = TRANSFER_QUESTIONS[kid]
+            transfer = build_question(number, kid, "ko", prompt, answer, distractors, "usage")
+            transfer["explanation"] = explanation
         meaning = options[0]
         if question["qid"].endswith("-form") and any(q["qid"].endswith("-context") for q in options):
             meaning = next(q for q in options if q["qid"].endswith("-context"))
@@ -164,6 +185,8 @@ def questions(day, grammar, situation=None):
         for suffix, extra in enumerate((transfer, meaning), 1):
             extra_id = f"{qid}-{suffix}"
             result.append(dict(extra, id=extra_id, qid=extra_id))
+    if len({q["prompt"] for q in result}) != len(result):
+        raise ValueError(f"Repeated grammar prompt: day {number}")
     random.Random(number).shuffle(result)
     return result
 

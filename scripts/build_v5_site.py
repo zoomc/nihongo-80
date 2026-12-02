@@ -180,7 +180,7 @@ function $$(s,r){return Array.prototype.slice.call((r||root).querySelectorAll(s)
 function fnv(t){var s=String(t==null?'':t).normalize('NFKC').replace(/\s+/g,'');
  var h=2166136261>>>0;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(16)}
 function reveal(el){el.classList.add('peek');setTimeout(function(){el.classList.remove('peek')},3000)}
-function applyScope(sec,mode){
+function applyScope(sec,mode,save){
  if(!sec)return;
  if(PEEK){clearInterval(PEEK.timer);PEEK.box.classList.remove('co-show');
   PEEK.btn.disabled=false;PEEK.btn.textContent=PEEK.label;PEEK=null}
@@ -192,7 +192,7 @@ function applyScope(sec,mode){
   else{el.removeAttribute('tabindex');el.removeAttribute('aria-label')}
  });
  $$('[data-show-all]',sec).forEach(function(b){b.hidden=(mode==='all')});
- try{localStorage.setItem(STORE+'mask.'+sec.id,mode)}catch(e){}
+ if(save)window.NHLearning?.put('mask:'+sec.id,mode);
  fabLabel();
 }
 // 右下角悬浮按钮：整块遮盖，不做单项。三态循环，作用于视口中线所在的大区。
@@ -202,7 +202,7 @@ var MODE_NAME={all:'显示',ja:'遮日语',zh:'遮中文'};
 var SCOPE_NEXT={all:'ja',ja:'zh',zh:'all'};
 var FAB=null, FAB_TICK=0;
 function scopeMode(id){
- var saved='all';try{saved=localStorage.getItem(STORE+'mask.'+id)||'all'}catch(e){}
+ var saved=window.NHLearning?.get('mask:'+id)||'all';
  return MODE_NAME[saved]?saved:'all';
 }
 function activeScope(){
@@ -231,7 +231,8 @@ function fabLabel(){
 }
 function cycleScope(){
  var id=activeScope();if(!id)return;
- applyScope(document.getElementById(id),SCOPE_NEXT[scopeMode(id)]||'all');
+ applyScope(document.getElementById(id),SCOPE_NEXT[scopeMode(id)]||'all',true);
+ window.NHResume?.record();
 }
 function mountFab(){
  FAB=document.getElementById('scopeFab');
@@ -310,6 +311,7 @@ function activeQuestions(){
 function moveQuestion(delta){
  questionIndex=Math.max(0,Math.min(activeQuestions().length,questionIndex+delta));
  renderQuestions();
+ rememberQuestion();
  var q=activeQuestions()[questionIndex];
  (q?$('.prompt',q):$('#qscore'))?.focus({preventScroll:true});
 }
@@ -360,12 +362,19 @@ function renderQuestion(q,r){
  fb.classList.toggle('bad',!!r&&!r.correct);
  fb.textContent=r?(r.correct?'答对了。':'答错了，正确项已标绿。'+(q.dataset.explanation?' '+q.dataset.explanation:'')):'';
 }
+function rememberQuestion(){
+ var q=activeQuestions()[questionIndex];
+ window.NHLearning?.put('lesson-pos:'+DAY,q?q.dataset.qid:'end');
+}
 function renderQuestions(){
  if(!QUESTIONS.length)return;
  var results=activeResults(), visible=activeQuestions();
  if(questionIndex===null||questionIndex>visible.length){
   questionIndex=visible.findIndex(function(q){return !results[q.dataset.qid]});
   if(questionIndex===-1)questionIndex=visible.length;
+  var saved=window.NHLearning?.get('lesson-pos:'+DAY);
+  var at=saved==='end'?visible.length:visible.findIndex(q=>q.dataset.qid===saved);
+  if(at>=0&&at<=questionIndex)questionIndex=at;
  }
  var current=visible[questionIndex];
  QUESTIONS.forEach(function(q){q.hidden=q!==current});
@@ -404,7 +413,7 @@ function startRetry(){
   var list=$('.opts',q);
   options.slice(shift).concat(options.slice(0,shift)).forEach(function(opt){list.appendChild(opt)});
  });
- saveLocal();renderQuestions();$('#qscore').focus();
+ saveLocal();renderQuestions();rememberQuestion();$('#qscore').focus();
 }
 var retryButton=$('#retryWrong'), allQuestionsButton=$('#showAllQuestions');
 if(retryButton){
@@ -414,7 +423,7 @@ if(retryButton){
  $('#backToQuestion').addEventListener('click',function(){moveQuestion(-1)});
 }
 if(allQuestionsButton)allQuestionsButton.addEventListener('click',function(){
- RETRY=null;questionIndex=null;saveLocal();renderQuestions();$('#qscore').focus();
+ RETRY=null;questionIndex=null;saveLocal();renderQuestions();rememberQuestion();$('#qscore').focus();
 });
 on(root,'change',function(e){
  var input=e.target, lab=input.closest('.q .opt');
@@ -424,7 +433,7 @@ on(root,'change',function(e){
  var result={qid:id,answer:answer,correct:fnv(answer)===q.dataset.h,
   hinted:id.startsWith('L-')&&(SEEN_TRANSCRIPT||!!TRANSCRIPT?.open),revealed:false,seconds:Math.min(86400,Math.round((Date.now()-STARTED)/1000))};
  activeResults()[id]=result;
- saveLocal();renderQuestions();
+ saveLocal();renderQuestions();rememberQuestion();
  if(!RETRY)updateReviewLink();
 });
 function speak(text,btn){
@@ -464,7 +473,10 @@ function updateReviewLink(){
 }
 updateReviewLink();
 on(window,'nh80-learning-change',function(event){
- if(event.detail.type==='remote'&&event.detail.keys.some(function(key){return key.startsWith('lesson:'+DAY+':')})){
+ if(event.detail.type==='remote'&&event.detail.keys.includes('mask:grammar')){
+  var sec=$('#grammar');if(sec)applyScope(sec,scopeMode('grammar'));
+ }
+ if(event.detail.type==='remote'&&event.detail.keys.some(function(key){return key.startsWith('lesson:'+DAY+':')||key==='lesson-pos:'+DAY})){
   questionIndex=null;restore();updateReviewLink();
  }
 });
@@ -512,7 +524,7 @@ if(f)f.addEventListener('click',function(){
   body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(d){
    if(!r.ok||d.ok!==true)throw new Error(d.reason||('HTTP '+r.status));return d})})
   .then(function(){saveLocal();try{localStorage.setItem('nh80.c30.completed.'+DAY,'1')}catch(e){}
-   window.NHCourse?.finish(DAY);
+   window.NHCourse?.finish(DAY);window.NHResume?.complete(DAY);
    f.textContent='已完成';finishLinks();})
   .catch(function(e){f.disabled=false;f.textContent='完成';
    if(status)status.textContent='云端暂不可用（'+e.message+'）；记录已留在本机。'})
@@ -827,7 +839,7 @@ def build_grammar_html(day, grammar, reader):
                         % (esc(e.get("wrong")), esc(e.get("fix")), esc(e.get("why", "")))
                         for e in traps))
         out.append(
-            '<article class="gcard">'
+            f'<article class="gcard" id="grammar-{esc(gid)}">'
             '<h3 class="grammar-transfer ko-cue" data-role="zh" lang="ko">%s</h3>'
             '<button class="show-all" type="button" data-show-all aria-label="临时显示三种语言 10 秒" hidden>显示</button>'
             '<div class="pattern" data-role="ja" lang="ja">%s</div>'
@@ -920,7 +932,7 @@ def page_practice_html(key, questions, quick=False):
             f'<div class="extra-options" role="group" aria-labelledby="extra-{key}-{number}">{buttons}</div>'
             f'<div class="fb" data-extra-feedback role="status" hidden><strong></strong>{feedback}</div>'
             '<button class="btn extra-redo" type="button" data-extra-redo hidden>重做这题</button></div>')
-    return ('<div class="extra-practice"' + (' data-quick' if quick else '') + '>'
+    return (f'<div class="extra-practice" data-extra-key="{key}"' + (' data-quick' if quick else '') + '>'
             '<p class="practice-position" data-extra-position aria-live="polite"></p>'
             + "".join(items) +
             '<div class="practice-step"><button type="button" class="btn" data-extra-prev>上一题</button>'
@@ -1157,7 +1169,7 @@ APP_NAV = (
     '<p class="account-hint">在手机和电脑用同一把同步密钥，作答、错题、复习和续学位置会自动同步。'
     '新设备打开一次同步链接就绑定，之后不用再设置。</p>'
     '<button class="btn" type="button" id="accountCopyKey" hidden>复制同步密钥</button>'
-    '<button class="btn" type="button" id="accountCopyLink" hidden>复制同步链接</button>'
+    '<button class="btn" type="button" id="accountCopyLink" hidden>复制首页同步书签</button>'
     '<form id="accountLogin"><label for="loginCode">同步密钥</label>'
     '<input id="loginCode" name="loginCode" type="password" required minlength="64" maxlength="64" autocomplete="off">'
     '<button class="btn" type="submit">绑定设备</button></form>'
@@ -1341,11 +1353,10 @@ def main(daily_by_day=None):
             "sentences": scene["items"] if scene else [],
         }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    (OUT / "n3-mock.html").write_text(
-        '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" '
-        'content="width=device-width,initial-scale=1"><title>N3 自测入口</title><h1>N3 自测</h1>'
-        '<p>使用官方样题，答后对照答案。本站阶段练习不换算官方分数。</p>'
-        '<a href="resources.html">打开官方听力、阅读与样题</a></html>', encoding="utf-8")
+    (OUT / "n3-mock.html").write_text(app_page("N3 自测入口",
+        '<h1 tabindex="-1">N3 自测</h1>'
+        '<p>使用官方样题，答后对照答案。</p><a href="/resources.html">打开官方听力、阅读与样题</a>'),
+        encoding="utf-8")
     (OUT / "manifest.webmanifest").write_text(json.dumps({
         "name": "Nihongo 30", "short_name": "Nihongo", "start_url": "/", "display": "standalone",
         "background_color": "#ffffff", "theme_color": "#ffffff",
@@ -1356,9 +1367,7 @@ def main(daily_by_day=None):
     (OUT / "n2.html").write_text(app_page("N3 / N2 重点语法", n2_body), encoding="utf-8")
 
     start_link = ('<nav class="home-start" aria-label="学习入口">'
-             '<a id="resume" class="btn primary" href="day-001.html">开始 Day 001</a>'
-             '<a id="previousLesson" class="btn" href="#" hidden>回看上次课程</a><a class="btn" href="/wago-review.html">今日和语复习</a></nav>'
-             '<p id="courseDone" hidden>30 天课程已学完。</p>')
+                  '<a id="resume" class="btn primary" href="/day-001.html">继续</a></nav>')
     links = '<div class="course-tracks">'
     for label, start, end in (("10 天语法速查", 1, 10), ("生活与社交", 11, 20), ("商务与软件现场", 21, 30)):
         lessons = "".join('<li><a href="day-%03d.html">Day %02d · %s</a></li>'

@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const route = /^\/(?:index\.html|(?:day|practice)-(?:00[1-9]|0[12]\d|030)\.html|practice-(?:f0[1-5]|t(?:0[1-9]|1[01]))\.html|(?:resources|listening|library|n2)\.html|review(?:-practice|-mistakes)?\.html|software-terms\.html|word-forms\.html|wago(?:-review)?\.html)?$/;
+  const route = /^\/(?:index\.html|(?:day|practice)-(?:00[1-9]|0[12]\d|030)\.html|practice-(?:f0[1-5]|t(?:0[1-9]|1[01]))\.html|(?:resources|listening|library|n2|n3-mock)\.html|review(?:-practice|-mistakes)?\.html|software-terms\.html|word-forms\.html|wago(?:-review)?\.html)?$/;
   const main = () => document.querySelector('main');
   let active;
   let request;
@@ -8,29 +8,56 @@
   let wagoScript;
   let displayed = new URL(location.href);
 
-  function home(root, signal) {
-    const resume = root.querySelector('#resume');
-    if (!resume) return;
-    const dayLabel = day => 'Day ' + String(day).padStart(3, '0');
-    const next = NHCourse.next();
-    const last = NHCourse.last();
-    resume.hidden = !next;
-    root.querySelector('#courseDone').hidden = !!next;
-    if (next) {
-      resume.href = '/day-' + dayLabel(next).slice(4) + '.html';
-      resume.textContent = (next === 1 ? '开始 ' : '开始下一课 · ') + dayLabel(next);
-    }
-    const previous = root.querySelector('#previousLesson');
-    previous.hidden = !last;
-    if (!previous.hidden) {
-      previous.href = '/day-' + dayLabel(last).slice(4) + '.html';
-      previous.textContent = (NHCourse.done(last) ? '回看 ' : '继续 ') + dayLabel(last);
-    }
-    root.querySelectorAll('.home-weeks details').forEach(group => {
-      const day = next || last || 30;
-      group.open = window.matchMedia("(min-width: 900px)").matches || (day >= Number(group.dataset.start) && day <= Number(group.dataset.end));
-    });
+  const homePath = path => path === '/' || path === '/index.html';
+  const safeAnchor = /^#[A-Za-z][A-Za-z0-9_-]{0,79}$/;
 
+  function recordPosition(hash = location.hash) {
+    if (!homePath(location.pathname) && route.test(location.pathname)) {
+      NHLearning.touch('resume', location.pathname + (safeAnchor.test(hash) ? hash : ''));
+    }
+  }
+  window.NHResume = {
+    record: recordPosition,
+    complete(day) {
+      const next = NHCourse.next();
+      if (location.pathname === '/practice-' + String(day).padStart(3, '0') + '.html') {
+        NHLearning.touch('resume', next ? '/day-' + String(next).padStart(3, '0') + '.html' : '/review.html');
+      }
+    }
+  };
+
+  function continueTarget() {
+    const saved = NHLearning.get('resume');
+    const [path, hash, excess] = typeof saved === 'string' ? saved.split('#') : [];
+    if (!excess && path && route.test(path) && !homePath(path) && (!hash || safeAnchor.test('#' + hash))) return saved;
+    const last = NHCourse.last();
+    const day = (last && !NHCourse.done(last) && last) || NHCourse.next();
+    return day ? '/day-' + String(day).padStart(3, '0') + '.html' : '/review.html';
+  }
+
+  function home(root, signal) {
+    const button = root.querySelector('#resume');
+    if (!button) return;
+    button.href = continueTarget();
+    button.addEventListener('click', async event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (button.getAttribute('aria-busy') === 'true') return;
+      button.setAttribute('aria-busy', 'true');
+      button.textContent = '正在获取进度…';
+      try {
+        await NHSync.start();
+        if (!signal.aborted) await navigate(new URL(continueTarget(), location.origin), 'push', true, false);
+      } finally {
+        button.removeAttribute('aria-busy');
+        button.textContent = '继续';
+      }
+    }, {signal});
+    const day = NHCourse.next() || NHCourse.last() || 1;
+    root.querySelectorAll('.home-weeks details').forEach(group => {
+      group.open = window.matchMedia("(min-width: 900px)").matches ||
+        (day >= Number(group.dataset.start) && day <= Number(group.dataset.end));
+    });
   }
 
   function mount() {
@@ -46,14 +73,16 @@
       if (target instanceof HTMLDetailsElement) target.open = true;
     };
     if (anchor) revealAnchor();
-    window.addEventListener('hashchange', revealAnchor, {signal});
+    window.addEventListener('hashchange', () => {
+      revealAnchor();
+      if (safeAnchor.test(location.hash) && document.getElementById(location.hash.slice(1))) recordPosition();
+    }, {signal});
     const current = path.startsWith('/review') ? 'review' : path.startsWith('/wago') ? 'wago'
       : path === '/software-terms.html' || path.startsWith('/practice-t') ? 'terms' : 'course';
     document.querySelectorAll('.app-nav [data-tab]').forEach(link => {
       if (link.dataset.tab === current) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    if (day) NHCourse.open(day);
     home(root, signal);
     // Keep the paired learning/practice view available after the lesson is opened online.
     const companion = root.querySelector('.daily-learn .practice-entry, .daily-practice .back-link a');
@@ -134,10 +163,16 @@
         if (reset) reset.hidden = !section.querySelector('[data-extra-feedback]:not([hidden])');
       }
     }
-    function showExtraStep(section, index, focus = false) {
+    function markExtra(section, index) {
+      NHLearning.put('extra-pos:' + section.dataset.extraKey, index);
+      const live = section.closest('#live-response');
+      recordPosition(live ? '#live-response' : '');
+    }
+    function showExtraStep(section, index, focus = false, save = focus) {
       const questions = [...section.querySelectorAll('[data-extra-question]')];
       section.dataset.position = index;
       const question = questions[index];
+      if (save) markExtra(section, index);
       questions.forEach(q => { q.hidden = q !== question; });
       section.querySelector('[data-extra-position]').textContent = question
         ? `第 ${index + 1} / ${questions.length} 题` : '本组练习完成';
@@ -152,7 +187,9 @@
       for (const section of root.querySelectorAll('.extra-practice')) {
         const questions = [...section.querySelectorAll('[data-extra-question]')];
         const first = questions.findIndex(q => q.querySelector('[data-extra-feedback]').hidden);
-        showExtraStep(section, first < 0 ? questions.length : first);
+        const limit = first < 0 ? questions.length : first;
+        const saved = NHLearning.get('extra-pos:' + section.dataset.extraKey);
+        showExtraStep(section, Number.isInteger(saved) ? Math.min(saved, limit) : limit);
       }
     }
     function revealExtraAnchor() {
@@ -172,13 +209,21 @@
       if (event.detail.type !== 'remote') return;
       syncStudyControls();
       renderCrossReview();
-      if (event.detail.keys.some(key => key.startsWith('extra:'))) {
+      if (event.detail.keys.some(key => key.startsWith('extra:') || key.startsWith('extra-pos:'))) {
         restoreExtra();
         restoreExtraSteps();
         revealExtraAnchor();
       }
     }, {signal});
     root.addEventListener('click', event => {
+      const control = event.target.closest('button, summary, label, [data-role]');
+      const scoped = event.composedPath().some(node =>
+        node instanceof Element && node.matches('[data-wago], .extra-practice'));
+      if (control && !scoped) {
+        const anchor = control.closest('[id^="scene-"], [id^="grammar-"], [id^="forms-"], [id^="terms-"], [id^="focus-"]');
+        recordPosition(anchor ? '#' + anchor.id : '');
+        if (day) NHCourse.open(day);
+      }
       if (event.target.closest('[data-kana-toggle]')) {
         window.NHLearning.put('terms:kana', window.NHLearning.get('terms:kana') !== true);
         syncStudyControls();
@@ -227,6 +272,7 @@
       if (resetButton) resetButton.hidden = false;
       const section = question.closest('.extra-practice');
       const index = Number(section.dataset.position);
+      markExtra(section, index);
       showExtraStep(section, index);
       if (section.hasAttribute('data-quick') && choice.dataset.extraAnswer === 'true') {
         setTimeout(() => {
@@ -271,7 +317,7 @@
     if (focus) (target || main().querySelector('h1'))?.focus({preventScroll:true});
   }
 
-  async function navigate(url, historyMode, focus = true) {
+  async function navigate(url, historyMode, focus = true, record = historyMode === 'push') {
     request?.abort();
     request = null;
     const status = document.getElementById('appStatus');
@@ -280,6 +326,7 @@
       if (historyMode === 'push' && url.href !== location.href) history.pushState(null, '', url);
       displayed = url;
       position(url, focus);
+      if (record) recordPosition();
       return;
     }
     const controller = new AbortController();
@@ -305,6 +352,10 @@
       main().replaceWith(content);
       mount();
       position(url, focus);
+      if (record) {
+        if (Number(day)) NHCourse.open(Number(day));
+        recordPosition();
+      }
     } catch {
       if (!controller.signal.aborted) {
         status.textContent = '暂时打不开该页面，请联网后重试。';
@@ -338,18 +389,13 @@
   if (meta) window.__PAGE__ = JSON.parse(meta.textContent);
   mount();
 
-  window.addEventListener('nh80-cloud-change', () => {
-    if (main().querySelector('#resume')) mount();
-  });
-  function resume() {
-    const last = NHCourse.last();
-    if (main().querySelector('#resume') && last && !NHCourse.done(last)) {
-      const url = new URL('/day-' + String(last).padStart(3, '0') + '.html', location.origin);
-      navigate(url, 'replace', false);
-    }
+  function refreshContinue() {
+    const button = main().querySelector('#resume');
+    if (button) button.href = continueTarget();
   }
-  const initial = displayed.pathname;
-  window.NHSync.start().finally(() => {
-    if (!request && displayed.pathname === initial) resume();
+  window.addEventListener('nh80-cloud-change', refreshContinue);
+  window.addEventListener('nh80-learning-change', event => {
+    if (event.detail.keys.includes('resume')) refreshContinue();
   });
+  NHSync.start();
 })();

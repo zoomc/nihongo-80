@@ -13,7 +13,7 @@ function $$(s,r){return Array.prototype.slice.call((r||root).querySelectorAll(s)
 function fnv(t){var s=String(t==null?'':t).normalize('NFKC').replace(/\s+/g,'');
  var h=2166136261>>>0;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(16)}
 function reveal(el){el.classList.add('peek');setTimeout(function(){el.classList.remove('peek')},3000)}
-function applyScope(sec,mode){
+function applyScope(sec,mode,save){
  if(!sec)return;
  if(PEEK){clearInterval(PEEK.timer);PEEK.box.classList.remove('co-show');
   PEEK.btn.disabled=false;PEEK.btn.textContent=PEEK.label;PEEK=null}
@@ -25,7 +25,7 @@ function applyScope(sec,mode){
   else{el.removeAttribute('tabindex');el.removeAttribute('aria-label')}
  });
  $$('[data-show-all]',sec).forEach(function(b){b.hidden=(mode==='all')});
- try{localStorage.setItem(STORE+'mask.'+sec.id,mode)}catch(e){}
+ if(save)window.NHLearning?.put('mask:'+sec.id,mode);
  fabLabel();
 }
 // 右下角悬浮按钮：整块遮盖，不做单项。三态循环，作用于视口中线所在的大区。
@@ -35,7 +35,7 @@ var MODE_NAME={all:'显示',ja:'遮日语',zh:'遮中文'};
 var SCOPE_NEXT={all:'ja',ja:'zh',zh:'all'};
 var FAB=null, FAB_TICK=0;
 function scopeMode(id){
- var saved='all';try{saved=localStorage.getItem(STORE+'mask.'+id)||'all'}catch(e){}
+ var saved=window.NHLearning?.get('mask:'+id)||'all';
  return MODE_NAME[saved]?saved:'all';
 }
 function activeScope(){
@@ -64,7 +64,8 @@ function fabLabel(){
 }
 function cycleScope(){
  var id=activeScope();if(!id)return;
- applyScope(document.getElementById(id),SCOPE_NEXT[scopeMode(id)]||'all');
+ applyScope(document.getElementById(id),SCOPE_NEXT[scopeMode(id)]||'all',true);
+ window.NHResume?.record();
 }
 function mountFab(){
  FAB=document.getElementById('scopeFab');
@@ -143,6 +144,7 @@ function activeQuestions(){
 function moveQuestion(delta){
  questionIndex=Math.max(0,Math.min(activeQuestions().length,questionIndex+delta));
  renderQuestions();
+ rememberQuestion();
  var q=activeQuestions()[questionIndex];
  (q?$('.prompt',q):$('#qscore'))?.focus({preventScroll:true});
 }
@@ -193,12 +195,19 @@ function renderQuestion(q,r){
  fb.classList.toggle('bad',!!r&&!r.correct);
  fb.textContent=r?(r.correct?'答对了。':'答错了，正确项已标绿。'+(q.dataset.explanation?' '+q.dataset.explanation:'')):'';
 }
+function rememberQuestion(){
+ var q=activeQuestions()[questionIndex];
+ window.NHLearning?.put('lesson-pos:'+DAY,q?q.dataset.qid:'end');
+}
 function renderQuestions(){
  if(!QUESTIONS.length)return;
  var results=activeResults(), visible=activeQuestions();
  if(questionIndex===null||questionIndex>visible.length){
   questionIndex=visible.findIndex(function(q){return !results[q.dataset.qid]});
   if(questionIndex===-1)questionIndex=visible.length;
+  var saved=window.NHLearning?.get('lesson-pos:'+DAY);
+  var at=saved==='end'?visible.length:visible.findIndex(q=>q.dataset.qid===saved);
+  if(at>=0&&at<=questionIndex)questionIndex=at;
  }
  var current=visible[questionIndex];
  QUESTIONS.forEach(function(q){q.hidden=q!==current});
@@ -237,7 +246,7 @@ function startRetry(){
   var list=$('.opts',q);
   options.slice(shift).concat(options.slice(0,shift)).forEach(function(opt){list.appendChild(opt)});
  });
- saveLocal();renderQuestions();$('#qscore').focus();
+ saveLocal();renderQuestions();rememberQuestion();$('#qscore').focus();
 }
 var retryButton=$('#retryWrong'), allQuestionsButton=$('#showAllQuestions');
 if(retryButton){
@@ -247,7 +256,7 @@ if(retryButton){
  $('#backToQuestion').addEventListener('click',function(){moveQuestion(-1)});
 }
 if(allQuestionsButton)allQuestionsButton.addEventListener('click',function(){
- RETRY=null;questionIndex=null;saveLocal();renderQuestions();$('#qscore').focus();
+ RETRY=null;questionIndex=null;saveLocal();renderQuestions();rememberQuestion();$('#qscore').focus();
 });
 on(root,'change',function(e){
  var input=e.target, lab=input.closest('.q .opt');
@@ -257,7 +266,7 @@ on(root,'change',function(e){
  var result={qid:id,answer:answer,correct:fnv(answer)===q.dataset.h,
   hinted:id.startsWith('L-')&&(SEEN_TRANSCRIPT||!!TRANSCRIPT?.open),revealed:false,seconds:Math.min(86400,Math.round((Date.now()-STARTED)/1000))};
  activeResults()[id]=result;
- saveLocal();renderQuestions();
+ saveLocal();renderQuestions();rememberQuestion();
  if(!RETRY)updateReviewLink();
 });
 function speak(text,btn){
@@ -297,7 +306,10 @@ function updateReviewLink(){
 }
 updateReviewLink();
 on(window,'nh80-learning-change',function(event){
- if(event.detail.type==='remote'&&event.detail.keys.some(function(key){return key.startsWith('lesson:'+DAY+':')})){
+ if(event.detail.type==='remote'&&event.detail.keys.includes('mask:grammar')){
+  var sec=$('#grammar');if(sec)applyScope(sec,scopeMode('grammar'));
+ }
+ if(event.detail.type==='remote'&&event.detail.keys.some(function(key){return key.startsWith('lesson:'+DAY+':')||key==='lesson-pos:'+DAY})){
   questionIndex=null;restore();updateReviewLink();
  }
 });
@@ -345,7 +357,7 @@ if(f)f.addEventListener('click',function(){
   body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(d){
    if(!r.ok||d.ok!==true)throw new Error(d.reason||('HTTP '+r.status));return d})})
   .then(function(){saveLocal();try{localStorage.setItem('nh80.c30.completed.'+DAY,'1')}catch(e){}
-   window.NHCourse?.finish(DAY);
+   window.NHCourse?.finish(DAY);window.NHResume?.complete(DAY);
    f.textContent='已完成';finishLinks();})
   .catch(function(e){f.disabled=false;f.textContent='完成';
    if(status)status.textContent='云端暂不可用（'+e.message+'）；记录已留在本机。'})

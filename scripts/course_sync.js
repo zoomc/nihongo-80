@@ -12,16 +12,20 @@
   function takeLinkCode() {
     const raw = location.hash.replace(/^#/, '');
     if (!raw) return '';
-    const value = (new URLSearchParams(raw).get('s') || '').trim().toLowerCase();
-    if (!/^[0-9a-f]{64}$/.test(value)) return '';
-    history.replaceState(null, '', location.pathname + location.search);
-    return value;
+    const parts = new URLSearchParams(raw);
+    if (!parts.has('s')) return '';
+    const value = (parts.get('s') || '').trim().toLowerCase();
+    const anchor = parts.get('at') || '';
+    history.replaceState(history.state, '', location.pathname + location.search +
+      (/^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(anchor) ? '#' + anchor : ''));
+    return /^[0-9a-f]{64}$/.test(value) ? value : '';
   }
 
   let owner = read(ownerKey);
   let code = read(codeKey) || '';
   let session = false;
   let running;
+  let starting;
   let changed = false;
   let switching = false;
   let authFailedAt = 0;
@@ -79,7 +83,7 @@
 
   async function sync() {
     if (switching || running) return running;
-    if (!session && !code) return;
+    if (!navigator.onLine || (!session && !code)) return;
     running = (async () => {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
@@ -145,17 +149,23 @@
     if (session) sync();
   }
 
-  async function start() {
-    if (switching) return;
+  function start() {
     const incoming = takeLinkCode();
     if (incoming) { linkCode = incoming; write(pendingKey, incoming); }
+    if (starting) return starting;
+    if (switching || !navigator.onLine) return Promise.resolve();
+    starting = startSync().finally(() => { starting = null; });
+    return starting;
+  }
+
+  async function startSync() {
     if (!linkCode) return sync();
     switching = true;
     try {
       await running;
-      await authenticate(linkCode);
-      linkCode = '';
-      drop(pendingKey);
+      const pending = linkCode;
+      await authenticate(pending);
+      if (linkCode === pending) { linkCode = ''; drop(pendingKey); }
       display('已绑定 · 正在同步…');
     } catch (error) {
       if (error.message === '401' || error.message === '400' || error.message === 'different_account') {
@@ -185,7 +195,7 @@
     const value = asLink ? location.origin + '/#s=' + code : code;
     try {
       await navigator.clipboard.writeText(value);
-      display(asLink ? '已复制同步链接 · 在另一台设备打开一次即可' : '已复制同步密钥');
+      display(asLink ? '已复制首页同步书签链接' : '已复制同步密钥');
     } catch {
       if (copy) { copy.hidden = false; copy.value = value; copy.select(); }
       display(asLink ? '请手动复制下面的链接' : '请手动复制下面的密钥');

@@ -723,16 +723,29 @@ function sessionResponse(account: string, code: string, maxAge = 31536000): Resp
   return response;
 }
 
-const LEARNING_ITEM = /^(?:wago:(?:group|direction|(?:done|round):(?:[0-9]|[1-4][0-9]|5[01])|miss:(?:W[0-9]{3,4}(?::(?:read|same|cue))?|[CLNS][0-9]{2}:(?:grammar|related)))|lesson:(?:[1-9]|[12][0-9]|30):(?:q:C30-[0-9]{3}-(?:G[0-9]{4}(?:-[12])?|S[0-9]{2})|retry|ratings)|review:[VGK][0-9]{4}|rating:[VGK][0-9]{4}|replay:[A-Za-z0-9_-]{1,80}|extra:(?:D(?:0[1-9]|[12][0-9]|30)|F0[1-5]|T(?:0[1-9]|1[01])):[1-4]|drill:(?:day:[0-9]{1,5}|card:W[0-9]{3,4})|scene:(?:1[1-9]|2[0-9]|30):(?:[1-9]|1[0-5])|terms:kana|extra:F0[1-5]:(?:[5-9]|10)|extra:R(?:0[1-9]|[12][0-9]|30):[1-2])$/;
+const LEARNING_ITEM = /^(?:wago:(?:group|direction|retry|(?:done|round|quick):(?:[0-9]|[1-4][0-9]|5[01])|miss:(?:W[0-9]{3,4}(?::(?:read|same|cue))?|[CLNS][0-9]{2}:(?:grammar|related)))|lesson:(?:[1-9]|[12][0-9]|30):(?:q:C30-[0-9]{3}-(?:G[0-9]{4}(?:-[12])?|S[0-9]{2})|retry|ratings)|review:[VGK][0-9]{4}|rating:[VGK][0-9]{4}|replay:[A-Za-z0-9_-]{1,80}|extra:(?:D(?:0[1-9]|[12][0-9]|30)|F0[1-5]|T(?:0[1-9]|1[01])):[1-4]|drill:(?:day:[0-9]{1,5}|card:W[0-9]{3,4})|scene:(?:1[1-9]|2[0-9]|30):(?:[1-9]|1[0-5])|terms:kana|resume|mask:grammar|extra-pos:(?:[DR](?:0[1-9]|[12][0-9]|30)|F0[1-5]|T(?:0[1-9]|1[01]))|deck:wrong|deck-answer:[A-Za-z0-9_-]{1,80}|lesson-pos:(?:[1-9]|[12][0-9]|30)|extra:F0[1-5]:(?:[5-9]|10)|extra:R(?:0[1-9]|[12][0-9]|30):[1-2])$/;
 
 function validLearningValue(key: string, value: unknown): boolean {
+  if (key === "resume") return typeof value === "string" &&
+    /^\/(?:day-(?:00[1-9]|0[12][0-9]|030)|practice-(?:00[1-9]|0[12][0-9]|030|f0[1-5]|t(?:0[1-9]|1[01]))|resources|listening|library|n2|n3-mock|review(?:-practice|-mistakes)?|software-terms|word-forms|wago(?:-review)?)\.html(?:#[A-Za-z][A-Za-z0-9_-]{0,79})?$/.test(value);
+  if (key === "mask:grammar") return value === "all" || value === "ja" || value === "zh";
+  if (key.startsWith("extra-pos:")) return typeof value === "number" && strictInt(value, 0, 10) !== null;
+  if (key.startsWith("lesson-pos:")) {
+    if (value === "end") return true;
+    const day = key.split(":")[1].padStart(3, "0");
+    return typeof value === "string" && new RegExp(`^C30-${day}-(?:G[0-9]{4}(?:-[12])?|S[0-9]{2})$`).test(value);
+  }
+  if (key.startsWith("deck-answer:")) return value === null || (typeof value === "string" && value.length <= 1000);
+  if (key === "deck:wrong") return typeof value === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(value);
+  const quick = key.startsWith("wago:quick:");
+  const retry = key === "wago:retry";
   if (key === "wago:group") return typeof value === "number" && strictInt(value, 0, 51) !== null;
   if (key === "terms:kana" || key.startsWith("scene:")) return typeof value === "boolean";
   if (key === "wago:direction") return value === "meaning" || value === "kana";
   if (key.startsWith("wago:miss:")) return typeof value === "boolean";
   if (key.startsWith("wago:done:")) return typeof value === "number" && strictInt(value, 1, 100000) !== null;
   if (key.startsWith("extra:")) return value === null || (typeof value === "string" && value.length <= 1000);
-  if (value === null) return key.startsWith("wago:round:") || key.endsWith(":retry");
+  if (value === null) return quick || retry || key.startsWith("wago:round:") || key.endsWith(":retry");
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const fields = value as Record<string, unknown>;
   if (key.startsWith("drill:day:")) {
@@ -753,8 +766,11 @@ function validLearningValue(key: string, value: unknown): boolean {
       typeof card.due === "string" && Number.isFinite(Date.parse(card.due)) &&
       typeof card.last_review === "string" && Number.isFinite(Date.parse(card.last_review));
   }
-  if (key.startsWith("wago:round:")) {
-    return Array.isArray(fields.ids) && (fields.ids.length === 36 || (fields.ids.length >= 66 && fields.ids.length <= 96)) &&
+  if (quick || retry || key.startsWith("wago:round:")) {
+    return Array.isArray(fields.ids) && (quick ? fields.ids.length === 10 : retry
+      ? fields.ids.length >= 1 && fields.ids.length <= 100
+      : fields.ids.length === 36 || (fields.ids.length >= 66 && fields.ids.length <= 96)) &&
+      new Set(fields.ids).size === fields.ids.length &&
       fields.ids.every(id => typeof id === "string" && /^[A-Z][A-Za-z0-9:]{2,14}$/.test(id)) &&
       strictInt(fields.index, 0, fields.ids.length - 1) !== null && strictInt(fields.correct, 0, fields.ids.length) !== null;
   }
@@ -824,7 +840,7 @@ async function handleCourseAccount(request: Request, env: Env, url: URL): Promis
       if (typeof body === "string") return fail(body, 400);
       if (typeof body.code !== "string" || !LOGIN_CODE.test(body.code)) return fail("bad_code", 400);
       const id = await sha256Hex("nh80-account:" + body.code);
-      if (body.expected !== undefined && (body.expected !== id || (account && account !== id))) {
+      if ((account && account !== id) || (body.expected !== undefined && body.expected !== id)) {
         return fail("different_account", 409);
       }
       if (body.create === true) {

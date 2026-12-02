@@ -7,7 +7,7 @@
   const device = Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, '0')).join('');
   const cardId = /^[VGK]\d{4}$/;
   const questionId = /^C30-\d{3}-(?:G\d{4}(?:-[12])?|S\d{2})$/;
-  const missedId = /^(?:W\d{3,4}(?::(?:read|same))?|[CLN]\d{2}:(?:grammar|related))$/;
+  const missedId = /^(?:W\d{3,4}(?::(?:read|same|cue))?|[CLNS]\d{2}:(?:grammar|related))$/;
   const cache = new Map();
   let revision = 0;
   let seeded = false;
@@ -36,11 +36,11 @@
   function notify(type, keys) {
     if (keys.length) window.dispatchEvent(new CustomEvent(eventName, {detail: {type, keys}}));
   }
-  function putMany(changes) {
+  function putMany(changes, refresh = false) {
     const keys = [];
     for (const [key, value] of changes) {
       const old = stored(key);
-      if (old && JSON.stringify(old.value) === JSON.stringify(value)) continue;
+      if (!refresh && old && JSON.stringify(old.value) === JSON.stringify(value)) continue;
       const timestamp = Math.max(Date.now(), Number(old?.stamp.slice(0, 13) || 0) + 1);
       save(key, {stamp: `${String(timestamp).padStart(13, '0')}-${device}`, value, pending: true});
       keys.push(key);
@@ -62,6 +62,10 @@
       if (Object.keys(lesson.ratings || {}).length) seed(`lesson:${day}:ratings`, lesson.ratings);
     }
     for (const [id, value] of Object.entries(read(reviewKey, {}))) if (cardId.test(id)) seed('review:' + id, value);
+    try {
+      const mode = localStorage.getItem('nh80.c30.mask.grammar');
+      if (mode === 'ja' || mode === 'zh') seed('mask:grammar', mode);
+    } catch {}
     const study = read('nh80.v9.study.snapshot', {});
     const ratings = read('nh80.v9.latest', {});
     for (const row of study.ratings || []) if (cardId.test(row.kid)) seed('rating:' + row.kid, {...row, rating: ratings[row.kid] || row.rating});
@@ -147,6 +151,7 @@
   window.NHLearning = {
     get: key => stored(key)?.value,
     put: (key, value) => putMany([[key, value]]),
+    touch: (key, value) => putMany([[key, value]], true),
     entries: namespace => entries(namespace).map(([key, record]) => [key.slice(namespace.length), record.value]),
     lesson, exchange, putMany,
   };

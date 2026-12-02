@@ -95,7 +95,58 @@ function bindRates(root){root.querySelectorAll('[data-study-rate]').forEach(func
 function paintBadges(){var study=currentStudy(),latest=read(LOCAL,{}),map={},focus={},recovered={};if(study){((study.plan||{}).focus||[]).forEach(function(x){if(x.kid&&Array.isArray(x.reasons))focus[x.kid]=x.reasons.join('、')});(study.questions||[]).forEach(function(q){(q.knowledge_ids||[]).forEach(function(k){map[k]='wrong'})});(study.ratings||[]).forEach(function(r){if(r.rating==='again'||r.rating==='hard')map[r.kid]=r.rating;else if(r.ever_bad){recovered[r.kid]=true;if(!map[r.kid])map[r.kid]='recovered'}})};Object.keys(latest).forEach(function(k){if(latest[k]==='again'||latest[k]==='hard')map[k]=latest[k]});document.querySelectorAll('[data-kid]').forEach(function(el){if(el.matches('button')||el.classList.contains('study-badge'))return;el.querySelectorAll(':scope > .study-badge').forEach(function(old){old.remove()});var x=map[el.dataset.kid];if(x==='again'||x==='hard'||x==='wrong'||x==='recovered'){var b=document.createElement('span');b.className='study-badge '+(x==='hard'?'hard':'');b.textContent=x==='again'?'忘了':x==='hard'?'不熟':x==='recovered'?'曾不熟 · 已复习':'曾错过';el.appendChild(b)}if(recovered[el.dataset.kid]&&x!=='recovered'){var h=document.createElement('span');h.className='study-badge hard';h.textContent='曾不熟 · 已复习';el.appendChild(h)}if(focus[el.dataset.kid]){var f=document.createElement('span');f.className='study-badge';f.textContent=focus[el.dataset.kid];el.appendChild(f)}})}
 async function refresh(){try{if(storedCatalog.release!==release||!catalog.length){var cr=await fetch('/data/catalog.json');if(!cr.ok)throw Error('课程索引暂不可用');var loaded=await cr.json();if(!Array.isArray(loaded))throw Error('课程索引格式错误');catalog=loaded;storedCatalog={release:release,items:loaded};try{localStorage.setItem(CATALOG,JSON.stringify(storedCatalog))}catch(e){}}}catch(e){}paintBadges();renderScheduled();renderPersonal()}
 function fnv(t){var s=String(t==null?'':t).normalize('NFKC').replace(/\s+/g,''),h=2166136261>>>0;for(var ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(16)}
-function deck(root,questions){if(!root)return;var filter='mixed',index=0,done={};function render(){var arr=questions.filter(function(q){return filter==='mixed'||q.group===filter});if(index>=arr.length)index=Math.max(0,arr.length-1);var q=arr[index];root.innerHTML='<div class="study-filters">'+[['mixed','全部'],['grammar','语法']].map(function(a){return '<button type="button" data-filter="'+a[0]+'" aria-pressed="'+(filter===a[0])+'">'+a[1]+'</button>'}).join('')+'</div>'+(q?'<div class="study-deck"><div class="study-muted">'+(index+1)+' / '+arr.length+' · 自选练习</div><p>'+esc(q.prompt)+'</p><div class="study-choices">'+(q.options||[]).map(function(o,i){return '<button type="button" class="study-choice" data-choice="'+i+'">'+esc(o)+'</button>'}).join('')+'</div><div class="study-feedback" aria-live="polite"></div></div><div class="study-bar"><button type="button" data-prev>上一题</button><button type="button" data-next>下一题</button></div>':'<p class="study-muted">当前没有这类练习。</p>');root.querySelectorAll('[data-filter]').forEach(function(b){b.onclick=function(){filter=b.dataset.filter;index=0;render()}});if(!q)return;root.querySelector('[data-prev]').onclick=function(){index=Math.max(0,index-1);render()};root.querySelector('[data-next]').onclick=function(){index=Math.min(arr.length-1,index+1);render()};root.querySelectorAll('[data-choice]').forEach(function(b){b.onclick=function(){if(done[q.qid])return;var answer=q.options[Number(b.dataset.choice)],ok=fnv(answer)===String(q.h);if(!attempt(q,answer,ok)&&Number(q.day||document.body.dataset.day)>0)return;done[q.qid]={answer:answer,ok:ok};root.querySelectorAll('[data-choice]').forEach(function(x){x.disabled=true;var v=q.options[Number(x.dataset.choice)];if(fnv(v)===String(q.h))x.classList.add('is-right')});if(!ok)b.classList.add('is-wrong');root.querySelector('.study-feedback').textContent=ok?'答对了。':'还不对，正确项已标出。'}});if(done[q.qid]){var saved=done[q.qid];root.querySelectorAll('[data-choice]').forEach(function(x){x.disabled=true;var v=q.options[Number(x.dataset.choice)];if(fnv(v)===String(q.h))x.classList.add('is-right');if(!saved.ok&&v===saved.answer)x.classList.add('is-wrong')});root.querySelector('.study-feedback').textContent=saved.ok?'答对了。':'还不对，正确项已标出。'}}render()}
+function deck(root,questions){
+ if(!root)return;
+ var store=window.NHLearning, resumable=root.id==='wrongDeck';
+ var cursor=questions.findIndex(q=>q.qid===store?.get('deck:wrong'));
+ var filter='mixed', index=Math.max(0,cursor), done={};
+ function render(){
+  var arr=questions.filter(q=>filter==='mixed'||q.group===filter);
+  index=Math.min(index,Math.max(0,arr.length-1));
+  var q=arr[index];
+  root.innerHTML='<div class="study-filters">'+[['mixed','全部'],['grammar','语法']].map(function(a){
+   return '<button type="button" data-filter="'+a[0]+'" aria-pressed="'+(filter===a[0])+'">'+a[1]+'</button>';
+  }).join('')+'</div>'+(q?'<div class="study-deck"><div class="study-muted">'+(index+1)+' / '+arr.length
+   +' · 自选练习</div><p>'+esc(q.prompt)+'</p><div class="study-choices">'+(q.options||[]).map(function(o,i){
+    return '<button type="button" class="study-choice" data-choice="'+i+'">'+esc(o)+'</button>';
+   }).join('')+'</div><div class="study-feedback" aria-live="polite"></div></div>'
+   +'<div class="study-bar"><button type="button" data-prev>上一题</button><button type="button" data-next>下一题</button>'
+   +(resumable?'<button type="button" data-replay-redo hidden>重做这题</button>':'')+'</div>':'<p class="study-muted">当前没有这类练习。</p>');
+  function saveCursor(){
+   if(resumable&&arr[index])store?.put('deck:wrong',arr[index].qid);
+   render();
+  }
+  root.querySelectorAll('[data-filter]').forEach(function(button){
+   button.onclick=function(){filter=button.dataset.filter;index=0;render()};
+  });
+  if(!q)return;
+  var key='deck-answer:'+q.qid;
+  var saved=resumable?store?.get(key):done[q.qid];
+  if(!q.options.includes(saved))saved=null;
+  var redo=root.querySelector('[data-replay-redo]');
+  if(redo){
+   redo.hidden=!saved;
+   redo.onclick=function(){store?.put(key,null);saveCursor()};
+  }
+  root.querySelector('[data-prev]').onclick=function(){index=Math.max(0,index-1);saveCursor()};
+  root.querySelector('[data-next]').onclick=function(){index=Math.min(arr.length-1,index+1);saveCursor()};
+  root.querySelectorAll('[data-choice]').forEach(function(button){
+   var answer=q.options[Number(button.dataset.choice)], ok=fnv(answer)===String(q.h);
+   if(saved){
+    button.disabled=true;
+    if(ok)button.classList.add('is-right');
+    else if(saved===answer)button.classList.add('is-wrong');
+   }
+   button.onclick=function(){
+    if(!attempt(q,answer,ok)&&Number(q.day||document.body.dataset.day)>0)return;
+    if(resumable)store?.put(key,answer);else done[q.qid]=answer;
+    saveCursor();
+   };
+  });
+  if(saved)root.querySelector('.study-feedback').textContent=fnv(saved)===String(q.h)?'答对了。':'还不对，正确项已标出。';
+ }
+ render();
+}
 var mask='all',personalFilter='wrong';
 function card(c,showRate){var kid=c.kid||c.id,front=c.front||c.surface||c.pattern||c.char||'',back=c.back||c.meaning_zh||c.meaning||'',kana=c.kana||'';return '<article class="study-item" data-kid="'+esc(kid)+'"><p><small class="study-kind">'+'语法'+' · Day '+esc(c.day||'')+'</small><span tabindex="0" data-side="ja">'+esc(front)+(kana?'　'+esc(kana):'')+'</span></p><p><span tabindex="0" data-side="zh">'+esc(back)+'</span></p>'+(showRate?ratingButtons(kid):'')+'</article>'}
 function masking(root){if(!root)return;root.querySelectorAll('[data-side]').forEach(function(el){el.classList.toggle('study-masked',mask===el.dataset.side);el.onclick=function(){el.classList.toggle('study-peek')};el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();el.classList.toggle('study-peek')}}});root.querySelectorAll('[data-study-mask]').forEach(function(b){b.setAttribute('aria-pressed',String(mask===b.dataset.studyMask));b.onclick=function(){mask=b.dataset.studyMask;masking(root)}})}
@@ -185,9 +236,11 @@ function renderPersonal(){
  });
  masking(root);bindRates(root);paintBadges();
 }
+var wrongRevision=0;
 async function renderWrong(){
  var root=$('#wrongDeck');
  if(!root)return;
+ var revision=++wrongRevision;
  var wrong=currentStudy().questions.concat(window.NHReview?.wrongQuestions()||[]);
  if(!wrong.length){root.textContent='近期没有错题。';return}
  try{
@@ -206,10 +259,10 @@ async function renderWrong(){
      }
     });
    });
-   if(!root.isConnected)return;
+   if(!root.isConnected||revision!==wrongRevision)return;
    if(questions.length)deck(root,questions);
    else root.textContent='当前版本未找到这些历史题目。';
- }catch(e){root.textContent=e.message}
+ }catch(e){if(revision===wrongRevision)root.textContent=e.message}
 }
 function init(){deck($('#practiceDeck'),window.__PRACTICE__||((window.__UNIT__||{}).questions)||[]);renderUnit();refresh();renderWrong();if(pending().length)flush()}
 window.NHStudy={rate:rate,attempt:attempt,refresh:refresh,flush:flush};
@@ -221,6 +274,7 @@ window.addEventListener('nh80-learning-change',function(event){
   if(!$('#nextRecall:not([hidden])'))renderScheduled();
  }
  if(!$('#wrongDeck .study-deck'))renderPersonal();
+ if(event.detail.keys.some(key=>/^(?:replay:|lesson:|deck:|deck-answer:)/.test(key)))renderWrong();
 });
 if(!document.querySelector('.app-nav')){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

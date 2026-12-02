@@ -77,7 +77,7 @@ function listRow(word, direction, shared) {
   const meaning = `<span lang="ko">${escapeHTML(word.ko)}</span><span class="wago-translation">${escapeHTML(word.zh)}</span>`;
   const cue = shared ? `<span lang="ko">${escapeHTML(word.ko)}</span>${pitch}`
     : direction === 'meaning' ? meaning : `<span lang="ja">${escapeHTML(word.kana)}</span>${pitch}`;
-  return `<div class="wago-word"><div class="wago-row">
+  return `<div class="wago-word" id="word-${escapeHTML(word.id)}"><div class="wago-row">
     <button type="button" class="wago-flip" data-wago-action="flip" aria-expanded="false" aria-controls="${id}">
       ${cue}
     </button>${direction === 'kana' ? audioButton(word) : ''}</div>
@@ -125,7 +125,10 @@ export function mountWago(root, signal) {
   const view = root.querySelector('[data-wago-view]');
   const storedGroup = () => groups[storage.get('wago:group')] ? storage.get('wago:group') : STUDY_ORDER[0];
   const daily = root.hasAttribute('data-wago-daily');
-  const savedRound = () => storage.get('wago:round:' + group);
+  const roundKey = (retry, quick) => retry ? 'wago:retry' : (quick ? 'wago:quick:' : 'wago:round:') + group;
+  const savedRound = () => storage.get(roundKey(false, false));
+  const record = hash => window.NHResume?.record(hash);
+  const modeAnchor = (retry, quick) => retry ? '#retry-round' : (quick ? '#quick-round-' : '#group-round-') + group;
   const done = i => Number(storage.get('wago:done:' + i)) || 0;
   const missed = () => storage.entries('wago:miss:').filter(([id, wrong]) => wrong === true && question(id)).map(([id]) => id);
   let group = storedGroup();
@@ -169,10 +172,10 @@ export function mountWago(root, signal) {
     return variants[(day + Number(id.slice(1))) % variants.length];
   }
 
-  async function startDaily(button) {
+  async function startDaily(button, resume = false) {
     // Pull an existing plan before starting on a second bound device.
-    button.disabled = true;
-    if (navigator.onLine) {
+    if (button) button.disabled = true;
+    if (!resume && navigator.onLine) {
       let timer;
       try {
         await Promise.race([window.NHSync.start(), new Promise(resolve => { timer = setTimeout(resolve, 1500); })]);
@@ -183,8 +186,9 @@ export function mountWago(root, signal) {
     const stored = storage.get(dayKey(currentDay));
     const plan = stored || {...planFor(currentDay), answers: []};
     const ids = [...plan.regular, ...plan.extra];
-    if (!ids.length || plan.answers.length >= ids.length) return renderDaily();
+    if ((resume && !stored) || !ids.length || plan.answers.length >= ids.length) return renderDaily();
     if (!stored) storage.put(dayKey(currentDay), plan);
+    if (!resume) record('#daily-round');
     const questions = ids.map(id => question(dailyId(id, currentDay)));
     for (const q of questions) q.options = shuffle(q.options);
     round = {daily: true, plan, questions, index: plan.answers.length, correct: plan.answers.filter(g => g > 1).length};
@@ -264,6 +268,7 @@ export function mountWago(root, signal) {
     if (/^#wago-stage-/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
     group = index;
     storage.put('wago:group', group);
+    record('');
     renderList(true);
   }
 
@@ -293,8 +298,8 @@ export function mountWago(root, signal) {
   }
 
   function saveRound(index = round.index) {
-    if (round.retry || round.daily || round.quick) return;
-    storage.put('wago:round:' + group, {
+    if (round.daily) return;
+    storage.put(roundKey(round.retry, round.quick), {
       ids: round.questions.map(q => q.id), index, correct: round.correct, wrong: round.wrong,
     });
   }
@@ -307,29 +312,33 @@ export function mountWago(root, signal) {
     return [...wordQuestions, ...groupQuestions];
   }
 
-  function start(retry = false, quick = false) {
-    const saved = retry || quick ? null : savedRound();
+  function start(retry = false, quick = false, resumeOnly = false) {
+    const saved = storage.get(roundKey(retry, quick));
     const expected = roundIds();
-    let ids = retry ? missed() : shuffle(expected);
-    if (quick) {
+    const resume = Array.isArray(saved?.ids) &&
+      (quick ? saved.ids.length === 10 : retry ? saved.ids.length > 0 && saved.ids.length <= 100
+        : saved.ids.length === 36 || (saved.ids.length >= 66 && saved.ids.length <= expected.length)) &&
+      new Set(saved.ids).size === saved.ids.length &&
+      Number.isInteger(saved.index) && saved.index >= 0 && saved.index < saved.ids.length &&
+      saved.ids.every(id => typeof id === 'string' && (quick || retry ? question(id) : expected.includes(id)));
+    if (resumeOnly && !resume) return;
+    let ids = resume ? saved.ids : retry ? missed().slice(0, 100) : shuffle(expected);
+    if (quick && !resume) {
       const authored = shuffle(practice.slice(group * 3, group * 3 + 3).flat()).slice(0, 3);
       const seen = new Set(authored.map(q => q.word));
       const words = shuffle(groups[group].filter(word => !seen.has(word.id))).slice(0, 10 - seen.size);
       ids = shuffle([...new Map(authored.map(q => [q.word, q.id])).values(),
         ...words.map((word, index) => index % 3 ? word.id + ':cue' : word.id)]);
     }
-    const resume = Array.isArray(saved?.ids) &&
-      (saved.ids.length === 36 || (saved.ids.length >= 66 && saved.ids.length <= expected.length)) &&
-      new Set(saved.ids).size === saved.ids.length &&
-      Number.isInteger(saved.index) && saved.index >= 0 && saved.index < saved.ids.length &&
-      saved.ids.every(id => typeof id === 'string' && expected.includes(id));
-    if (resume) ids = saved.ids;
     if (!ids.length) return;
     const questions = ids.map(question);
     for (const q of questions) q.options = shuffle(q.options);
     round = {questions, retry, quick, index: resume ? saved.index : 0,
       correct: resume ? saved.correct : 0, wrong: resume ? saved.wrong : null};
-    saveRound();
+    if (!resumeOnly) {
+      saveRound();
+      record(modeAnchor(retry, quick));
+    }
     renderQuestion();
   }
 
@@ -400,6 +409,16 @@ export function mountWago(root, signal) {
 
   function submit(button) {
     if (answered) return;
+    if (!round.daily) {
+      const latest = storage.get(roundKey(round.retry, round.quick));
+      if (!latest || latest.index !== round.index || latest.ids.join() !== round.questions.map(q => q.id).join()) {
+        const {retry, quick} = round;
+        renderList();
+        start(retry, quick, true);
+        return;
+      }
+    }
+    record(round.daily ? '#daily-round' : modeAnchor(round.retry, round.quick));
     const {id, word} = round.questions[round.index];
     const correct = button?.dataset.correct === 'true';
     const grade = correct ? Rating.Good : Rating.Again;
@@ -431,10 +450,13 @@ export function mountWago(root, signal) {
   }
 
   function finishPractice() {
-    if (round.retry || round.daily || round.quick || round.finished) return;
+    if (round.daily || round.finished) return;
     round.finished = true;
-    storage.put('wago:done:' + group, done(group) + 1);
-    storage.put('wago:round:' + group, null);
+    const changes = [[roundKey(round.retry, round.quick), null]];
+    if (!round.retry && !round.quick) changes.push(['wago:done:' + group, done(group) + 1]);
+    storage.putMany(changes);
+    record('');
+
   }
 
   function next() {
@@ -445,7 +467,7 @@ export function mountWago(root, signal) {
       renderQuestion();
       return;
     }
-    if (round.daily) return renderDaily(true);
+    if (round.daily) { record(''); return renderDaily(true); }
     finishPractice();
     const nextGroup = STUDY_ORDER[STUDY_ORDER.indexOf(group) + 1];
     view.innerHTML = `<h2 tabindex="-1">${round.quick ? '快测完成' : round.retry ? '错题重练结束' : '本组练习完成'}</h2>
@@ -458,18 +480,46 @@ export function mountWago(root, signal) {
     focusHeading();
   }
 
+  function restoreView() {
+    if (round) return;
+    const hash = location.hash;
+    if (daily && hash === '#daily-round') startDaily(null, true).catch(() => renderDaily());
+    if (!daily) {
+      const word = /^#word-(W[0-9]{3,4})$/.exec(hash)?.[1];
+      if (word) {
+        const index = groups.findIndex(set => set.some(card => card.id === word));
+        if (index >= 0 && index !== group) { group = index; renderList(); }
+        const row = document.getElementById('word-' + word);
+        if (row) {
+          row.querySelector('.wago-flip').setAttribute('aria-expanded', 'true');
+          row.querySelector('.wago-gloss').hidden = false;
+          row.scrollIntoView();
+        }
+      }
+      const savedGroup = /^#(group|quick)-round-(\d{1,2})$/.exec(hash);
+      if (savedGroup && groups[Number(savedGroup[2])]) {
+        group = Number(savedGroup[2]);
+        renderList();
+        start(false, savedGroup[1] === 'quick', true);
+      }
+      if (hash === '#retry-round') start(true, false, true);
+    }
+  }
+
   view.removeAttribute('role');
   renderList();
+  restoreView();
   window.addEventListener('nh80-learning-change', event => {
     if (event.detail.type !== 'remote' || round) return;
     if (daily) {
-      if (!view.querySelector('[data-wago-action="daily"]:disabled') && event.detail.keys.some(key => key.startsWith('drill:'))) renderDaily();
+      if (!view.querySelector('[data-wago-action="daily"]:disabled') && event.detail.keys.some(key => key.startsWith('drill:'))) { renderDaily(); restoreView(); }
       return;
     }
     if (interacted || !event.detail.keys.some(key => key.startsWith('wago:'))) return;
     group = storedGroup();
     direction = storage.get('wago:direction') === 'kana' ? 'kana' : 'meaning';
     renderList();
+    restoreView();
   }, {signal});
   view.addEventListener('click', event => {
     if (event.target.closest('[data-wago-directory] summary')) interacted = true;
@@ -480,10 +530,13 @@ export function mountWago(root, signal) {
       case 'flip': {
         const wasOpen = button.getAttribute('aria-expanded') === 'true';
         button.setAttribute('aria-expanded', String(!wasOpen));
-        button.closest('.wago-word').querySelector('.wago-gloss').hidden = wasOpen;
+        const row = button.closest('.wago-word');
+        row.querySelector('.wago-gloss').hidden = wasOpen;
+        record(wasOpen ? '' : '#' + row.id);
         break;
       }
       case 'direction':
+        record('');
         direction = direction === 'meaning' ? 'kana' : 'meaning';
         storage.put('wago:direction', direction);
         renderList();
@@ -502,7 +555,7 @@ export function mountWago(root, signal) {
       case 'retry': start(true); break;
       case 'answer': submit(button); break;
       case 'next': next(); break;
-      case 'back': renderList(true); break;
+      case 'back': record(''); renderList(true); break;
     }
   }, {signal});
   signal.addEventListener('abort', () => clearTimeout(advanceTimer), {once: true});

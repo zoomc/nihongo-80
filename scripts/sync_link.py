@@ -4,14 +4,14 @@
 做三件事：
 1. 本机凭证 `deploy/.sync-code`（64 位十六进制，gitignore，权限 600）不存在就生成；
 2. 确保云端 `course_accounts` 里已有这个账号（没有就建一个）；
-3. 输出 `https://<站点>/#s=<凭证>`。
+3. 从服务器取得该账号的 22 字符短码，输出 `https://<站点>/#s=<短码>`。
 
 在任意设备（手机浏览器、WorkBuddy 内置浏览器）打开这条链接一次：页面读片段里的
 凭证、自动建立会话、把凭证存进该设备、再从地址栏抹掉片段。之后那台设备每次打开
 都会自动同步完成日与续课位置，不需要任何设置。
 
     python3 scripts/sync_link.py              # 生成/复用凭证并打印链接
-    python3 scripts/sync_link.py --show       # 只打印，不联网校验账号
+    python3 scripts/sync_link.py --show       # 只打印旧书签，不联网校验账号
     python3 scripts/sync_link.py --base https://nihongo80-preview.cmjfire.workers.dev
 
 边界：链接本身就是凭证。不要贴到公开渠道、不要提交进 git。凭证不入库、不写进
@@ -119,6 +119,16 @@ def import_legacy(base: str, code: str) -> int:
     return len(days)
 
 
+def issue_bookmark(base: str, credential: str) -> str:
+    status, body = post(base, "/api/account/bookmark", {}, headers={
+        "Cookie": "__Host-nh80_account=" + credential,
+    })
+    code = body.get("code", "")
+    if status != 200 or not re.fullmatch(r"[A-Za-z0-9_-]{21}[AQgw]", code):
+        raise ValueError("cannot confirm short bookmark code")
+    return code
+
+
 def link(base: str, code: str) -> str:
     return "%s/#s=%s" % (base.rstrip("/"), code)
 
@@ -145,10 +155,11 @@ def main(argv=None) -> int:
                 raise ValueError("sync account unavailable")
             print("已合并 %d 个历史完成日。" % import_legacy(args.base, code))
             return 0
+        bookmark = issue_bookmark(args.base, code) if state in ("exists", "created") else code
     except (OSError, ValueError, KeyError):
         print("无法连接同步服务或验证历史进度，请稍后重试。", file=sys.stderr)
         return 3
-    url = link(args.base, code)
+    url = link(args.base, bookmark)
 
     if args.as_json:
         print(json.dumps({"ok": state in ("exists", "created", "skipped"),

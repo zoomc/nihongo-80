@@ -715,6 +715,33 @@ async function handleProgress(request: Request, env: Env, url: URL): Promise<Res
 
 const SESSION = "__Host-nh80_account";
 const LOGIN_CODE = /^[0-9a-f]{64}$/;
+const BOOKMARK_CODE = /^[A-Za-z0-9_-]{21}[AQgw]$/;
+
+async function bookmarkDigest(code: string): Promise<string> {
+  return sha256Hex("nh80-bookmark-digest:" + code);
+}
+
+async function resolveAccount(db: D1Database, code: string): Promise<string> {
+  if (LOGIN_CODE.test(code)) return sha256Hex("nh80-account:" + code);
+  if (!BOOKMARK_CODE.test(code)) return "";
+  const row = await db.prepare("SELECT account FROM course_bookmarks WHERE digest=?")
+    .bind(await bookmarkDigest(code)).first<{account: string}>();
+  return row?.account ?? "";
+}
+
+async function issueBookmark(db: D1Database, account: string, credential: string): Promise<string> {
+  if (BOOKMARK_CODE.test(credential)) return credential;
+  // The existing credential has 256 random bits. A separate derivation
+  // gives a stable 128-bit bookmark independent of the account ID hash.
+  const seed = (await sha256Hex("nh80-bookmark-seed:" + credential)).slice(0, 32);
+  const binary = String.fromCharCode(...seed.match(/../g)!.map(byte => parseInt(byte, 16)));
+  const code = btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  await db.prepare("INSERT OR IGNORE INTO course_bookmarks(digest,account) VALUES(?,?)")
+    .bind(await bookmarkDigest(code), account).run();
+  if (await resolveAccount(db, code) !== account) throw Error("bookmark_account_mismatch");
+  return code;
+}
+
 
 function sessionResponse(account: string, code: string, maxAge = 31536000): Response {
   const response = jsonResponse({ ok: true, account }, 200, null);
@@ -828,18 +855,34 @@ async function handleCourseAccount(request: Request, env: Env, url: URL): Promis
   }
   const db = env.DB;
   if (!db) return fail("no_db", 503);
-  const credential = request.headers.get("cookie")?.match(/(?:^|;\s*)__Host-nh80_account=([0-9a-f]{64})(?:;|$)/)?.[1];
-  const account = credential ? await sha256Hex("nh80-account:" + credential) : "";
+  const credential = request.headers.get("cookie")
+    ?.match(/(?:^|;\s*)__Host-nh80_account=([A-Za-z0-9_-]{22}|[0-9a-f]{64})(?:;|$)/)?.[1] ?? "";
   const action = url.pathname.split("/").pop();
   try {
-    if (action === "learning") return await handleLearningState(request, url, db, account);
     if (request.method === "POST" && action === "logout") return sessionResponse("", "", 0);
+    const account = await resolveAccount(db, credential);
+    if (action === "learning") return await handleLearningState(request, url, db, account);
+    if (request.method === "POST" && action === "bookmark") {
+      if (!account || !await db.prepare("SELECT 1 FROM course_accounts WHERE id=?").bind(account).first()) {
+        return fail("not_logged_in", 401);
+      }
+      return jsonResponse({ ok: true, code: await issueBookmark(db, account, credential) }, 200, null);
+    }
     if (request.method === "POST" && action === "login") {
       if (!request.headers.get("content-type")?.startsWith("application/json")) return fail("bad_json", 400);
       const body = await readJson(request, 2048);
       if (typeof body === "string") return fail(body, 400);
-      if (typeof body.code !== "string" || !LOGIN_CODE.test(body.code)) return fail("bad_code", 400);
-      const id = await sha256Hex("nh80-account:" + body.code);
+      if (typeof body.code !== "string") return fail("bad_code", 400);
+      const short = BOOKMARK_CODE.test(body.code);
+      if (!LOGIN_CODE.test(body.code) && (!short || body.create === true)) return fail("bad_code", 400);
+      const id = await resolveAccount(db, body.code);
+      if (short && !id) {
+        const hour = new Date().toISOString().slice(0, 13);
+        const ip = await progressIpKey(request, env, hour);
+        const result = await db.prepare(`INSERT INTO sync_budget(id,used) VALUES(?,1)
+          ON CONFLICT(id) DO UPDATE SET used=used+1 WHERE used<20`).bind("bookmark:" + ip).run();
+        return result.meta?.changes ? fail("invalid_code", 401) : fail("rate_limit", 429);
+      }
       if ((account && account !== id) || (body.expected !== undefined && body.expected !== id)) {
         return fail("different_account", 409);
       }

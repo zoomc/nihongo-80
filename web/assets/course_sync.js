@@ -5,6 +5,11 @@
   const codeKey = 'nh80.sync.code';
   const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+  function normalizeCode(value) {
+    const code = value.trim();
+    if (/^[0-9a-f]{64}$/i.test(code)) return code.toLowerCase();
+    return /^[A-Za-z0-9_-]{21}[AQgw]$/.test(code) ? code : '';
+  }
   const drop = key => { try { localStorage.removeItem(key); } catch {} };
 
   // 同步链接把凭证放在 #s= 片段里：fragment 不会发送给服务器，也不进 Referer。
@@ -14,11 +19,11 @@
     if (!raw) return '';
     const parts = new URLSearchParams(raw);
     if (!parts.has('s')) return '';
-    const value = (parts.get('s') || '').trim().toLowerCase();
+    const value = normalizeCode(parts.get('s') || '');
     const anchor = parts.get('at') || '';
     history.replaceState(history.state, '', location.pathname + location.search +
       (/^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(anchor) ? '#' + anchor : ''));
-    return /^[0-9a-f]{64}$/.test(value) ? value : '';
+    return value;
   }
 
   let owner = read(ownerKey);
@@ -133,13 +138,14 @@
       await authenticate(value, isNew);
       linkCode = '';
       drop(pendingKey);
-      if (isNew) {
-        if (copy) { copy.hidden = false; copy.value = value; copy.select(); }
+      if (isNew && copy) {
+        const bookmark = await call('bookmark', {}).catch(() => null);
+        if (bookmark) { copy.hidden = false; copy.value = bookmark.code; copy.select(); }
       }
       if (form) form.reset();
       display('已绑定 · 正在同步…');
     } catch (error) {
-      const messages = {'401':'同步密钥无效。', '429':'创建次数已达上限，请明天再试。',
+      const messages = {'401':'同步码无效。', '429':'尝试次数过多，请过一段时间再试。',
         different_account:'此浏览器的学习记录属于另一个同步账号。请用原同步链接，或在独立浏览器中绑定。'};
       display(messages[error.message] || '暂时无法登录，请重试。');
     } finally {
@@ -175,7 +181,7 @@
           ? '此浏览器的学习记录属于另一个同步账号。请在独立浏览器中打开此链接。'
           : '同步链接已失效，请从已绑定设备重新复制。');
       } else {
-        display('暂时无法绑定，将在重新联网后重试。');
+        display(error.message === '429' ? '尝试次数过多，请过一段时间再试。' : '暂时无法绑定，将在重新联网后重试。');
       }
       return;
     } finally {
@@ -186,19 +192,28 @@
 
   if (form) form.addEventListener('submit', event => {
     event.preventDefault();
-    login(form.elements.loginCode.value.trim().toLowerCase(), false);
+    const value = normalizeCode(form.elements.loginCode.value);
+    if (value) login(value, false);
+    else display('请输入完整的同步码。');
   });
   if (create) create.onclick = () => login([...crypto.getRandomValues(new Uint8Array(32))]
     .map(byte => byte.toString(16).padStart(2, '0')).join(''), true);
   async function copyCredential(asLink) {
     if (!code) return;
-    const value = asLink ? location.origin + '/#s=' + code : code;
+    let shortCode;
+    try {
+      shortCode = code.length === 22 ? code : (await call('bookmark', {})).code;
+    } catch {
+      display('暂时无法取得短同步码，请联网后重试。');
+      return;
+    }
+    const value = asLink ? location.origin + '/#s=' + shortCode : shortCode;
     try {
       await navigator.clipboard.writeText(value);
-      display(asLink ? '已复制首页同步书签链接' : '已复制同步密钥');
+      display(asLink ? '已复制首页同步书签链接' : '已复制 22 字符同步码');
     } catch {
       if (copy) { copy.hidden = false; copy.value = value; copy.select(); }
-      display(asLink ? '请手动复制下面的链接' : '请手动复制下面的密钥');
+      display(asLink ? '请手动复制下面的链接' : '请手动复制下面的同步码');
     }
   }
   if (copyLink) copyLink.onclick = () => copyCredential(true);

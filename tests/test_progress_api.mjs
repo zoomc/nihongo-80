@@ -17,7 +17,7 @@ const worker = (await import('data:text/javascript;base64,' +
 
 const BASE = 'https://example.test';
 const KEY = 'test-only-key';
-const MIGRATIONS = ['0003_personal_budget.sql', '0005_progress.sql', '0006_progress_120.sql', '0007_course_accounts.sql', '0008_course_30.sql'];
+const MIGRATIONS = ['0003_personal_budget.sql', '0005_progress.sql', '0006_progress_120.sql', '0007_course_accounts.sql', '0008_course_30.sql', '0010_bookmark_codes.sql'];
 
 function makeDb() {
   const sqlite = new DatabaseSync(':memory:');
@@ -221,3 +221,28 @@ assert.equal((await accountRequest('state30', {
 assert.deepEqual((await (await accountRequest('state30', null, firstCookie)).json()).days,[11]);
 assert.deepEqual((await (await accountRequest('state', null, firstCookie)).json()).days,[2,3]);
 console.log('PASS: course editions maintain separate snapshots and account progress');
+
+const issued = await accountRequest('bookmark', {}, firstCookie);
+assert.equal(issued.status, 200);
+assert.match(issued.headers.get('cache-control'), /no-store/);
+const {code: shortCode} = await issued.json();
+assert.match(shortCode, /^[A-Za-z0-9_-]{21}[AQgw]$/);
+assert.equal((await (await accountRequest('bookmark', {}, firstCookie)).json()).code, shortCode);
+assert.equal((await accountRequest('bookmark', {})).status, 401);
+
+const shortLogin = await accountRequest('login', {code:shortCode});
+assert.equal(shortLogin.status, 200);
+assert.equal((await shortLogin.json()).account, firstId);
+const shortCookie = shortLogin.headers.get('set-cookie').split(';')[0];
+assert.equal(shortCookie.split('=')[1], shortCode);
+assert.deepEqual((await (await accountRequest('state30', null, shortCookie)).json()).days, [11]);
+assert.equal((await (await accountRequest('bookmark', {}, shortCookie)).json()).code, shortCode);
+assert.equal((await accountRequest('login', {code:shortCode}, secondCookie)).status, 409);
+assert.equal((await accountRequest('login', {code:shortCode, create:true})).status, 400);
+assert.match(sqlite.prepare('SELECT digest FROM course_bookmarks WHERE account=?').get(firstId).digest, /^[0-9a-f]{64}$/);
+for (let attempt = 0; attempt < 21; attempt++) {
+  const guessedCode = 'z'.repeat(21) + 'Q';
+  assert.equal((await accountRequest('login', {code:guessedCode})).status, attempt < 20 ? 401 : 429);
+}
+assert.equal((await accountRequest('login', {code:shortCode})).status, 200);
+console.log('PASS: short bookmarks share the original account, retain account isolation, and cap failed lookups');
